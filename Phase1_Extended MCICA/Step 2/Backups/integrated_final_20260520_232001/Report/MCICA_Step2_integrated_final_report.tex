@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{xcolor}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\title{MCICA Step 2 Integrated Final Report}
+\author{Generated from Results/current and Results/figure75\_fc\_stress}
+\date{2026-05-20 22:42:16}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This integrated report consolidates the MCICA Step 2 low-motion activation-aware benchmark with the newer Figure 75 dynamic-basis functional-connectivity stress test. The central scientific choice is to keep the two regimes distinct: the original current run supports activation-preservation ranking under subtle motion, while the Figure 75 rerun tests FC-distribution behaviour under stronger temporally smooth motion. This avoids a misleading pooled ranking while giving one coherent final narrative.
+\end{abstract}
+
+\section{Integrated provenance and comparability}
+The integrated folder is \texttt{Results/integrated\_final}. It retains selected valid metrics and figures from \texttt{Results/current}, adds the newer \texttt{dynamic\_basis\_v1} Figure 75 stress-test outputs, and records raw/intermediate source directories as symlinks for reproducibility. No raw NIfTI, MAT, PKL, NPZ, or saved method output is deleted.
+
+The original current benchmark used \texttt{n\_timepoints=8}, \texttt{n\_basis=32}, and the subtle Step 2 synthetic motion setting. The Figure 75 stress run used \texttt{n\_timepoints=24}, motion regimes \texttt{moderate, high}, and larger AR(1)-smooth motion trajectories. Therefore the Figure 75 stress-test results are complementary and not direct replacements for low-motion activation-preservation results.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.22\linewidth}rrr}
+\toprule
+Method & Source & Regime & Status \\
+\midrule
+Adaptive Direct Refine & Results/current & low-motion activation-aware benchmark & retained \\
+Adaptive Direct Refine V2 activation-aware diagnostic & Results/current & low-motion activation-aware benchmark & retained \\
+Adaptive Direct Refine V2 MI & Results/current & low-motion activation-aware benchmark & retained \\
+Adaptive Direct Refine V2 NCC & Results/current & low-motion activation-aware benchmark & retained \\
+Adaptive Hybrid & Results/current & low-motion activation-aware benchmark & retained \\
+Adaptive Iterative & Results/current & low-motion activation-aware benchmark & retained \\
+Adaptive Static & Results/current & low-motion activation-aware benchmark & retained \\
+Amortized MCICA current & Results/current & low-motion activation-aware benchmark & retained \\
+Amortized MCICA expanded & Results/current & low-motion activation-aware benchmark & retained \\
+Baseline MCICA & Results/current & low-motion activation-aware benchmark & retained \\
+Corrupted input & Results/current & low-motion activation-aware benchmark & retained \\
+Flow MCICA & Results/current & low-motion activation-aware benchmark & retained \\
+FSL MCFLIRT default & Results/current & low-motion activation-aware benchmark & retained \\
+FSL MCFLIRT refmean & Results/current & low-motion activation-aware benchmark & retained \\
+FSL MCFLIRT refmean+sinc & Results/current & low-motion activation-aware benchmark & retained \\
+Oracle inverse motion & Results/current & low-motion activation-aware benchmark & retained \\
+DRB-MCICA-2pass B=64 & Results/figure75\_fc\_stress/dynamic\_basis\_v1 & moderate/high temporally smooth FC stress test & new stress-test extension \\
+DRB-MCICA B=64 & Results/figure75\_fc\_stress/dynamic\_basis\_v1 & moderate/high temporally smooth FC stress test & new stress-test extension \\
+\bottomrule
+\end{tabular}
+\caption{Method provenance. The full machine-readable method/source list is in integration\_manifest.json.}
+\end{table}
+
+\section{Data and simulation setup}
+The low-motion benchmark evaluates ten subjects (\texttt{sub-xp101}--\texttt{sub-xp110}) using synthetic activation ground truth, brain-mask-restricted image metrics, activation-preservation metrics, regression leakage checks, variance-scatter diagnostics, and thesis-inspired ImprovementV6 diagnostics. The stress-test extension regenerates moderate and high motion conditions with 24 sampled time points for each subject/regime pair, keeping FC voxel-pair sampling fixed across methods within each subject/regime.
+
+\section{Methods}
+Baseline MCICA, Flow MCICA, Amortized MCICA, Adaptive Static, Adaptive Iterative, Adaptive Direct Refine, Adaptive Hybrid, and FSL MCFLIRT are retained from the current benchmark. ImprovementV6 adds explicit-reference FSL MCFLIRT, Direct Refine V2 NCC/MI/activation-aware diagnostic variants, MI-over-time, pairwise MI, interpolation-floor MAE, distance-binned FC, QC stability, convergence/failure flags, and reference-count sensitivity.
+
+The Figure 75 rerun adds Dynamic Recomputed-Basis MCICA. DRB-MCICA seeds from Adaptive Direct Refine, builds a local transform cloud per subject and frame, creates recomputed basis images, and solves constrained nonnegative weights. DRB-MCICA-2pass repeats this once around the effective weighted transform. The activation-aware DRB diagnostic is synthetic-only and not deployable on real data.
+
+\subsection{Mathematical method summary}
+\begin{itemize}
+\item \textbf{Basis MCICA family:} corrected frames are represented as $\hat v_t=\sum_m p_m B_{m,t}$ with $p_m\ge 0$ and $\sum_m p_m=1$, where each $B_{m,t}$ is a transformed copy or recomputed local basis image.
+\item \textbf{Adaptive Direct Refine:} estimates a continuous 6-DoF transform by minimizing masked mismatch, $\hat\theta=\arg\min_\theta \mathrm{MSE}_\Omega(T_\theta v_t^{corr}, \bar R)$.
+\item \textbf{Direct Refine V2:} tests robust objectives such as $\mathrm{MSE}_\Omega-\alpha\,\mathrm{NCC}_\Omega$ and MI-augmented variants; activation-aware terms are synthetic diagnostics only.
+\item \textbf{Adaptive Hybrid:} combines adaptive seeding with direct local refinement, explaining its strong quality but higher runtime.
+\item \textbf{FSL refmean:} runs MCFLIRT against the same clean mean reference used by MCICA-family methods, making it the fairer FSL comparator.
+\item \textbf{DRB-MCICA:} starts from direct-refine $\theta_{seed}$, samples local transforms $\theta_m=\theta_{seed}+\epsilon_m$, builds $B_m=T_{\theta_m}v_t^{corr}$, and solves nonnegative convex weights. The 2-pass variant repeats once around $\sum_m p_m\theta_m$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.22\linewidth}rr}
+\toprule
+Method/regime & Source & Key settings \\
+\midrule
+Current low-motion benchmark & Results/current/configs/config\_resolved.json & subjects=10; n\_timepoints=8; k\_ref=10; n\_basis=32; objective\_voxel\_mode=full\_brain\_mask \\
+Baseline MCICA & Code/mcica/methods/baseline\_mcica.py & fixed transformed-copy basis; nominal n\_basis=32; baseline.no\_basis=24 \\
+Adaptive Direct Refine & Code/mcica/methods/direct\_theta\_refine.py & continuous 6-DoF local optimization against mean reference; used as practical seed for stress-test DRB \\
+Direct Refine V2 & Code/improvement\_v6.py & NCC/MI/activation-aware diagnostic sweep; activation-aware variant is synthetic-only and not deployable \\
+FSL MCFLIRT refmean & Code/mcica/fsl\_integration.py & mcflirt -reffile <R\_mean> -cost normcorr; refmean+sinc when available \\
+Figure 75 stress data & Code/figure75\_dynamic\_basis.py & motion\_regimes=moderate,high; n\_timepoints=24; enable\_fsl=True; AR(1)-smooth motion \\
+DRB-MCICA & Code/mcica/methods/dynamic\_recomputed\_basis.py & direct-refine seed -> local transform cloud -> nonnegative convex basis weights; selected full run includes B=64 and 2-pass B=64 \\
+DRB activation-aware diagnostic & Code/mcica/methods/dynamic\_recomputed\_basis.py & synthetic-only diagnostic; labelled not deployable; included to test activation-preservation upper diagnostic \\
+\bottomrule
+\end{tabular}
+\caption{Key hyperparameters and code provenance for the integrated comparison.}
+\end{table}
+
+\section{Original low-motion activation-aware results}
+The low-motion benchmark remains the primary evidence for activation preservation. High SSIM alone is not used as a sufficient criterion; the report also tracks cluster map correlation $\rho_C$, beta attenuation Atten$_C$, false normalized outside-cluster activation FN$_m$, MI stability, interpolation floor, QC, and convergence/failure diagnostics.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.22\linewidth}rrrrrr}
+\toprule
+Method & SSIM & PSNR & \$\textbackslash{}rho\_C\$ & Atten\$\_C\$ & FN\$\_m\$ & Runtime \\
+\midrule
+Corrupted input & 0.738 & 22.800 & 0.113 & 0.947 & 2.375 & 0.000 \\
+Oracle inverse motion & 0.962 & 30.580 & 0.468 & 0.999 & 0.440 & 0.074 \\
+Baseline MCICA & 0.766 & 23.189 & 0.117 & 0.933 & 2.330 & 51.307 \\
+Adaptive Static & 0.903 & 27.377 & 0.143 & 0.955 & 1.277 & 92.055 \\
+Adaptive Direct Refine & 0.955 & 30.368 & 0.331 & 0.963 & 0.639 & 32.077 \\
+Adaptive Direct Refine V2 MI & 0.956 & 30.370 & 0.324 & 0.965 & 0.642 & None \\
+Adaptive Direct Refine V2 activation-aware diagnostic & 0.955 & 30.375 & 0.326 & 0.964 & 0.653 & None \\
+Adaptive Hybrid & 0.954 & 30.383 & 0.330 & 0.972 & 0.635 & 307.705 \\
+Adaptive Iterative & 0.693 & 22.374 & 0.069 & 0.855 & 2.463 & 267.183 \\
+FSL MCFLIRT default & 0.696 & 22.500 & 0.132 & 0.911 & 1.403 & 0.220 \\
+FSL MCFLIRT refmean & 0.868 & 26.461 & 0.160 & 0.917 & 1.301 & None \\
+FSL MCFLIRT refmean+sinc & 0.868 & 26.461 & 0.160 & 0.917 & 1.301 & None \\
+\bottomrule
+\end{tabular}
+\caption{Selected low-motion current benchmark means. Values are retained from Results/current/metrics/global\_summary.csv.}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/report_summary/motion_ssim_summary.png}
+\caption{Low-motion SSIM comparison from the current benchmark.}
+\label{fig:current_ssim}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/report_summary/activation_map_corr_summary.png}
+\caption{Activation-map correlation summary. These activation-aware metrics are the main guardrail against methods that improve anatomy while washing out task signal.}
+\label{fig:current_rhoc}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/report_summary/activation_beta_attenuation_summary.png}
+\caption{Beta attenuation summary. Attenuation near one is preferred; values above one are not automatically better.}
+\label{fig:current_atten}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/expanded/fig_multicriteria_ranking.png}
+\caption{Multicriteria ranking combining image similarity, activation preservation, leakage, and runtime criteria.}
+\label{fig:current_multicriteria}
+\end{figure}
+
+
+\section{Thesis-grounded feasibility diagnostics}
+ImprovementV6 adds metrics inspired by thesis-style feasibility and stability evaluation: mutual information over time, mean pairwise MI, six-parameter residual traces, interpolation-floor MAE, distance-binned ROI FC, subject-level QC, convergence/failure diagnostics, and reference-count sensitivity. These figures make clear whether methods are plausible and stable, not merely high-SSIM.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/expanded/mi_over_time_mean_sem.png}
+\caption{Mutual information over time, mean plus SEM across subjects.}
+\label{fig:v6_mi_time}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/expanded/mean_pairwise_mi_v6.png}
+\caption{Mean pairwise mutual information with subject-level uncertainty.}
+\label{fig:v6_pairwise_mi}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/expanded/mae_vs_interpolation_floor_scatter_v6.png}
+\caption{MAE versus oracle interpolation floor. Practical methods near the identity line are closer to physically plausible inverse motion under this voxelwise metric.}
+\label{fig:v6_mae_floor}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/expanded/distance_binned_fc_v6.png}
+\caption{Distance-binned ROI FC in the low-motion setting. Similar curves are not interpreted as method failure because the low-motion regime is intentionally mild.}
+\label{fig:v6_distance_fc}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/current_low_motion/expanded/subject_qc_violins_v6.png}
+\caption{Subject-level QC stability violin plots.}
+\label{fig:v6_qc}
+\end{figure}
+
+
+\section{Figure 75 dynamic-basis FC stress test}
+The original Figure 75 was weakly separated because the default motion regime was mild. The stress rerun uses moderate/high temporally smooth motion to test whether FC distribution criteria become more informative. Completion at integration time: 19/20 subject/regime pairs and 171 metric rows.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.22\linewidth}rrrrrr}
+\toprule
+Method & SSIM & MAE & \$\textbackslash{}rho\_C\$ & Atten\$\_C\$ & FN\$\_m\$ & Short--long FC \\
+\midrule
+Oracle inverse motion & 0.960 & 25.714 & 0.614 & 1.001 & 0.268 & 0.008 \\
+FSL MCFLIRT refmean & 0.844 & 59.823 & 0.322 & 0.988 & 0.515 & -0.011 \\
+DRB-MCICA-2pass B=64 & 0.720 & 83.961 & 0.216 & 1.038 & 0.773 & 0.035 \\
+DRB activation-aware diagnostic, not deployable & 0.676 & 92.934 & 0.200 & 1.061 & 0.798 & 0.042 \\
+DRB-MCICA B=64 & 0.675 & 93.114 & 0.204 & 1.041 & 0.826 & 0.046 \\
+Adaptive Hybrid & 0.558 & 115.967 & 0.082 & 1.085 & 1.346 & 0.063 \\
+Adaptive Direct Refine & 0.546 & 123.660 & 0.123 & 1.077 & 1.212 & 0.025 \\
+Direct Refine V2 MI & 0.546 & 123.657 & 0.123 & 1.077 & 1.213 & 0.025 \\
+Corrupted input & 0.538 & 126.044 & 0.118 & 1.078 & 1.247 & 0.026 \\
+\bottomrule
+\end{tabular}
+\caption{High-motion Figure 75 stress-test means by method. These values are comparable within the stress-test regime only.}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75F_dynamic_basis_fc_distribution.png}
+\caption{Figure 75F: dynamic-basis FC distribution panel under high motion.}
+\label{fig:stress_75f}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75G_dynamic_basis_group_fc_kde.png}
+\caption{Figure 75G: group-level FC KDE with dynamic methods.}
+\label{fig:stress_75g}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75H_dynamic_basis_distance_binned_fc.png}
+\caption{Figure 75H: distance-binned FC under the stress-test setting.}
+\label{fig:stress_75h}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75I_activation_fc_tradeoff.png}
+\caption{Figure 75I: activation-versus-FC trade-off. A method that narrows FC distributions but harms activation metrics is not considered a winner.}
+\label{fig:stress_75i}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75J_dynamic_basis_interpolation_floor_ratio.png}
+\caption{Figure 75J: interpolation-floor MAE ratio for dynamic methods.}
+\label{fig:stress_75j}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75K_reference_condition_ablation.png}
+\caption{Figure 75K: reference-condition ablation. Empty/full-run-limited panels are interpreted cautiously if only K10 was selected.}
+\label{fig:stress_75k}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Results/integrated_final/figures/figure75_fc_stress/fig75L_dynamic_basis_weight_diagnostics.png}
+\caption{Figure 75L: dynamic-basis weight diagnostics.}
+\label{fig:stress_75l}
+\end{figure}
+
+
+\section{Integrated interpretation}
+The original current benchmark and the Figure 75 stress test answer different questions. Under low motion, Adaptive Direct Refine, Adaptive Hybrid, and Direct Refine V2 remain the strongest practical family because they balance SSIM/PSNR/MAE with activation preservation. FSL refmean is the fairer FSL comparator because it uses an explicit clean mean-reference target. Adaptive Iterative remains unstable or poorly tuned relative to runtime.
+
+Under moderate/high stress motion, FC distributions become more interpretable, but voxel pairs are not independent subjects; all inferential claims must use subject-level paired summaries. DRB-MCICA is scientifically useful if it improves short-distance FC inflation or distribution distance while preserving SSIM, MAE, $\rho_C$, Atten$_C$, FN$_m$, and runtime. If paired summaries do not support improvement over Adaptive Direct Refine, DRB should be described as a diagnostic extension rather than a new best method.
+
+\section{Limitations and next steps}
+\begin{itemize}
+\item The two regimes should not be pooled into one ranking because motion amplitudes, temporal smoothness, and sampled time points differ.
+\item The activation-aware diagnostic variants are synthetic upper diagnostics and not real-data deployable.
+\item Reference-condition ablation is limited in the selected full run if only K10 was evaluated.
+\item Future work should rerun any selected DRB/RADB method under the exact low-motion benchmark if a direct apples-to-apples replacement claim is needed.
+\end{itemize}
+
+\section{Final conclusion}
+The clean final story is: Adaptive Direct Refine and Adaptive Hybrid remain the most defensible practical MCICA-family methods in the original activation-aware benchmark. ImprovementV6 makes the evaluation more stable and thesis-grounded. The Figure 75 dynamic-basis stress-test extension strengthens FC-distribution diagnostics under high motion and evaluates DRB-MCICA, but those stress-test findings are complementary unless methods are regenerated under one identical configuration.
+
+\end{document}

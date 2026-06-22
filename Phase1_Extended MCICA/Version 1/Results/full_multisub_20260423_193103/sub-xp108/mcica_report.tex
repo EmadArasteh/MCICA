@@ -1,0 +1,140 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{longtable}
+\title{MCICA Synthetic Motion-Correction Benchmark Report}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Objective}
+This report benchmarks classical MCICA-style motion correction against modern extensions under controlled synthetic rigid motion corruption of a clean motor-task fMRI run.
+
+\section*{Dataset and Consistency Checks}
+\begin{itemize}
+\item Dataset root: \texttt{/scratch/earasteh/MCICA/Data/clean\_ds002336\_motorloc\_allsubs}
+\item Subject/task: \texttt{sub-xp108 / motorloc}
+\item Timepoints: 166
+\item TR (s): 2.0
+\item Run duration (s): 332.0
+\item Events within run: True
+\item Compute device: \texttt{cuda}
+\end{itemize}
+
+\section*{Data Structure Used}
+\begin{verbatim}
+MCICA Data Structure Used
+=========================
+dataset_root: /scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs
+
+Layout:
+clean_ds002336_motorloc_allsubs/
+  task-motorloc_events.tsv
+  task-motorloc_bold.json
+  sub-xp108/
+    func/
+      sub-xp108_task-motorloc_bold.nii.gz
+      sub-xp108_task-motorloc_bold.json
+
+Data checks:
+  n_timepoints: 166
+  tr_seconds: 2.0
+  run_duration_seconds: 332.0
+  events_within_run: True
+  n_events: 16
+  last_event_end: 322.0
+
+\end{verbatim}
+
+\section*{Methods}
+\begin{itemize}
+\item \textbf{baseline\_mcica}: MCICA baseline with strict joint optimizer over $(W,p,\lambda)$ (Eq.11--13 style): basis-combination weights and unmixing matrix are updated together under a Lagrange norm constraint on $p$, maximizing an Infomax-style approximation to $H(Y)-H(X)$.
+\item \textbf{amortized\_mcica}: Learned predictor for basis weights $P$ with differentiable entropy objective and a trainable linear unmixing head.
+\item \textbf{flow\_mcica}: Nonlinear flow-based unmixing objective (affine coupling flow) jointly optimized with basis weights.
+\item \textbf{adaptive\_basis\_mcica}: Adaptive two-stage basis generation (coarse proposal + local refinement) with MCICA objective optimization.
+\end{itemize}
+
+\section*{Benchmark Configuration}
+\begin{itemize}
+\item Train synthetic cases: 20
+\item Eval synthetic cases: 8
+\item Reference volumes per case: 10
+\item Basis size (fixed methods): 100
+\item Motion ranges: translation [-2.5, 2.5] voxels, rotation [-2.5, 2.5] degrees
+\end{itemize}
+
+\section*{Results Table}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & SSIM $\uparrow$ & PSNR $\uparrow$ & MSE $\downarrow$ & Param L2 Err $\downarrow$ & Runtime (s) $\downarrow$ & Objective $\uparrow$ \\
+\midrule
+corrupted & 0.8312 $\pm$ 0.0398 & 27.048 $\pm$ 1.431 & 9504.5922 $\pm$ 3064.7165 & 2.137 $\pm$ 0.526 & 0.000 $\pm$ 0.000 & - \\
+baseline\_mcica & 0.8296 $\pm$ 0.0411 & 26.993 $\pm$ 1.478 & 9588.0527 $\pm$ 3122.4785 & 2.152 $\pm$ 0.537 & 258.779 $\pm$ 113.856 & -14.647 $\pm$ 0.013 \\
+amortized\_mcica & 0.8410 $\pm$ 0.0519 & 27.935 $\pm$ 1.935 & 8248.8269 $\pm$ 3907.5370 & 1.875 $\pm$ 0.710 & 0.091 $\pm$ 0.023 & -500000037.533 $\pm$ 499999980.083 \\
+flow\_mcica & 0.7875 $\pm$ 0.0213 & 25.607 $\pm$ 0.756 & 12905.5519 $\pm$ 2107.8941 & 2.530 $\pm$ 0.334 & 0.289 $\pm$ 0.087 & 39.580 $\pm$ 5.489 \\
+adaptive\_basis\_mcica & 0.9179 $\pm$ 0.0202 & 31.266 $\pm$ 1.060 & 3401.3136 $\pm$ 1059.4013 & 0.601 $\pm$ 0.211 & 58.841 $\pm$ 3.076 & -57.246 $\pm$ 0.185 \\
+\bottomrule
+\end{tabular}
+\caption{Mean $\pm$ std across evaluation synthetic cases.}
+\end{table}
+
+\section*{Feasibility Visualization}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/objective_curve.png}
+\caption{MCICA objective curve as a function of correction displacement (first evaluation case).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/ssim_bar.png}
+\caption{SSIM comparison across methods.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/psnr_bar.png}
+\caption{PSNR comparison across methods.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/param_err_bar.png}
+\caption{Transform parameter error comparison across methods.}
+\end{figure}
+
+\section*{Slice-Level Qualitative Comparison}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for case\_000: clean, corrupted, and each correction method.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/slice_error_case_000.png}
+\caption{Absolute error maps against clean target for the same representative case.}
+\end{figure}
+
+
+\section*{Training / Optimization Histories}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/training_history.png}
+\caption{Neural-network training and optimization histories (amortized training loss and objective traces for iterative extensions).}
+\end{figure}
+
+
+\section*{Notes}
+The benchmark is intentionally synthetic-first to provide known ground truth and measurable correction quality (PSNR/SSIM/parameter error), while preserving MCICA-style objective validation.
+
+\end{document}

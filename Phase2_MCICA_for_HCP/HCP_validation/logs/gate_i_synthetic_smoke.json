@@ -1,0 +1,132 @@
+{
+  "comparison": {
+    "d0_validation": {
+      "branch": "D0",
+      "coverage_mask": "HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled_mask.nii.gz",
+      "errors": [],
+      "output_fmri": "HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled.nii.gz",
+      "shape": [
+        9,
+        10,
+        11,
+        5
+      ],
+      "status": "PASS",
+      "tr": 0.7200000286102295,
+      "validated_at": "2026-06-19T11:36:48.231074-07:00"
+    },
+    "errors": [],
+    "h0_validation": {
+      "branch": "H0",
+      "coverage_mask": "HCP_validation/tmp/gate_i_synthetic_smoke/H0/result/output/resampled_mask.nii.gz",
+      "errors": [],
+      "output_fmri": "HCP_validation/tmp/gate_i_synthetic_smoke/H0/result/output/resampled.nii.gz",
+      "shape": [
+        9,
+        10,
+        11,
+        5
+      ],
+      "status": "PASS",
+      "tr": 0.7200000286102295,
+      "validated_at": "2026-06-19T11:36:48.227444-07:00"
+    },
+    "max_abs_branch_difference": 0.0,
+    "nonmotion_contract_sha256": "38156afbb0eca65d4082f981cb190def8863052e1c18c4d155396264e1d3aed6",
+    "status": "PASS"
+  },
+  "created_at": "2026-06-19T11:37:09.984386-07:00",
+  "d0": {
+    "contract_sha256": "7ab5d81a90872e3e7686b640d4a9a99945bf12b59de108ed540e882e054c04ea",
+    "resume": "EXECUTED",
+    "runtime_seconds": 8.911886993002554,
+    "status": "PASS",
+    "validation": {
+      "branch": "D0",
+      "coverage_mask": "HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled_mask.nii.gz",
+      "errors": [],
+      "output_fmri": "HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled.nii.gz",
+      "shape": [
+        9,
+        10,
+        11,
+        5
+      ],
+      "status": "PASS",
+      "tr": 0.7200000286102295,
+      "validated_at": "2026-06-19T11:36:37.320645-07:00"
+    }
+  },
+  "h0": {
+    "contract_sha256": "107a97c5ca20c25ef0bb60a342cad4d5cc5af19f3fa84859e9d25ae79702c606",
+    "resume": "EXECUTED",
+    "runtime_seconds": 9.023909706003906,
+    "status": "PASS",
+    "validation": {
+      "branch": "H0",
+      "coverage_mask": "HCP_validation/tmp/gate_i_synthetic_smoke/H0/result/output/resampled_mask.nii.gz",
+      "errors": [],
+      "output_fmri": "HCP_validation/tmp/gate_i_synthetic_smoke/H0/result/output/resampled.nii.gz",
+      "shape": [
+        9,
+        10,
+        11,
+        5
+      ],
+      "status": "PASS",
+      "tr": 0.7200000286102295,
+      "validated_at": "2026-06-19T11:36:05.988951-07:00"
+    }
+  },
+  "pair_contract": {
+    "errors": [],
+    "nonmotion_contract_sha256": "38156afbb0eca65d4082f981cb190def8863052e1c18c4d155396264e1d3aed6",
+    "status": "PASS"
+  },
+  "real_data_processing_started": false,
+  "resume": {
+    "D0": {
+      "contract_sha256": "7ab5d81a90872e3e7686b640d4a9a99945bf12b59de108ed540e882e054c04ea",
+      "resume": "SKIPPED_VALID_COMPLETE_OUTPUT",
+      "status": "PASS",
+      "validation": {
+        "branch": "D0",
+        "coverage_mask": "HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled_mask.nii.gz",
+        "errors": [],
+        "output_fmri": "HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled.nii.gz",
+        "shape": [
+          9,
+          10,
+          11,
+          5
+        ],
+        "status": "PASS",
+        "tr": 0.7200000286102295,
+        "validated_at": "2026-06-19T11:37:09.984342-07:00"
+      }
+    },
+    "H0": {
+      "contract_sha256": "107a97c5ca20c25ef0bb60a342cad4d5cc5af19f3fa84859e9d25ae79702c606",
+      "resume": "SKIPPED_VALID_COMPLETE_OUTPUT",
+      "status": "PASS",
+      "validation": {
+        "branch": "H0",
+        "coverage_mask": "HCP_validation/tmp/gate_i_synthetic_smoke/H0/result/output/resampled_mask.nii.gz",
+        "errors": [],
+        "output_fmri": "HCP_validation/tmp/gate_i_synthetic_smoke/H0/result/output/resampled.nii.gz",
+        "shape": [
+          9,
+          10,
+          11,
+          5
+        ],
+        "status": "PASS",
+        "tr": 0.7200000286102295,
+        "validated_at": "2026-06-19T11:36:59.109312-07:00"
+      }
+    }
+  },
+  "root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_synthetic_smoke",
+  "slurm_submitted": false,
+  "status": "PASS"
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "dataset": "synthetic",
+    "subject": "sub-bw01",
+    "method": "adaptive_hybrid_mcica",
+    "time_index": 0,
+    "runtime_sec": 1.4016940593719482,
+    "status": "success",
+    "estimated_params": [
+      -0.6612576246261597,
+      0.13919685781002045,
+      0.7758268117904663,
+      -1.127559781074524,
+      -0.4540659487247467,
+      -0.9259065985679626
+    ],
+    "objective": -1.917236897847419,
+    "n_basis": 4,
+    "output_path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Results/step6_all_adaptives_smoke/synthetic/sub-bw01/corrected_outputs/adaptive_hybrid_mcica/sub-bw01_adaptive_hybrid_mcica_selected.nii.gz"
+  }
+]

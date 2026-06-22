@@ -1,0 +1,51 @@
+schema_version: 1
+gate: I
+component: common_nonmotion_resources
+analysis:
+  mode: no-gdc-sensitivity
+  hcp_parity: false
+  label: NO-GDC SENSITIVITY / NON-PARITY
+  GradientDistortionCoeffs: NONE
+distortion_and_registration:
+  implementation: HCP fMRIVolume DistortionCorrectionAndEPIToT1wReg
+  susceptibility_method: TOPUP
+  effective_echo_spacing_seconds: 0.00058
+  spin_echo_negative: LR
+  spin_echo_positive: RL
+  unwarp_direction:
+    LR: x-
+    RL: x
+  topup_config: /opt/HCP/HCPpipelines/global/config/b02b0.cnf
+  epi_to_t1w_dof: 6
+  preregistration: epi_reg
+  final_registration: FreeSurfer bbregister
+  use_susceptibility_jacobian: true
+  bias_correction: LEGACY
+  bias_correction_reason: >-
+    The historical 3T HCP-YA volume pipeline used the structural bias field.
+    This Stage-1 no-GDC comparison freezes that policy and applies the same
+    resulting resources to H0 and D0.
+sharing_contract:
+  one_resource_set_per_subject_run: true
+  h0_d0_use_identical_resources: true
+  motion_estimation_performed: false
+  scientific_timeseries_resampling_performed: false
+outputs:
+  - fmri2struct.nii.gz
+  - zero_gdc_warp.nii.gz
+  - registered_sbref.nii.gz
+  - topup_jacobian_t1w.nii.gz
+  - qa_t1w_mul_epi.nii.gz
+  - exact_command.sh
+  - runtime_versions.txt
+  - provenance.json
+  - output_validation.json
+failure_policy:
+  fail_on_missing_input: true
+  fail_on_nonfinite_output: true
+  fail_on_nonzero_no_gdc_warp: true
+  fail_on_output_collision: true
+  safe_resume_requires_identical_contract: true
+authorization:
+  environment_variable: GATE_I_COMMON_REAL_DATA_AUTHORIZED
+  required_value: YES

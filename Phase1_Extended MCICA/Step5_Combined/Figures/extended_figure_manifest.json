@@ -1,0 +1,202 @@
+[
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F01_completed_pair_status.png",
+    "caption": "Configured pair completion audit. Only green pairs are used for paired real/synthetic claims.",
+    "section": "analysis_set"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F02_image_fidelity_mean_sd.png",
+    "caption": "Mean +/- subject-level SD for SSIM, PSNR, and MAE across completed pairs.",
+    "section": "main_results"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F03_baseline_adaptive_pair_deltas.png",
+    "caption": "Pairwise baseline-to-adaptive differences. Positive values favor adaptive.",
+    "section": "main_results"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F04_subject_method_mae_heatmap.png",
+    "caption": "Subject-by-method heatmap for mae_mean.",
+    "section": "subject_variability"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F05_subject_method_ssim_heatmap.png",
+    "caption": "Subject-by-method heatmap for ssim_mean.",
+    "section": "subject_variability"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F06_case_metric_distributions.png",
+    "caption": "Case-level MAE and SSIM distributions over all analyzed time points.",
+    "section": "case_level"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F07_fc_wasserstein_mean_sd.png",
+    "caption": "FC Wasserstein distance to clean/truth distribution; lower is closer to truth.",
+    "section": "fc"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F08_fc_wasserstein_by_pair.png",
+    "caption": "Per-pair FC Wasserstein trajectories by method.",
+    "section": "fc"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F09_activation_preservation_summary.png",
+    "caption": "Activation whole-map, cluster-level, and beta-retention summaries.",
+    "section": "activation"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F10_motion_fidelity_vs_activation_preservation.png",
+    "caption": "Tradeoff plot linking motion fidelity to cluster-level activation preservation.",
+    "section": "activation"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F11_beta_vs_false_activation.png",
+    "caption": "Activation beta retention plotted against normalized false outside-cluster activation.",
+    "section": "activation"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F12_runtime_summary.png",
+    "caption": "Recorded runtime summaries. These are reported but not treated as end-to-end deployment budgets.",
+    "section": "runtime"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F13_timecourse_mae_mean.png",
+    "caption": "Mean case-level MAE by time index across completed subjects.",
+    "section": "case_level"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F14_timecourse_ssim_mean.png",
+    "caption": "Mean case-level SSIM by time index across completed subjects.",
+    "section": "case_level"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/extended/F15_oracle_gap.png",
+    "caption": "Deployable-method gap to the non-deployable oracle inverse-motion comparator.",
+    "section": "main_results"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair01_real_sub-xp101_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 1 real/sub-xp101.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair01_synthetic_sub-bw01_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 1 synthetic/sub-bw01.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair01_activation_targets.png",
+    "caption": "Activation target, activation cluster, and clean anatomy slices for completed pair 1.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair01_real_sub-xp101_residual_montage.png",
+    "caption": "Residual montage for pair 1 real/sub-xp101: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair01_synthetic_sub-bw01_residual_montage.png",
+    "caption": "Residual montage for pair 1 synthetic/sub-bw01: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair02_real_sub-xp102_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 2 real/sub-xp102.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair02_synthetic_sub-bw02_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 2 synthetic/sub-bw02.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair02_activation_targets.png",
+    "caption": "Activation target, activation cluster, and clean anatomy slices for completed pair 2.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair02_real_sub-xp102_residual_montage.png",
+    "caption": "Residual montage for pair 2 real/sub-xp102: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair02_synthetic_sub-bw02_residual_montage.png",
+    "caption": "Residual montage for pair 2 synthetic/sub-bw02: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair04_real_sub-xp104_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 4 real/sub-xp104.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair04_synthetic_sub-bw04_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 4 synthetic/sub-bw04.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair04_activation_targets.png",
+    "caption": "Activation target, activation cluster, and clean anatomy slices for completed pair 4.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair04_real_sub-xp104_residual_montage.png",
+    "caption": "Residual montage for pair 4 real/sub-xp104: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair04_synthetic_sub-bw04_residual_montage.png",
+    "caption": "Residual montage for pair 4 synthetic/sub-bw04: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair05_real_sub-xp105_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 5 real/sub-xp105.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair05_synthetic_sub-bw05_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 5 synthetic/sub-bw05.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair05_activation_targets.png",
+    "caption": "Activation target, activation cluster, and clean anatomy slices for completed pair 5.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair05_real_sub-xp105_residual_montage.png",
+    "caption": "Residual montage for pair 5 real/sub-xp105: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair05_synthetic_sub-bw05_residual_montage.png",
+    "caption": "Residual montage for pair 5 synthetic/sub-bw05: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair06_real_sub-xp106_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 6 real/sub-xp106.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair06_synthetic_sub-bw06_fc_distribution.png",
+    "caption": "Per-subject FC distribution diagnostic for pair 6 synthetic/sub-bw06.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair06_activation_targets.png",
+    "caption": "Activation target, activation cluster, and clean anatomy slices for completed pair 6.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair06_real_sub-xp106_residual_montage.png",
+    "caption": "Residual montage for pair 6 real/sub-xp106: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  },
+  {
+    "path": "/scratch/earasteh/MCICA/Step5_Combined/Figures/per_subject/pair06_synthetic_sub-bw06_residual_montage.png",
+    "caption": "Residual montage for pair 6 synthetic/sub-bw06: clean, corrupted, deployable methods, and oracle at a high-motion time point.",
+    "section": "per_subject"
+  }
+]

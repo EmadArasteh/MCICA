@@ -1,0 +1,17 @@
+gradient_distortion:
+  generated_at: 2026-06-19T00:31:52-07:00
+  canonical_path: /scratch/earasteh/Datasets/HCP_YA_2025/resources/software/gradient_coefficients/coeff_SC72C_Skyra.grad
+  present: false
+  readable: false
+  nonempty: false
+  basic_format_valid: false
+  valid_for_configuration: false
+  size_bytes: null
+  sha256: null
+  validation_detail: File is absent
+  source_requirement: authorized Siemens or authorized HCP source
+  redistribution_allowed: false
+  selected_primary_mode: blocked
+  sensitivity_mode_available: true
+  sensitivity_scientific_label: NO-GDC SENSITIVITY / NON-PARITY
+  implicit_fallback_allowed: false

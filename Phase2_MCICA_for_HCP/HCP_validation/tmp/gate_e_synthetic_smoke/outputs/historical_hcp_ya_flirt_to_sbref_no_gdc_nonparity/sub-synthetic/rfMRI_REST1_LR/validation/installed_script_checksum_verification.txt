@@ -1,0 +1,4 @@
+/opt/HCP/HCPpipelines/fMRIVolume/GenericfMRIVolumeProcessingPipeline.sh: OK
+/opt/HCP/HCPpipelines/fMRIVolume/scripts/MotionCorrection.sh: OK
+/opt/HCP/HCPpipelines/global/scripts/mcflirt.sh: OK
+/opt/HCP/HCPpipelines/global/scripts/mcflirt_acc.sh: OK

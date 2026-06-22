@@ -1,0 +1,22 @@
+# MCICA Step 2 v2 Implementation Audit
+
+- **Copy v1 code and reference artifacts**: `done` — Step 2/Code and Step 2/reference_v1 are populated.
+- **Brain-mask restriction**: `done` — brain_mask.py creates masks; metrics/objective calls consume mask indices; masks saved as NIfTI with diagnostics.
+- **Full-brain objective mode**: `done` — Default config uses objective_voxel_mode=full_brain_mask; debug intentionally uses a bounded subset for smoke testing.
+- **Synthetic activation ground truth**: `done` — synthetic_activation.py builds A_spatial, h(t), A_4d, true_4d, corrupted_4d, motion/inverse params and saves them.
+- **Activation preservation metrics**: `done` — activation_metrics.py and activation_mass_metrics.py report map correlation, Dice, centroid, beta attenuation, false outside-cluster activation, mass/centroid trajectory.
+- **Frequency-domain task-power preservation**: `partial` — Not yet a separate PSD CSV/figure; activation GLM and temporal correlation are implemented.
+- **Activation-amplitude ROC**: `deferred` — Listed in Improvementv2 as a sweep; not part of current debug/full core run.
+- **Variance scatter inside/outside activation**: `done` — variance_scatter_analysis.py writes inside/outside-cluster variance reduction CSVs and figures.
+- **FSL MCFLIRT comparison**: `available` — fsl_integration.py runs mcflirt when enabled; launcher loads fsl/6.0.7.20 and fails early if missing.
+- **Regression leakage / GLM variance partitioning**: `done` — regression_leakage_analysis.py implements NumPy GLM R2/task-motion partitioning without statsmodels.
+- **Compositional nuisance regression (CNR)**: `deferred` — Creative extension in Improvementv2; not implemented in this core v2 pass.
+- **Basis/source interpretability**: `partial` — Top-k weights, transforms, distance to true inverse, effective basis count, and adaptive ancestry are saved; decomposition images/trust maps are not yet generated.
+- **Adaptive static/iterative/direct/hybrid**: `done` — adaptive_static, adaptive_iterative, adaptive_direct_refine, and adaptive_hybrid methods are runnable.
+- **Expanded amortized features**: `done` — amortized_feature_extraction.py builds expanded reference features; current and expanded amortized variants are reported.
+- **Held-out activation generalisation**: `partial` — Current/expanded amortized variants are separated; explicit held-out no-activation vs activation KL test is not yet implemented.
+- **Reference-contamination test**: `deferred` — Same-run activated references are used; clean-baseline reference mode sweep is not yet implemented.
+- **Bootstrap CIs**: `deferred` — Mean/std summaries are generated; bootstrap confidence intervals are not yet implemented.
+- **Consensus and fixed-budget runtime parity**: `deferred` — Improvementv2 marks these as creative ablations; not implemented in core v2.
+- **Quality-control tests**: `done` — Code/tests/test_step2_v2_core.py covers masks, activation, transforms, objectives, features, adaptive/refine, GLM, and FSL detection; Code/tests/test_activation_metrics_sanity.py exercises activation metric identities on synthetic volumes.
+- **Dedicated Step 2/Report LaTeX/PDF**: `done` — Each run writes latest and timestamped LaTeX/PDF files into Step 2/Report.

@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T08:56:43.893379+00:00",
+  "dataset": "real",
+  "subject": "sub-xp105",
+  "method": "corrupted_input",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs/sub-xp105/func/sub-xp105_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/real/sub-xp105/corrected_outputs/corrupted_input/sub-xp105_corrupted_input.nii.gz",
+  "git_commit": "unknown",
+  "pid": 443143,
+  "content_sha256": "eee684124ebb33cbf22a1c3d228d69aec5cd2ac3d8250a0acc18b3098d16b0b3",
+  "profile": "full"
+}

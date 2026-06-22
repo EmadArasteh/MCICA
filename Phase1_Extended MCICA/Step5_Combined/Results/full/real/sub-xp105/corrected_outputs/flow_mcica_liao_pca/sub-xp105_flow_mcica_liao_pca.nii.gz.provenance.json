@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T08:57:04.102414+00:00",
+  "dataset": "real",
+  "subject": "sub-xp105",
+  "method": "flow_mcica_liao_pca",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs/sub-xp105/func/sub-xp105_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/real/sub-xp105/corrected_outputs/flow_mcica_liao_pca/sub-xp105_flow_mcica_liao_pca.nii.gz",
+  "git_commit": "unknown",
+  "pid": 443143,
+  "content_sha256": "9ef012fe481a893a60d0de93ac0a65e0326cf0936e3edb1d189113361fd4588e",
+  "profile": "full"
+}

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\title{Figure 75 Dynamic Recomputed-Basis FC Stress Test}
+\author{MCICA Step 2}
+\date{20260519_185644}
+\begin{document}
+\maketitle
+\section{Dynamic recomputed-basis and reference-adaptive stress test}
+The original Figure 75 was weakly separated because the default synthetic motion regime was mild. This standalone, non-destructive rerun creates moderate/high temporally smooth motion and evaluates dynamic recomputed-basis MCICA plus reference-adaptive ablations. All claims use subject-level summaries; voxel-pair samples are used only to estimate distributions, not as independent subjects.
+
+\paragraph{Methods.} Adaptive Direct Refine is used as the practical seed. DRB-MCICA builds a local transform cloud around that seed, recomputes basis images per subject and frame, and solves constrained nonnegative weights. DRB-MI-prefilter scores candidates by MI/NCC before convex mixing. Activation-aware DRB is labelled as synthetic-only and not deployable.
+
+\paragraph{Selection.} Selected/fallback dynamic candidates: DRB\_activation\_aware\_diagnostic, DRB\_MI\_prefilter\_128\_to32, DRB\_B64 .
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & SSIM & rhoC & Short--long FC & MAE/oracle\\
+\midrule
+Corrupted & 0.4143 & -0.0062 & -0.0801 & 5.805 \\
+Oracle & 0.9533 & 0.2530 & -0.0339 & 1.000 \\
+Adaptive Direct Refine & 0.4247 & -0.0006 & -0.0758 & 5.715 \\
+DRB-MCICA & 0.5319 & 0.0512 & -0.0626 & 4.711 \\
+DRB-MI-prefilter & 0.5331 & 0.0659 & -0.0577 & 4.693 \\
+DRB activation-aware diagnostic, not deployable & 0.5533 & 0.0814 & -0.0847 & 4.550 \\
+\bottomrule
+\end{tabular}
+\caption{Subject/regime-level summary. Lower short--long FC and MAE/oracle are better; rhoC and SSIM must remain stable for FC improvement to be considered useful.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75F_dynamic_basis_fc_distribution.png}
+\caption{fig75F dynamic basis fc distribution.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75G_dynamic_basis_group_fc_kde.png}
+\caption{fig75G dynamic basis group fc kde.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75H_dynamic_basis_distance_binned_fc.png}
+\caption{fig75H dynamic basis distance binned fc.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75I_activation_fc_tradeoff.png}
+\caption{fig75I activation fc tradeoff.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75J_dynamic_basis_interpolation_floor_ratio.png}
+\caption{fig75J dynamic basis interpolation floor ratio.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75K_reference_condition_ablation.png}
+\caption{fig75K reference condition ablation.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig75L_dynamic_basis_weight_diagnostics.png}
+\caption{fig75L dynamic basis weight diagnostics.}
+\end{figure}
+
+\section{Cautious interpretation}
+The stress test can show whether FC distributions separate under stronger smooth motion, but it does not make voxel-pair-level inferential claims. A dynamic-basis method is considered promising only when FC improves without sacrificing SSIM, MAE, rhoC, AttenC, or FNm. If no method improves over Adaptive Direct Refine by paired subject-level summaries, the main contribution is the stronger predefined Figure 75 stress test and reference-condition ablation.
+\end{document}

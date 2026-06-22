@@ -1,0 +1,11 @@
+{
+  "n_bins": 64,
+  "mask_definition": "Step3 auto_union brain mask from selected reference mean",
+  "intensity_normalization": "0.5-99.5 percentile clipping per pair before fixed-bin histogram",
+  "reference_timepoint": 73,
+  "timepoints_used": [
+    0,
+    1
+  ],
+  "whether_mi_is_raw_or_normalized": "raw"
+}

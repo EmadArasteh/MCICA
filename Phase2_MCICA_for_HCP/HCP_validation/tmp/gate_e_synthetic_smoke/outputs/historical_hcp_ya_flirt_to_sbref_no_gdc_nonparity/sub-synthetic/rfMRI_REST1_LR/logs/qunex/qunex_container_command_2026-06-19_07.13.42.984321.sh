@@ -1,0 +1,2 @@
+source /opt/qunex/env/qunex_environment.sh
+bash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_e_synthetic_smoke/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-synthetic/rfMRI_REST1_LR/container_payload.sh

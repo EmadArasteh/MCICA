@@ -1,0 +1,123 @@
+{
+  "python": {
+    "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python",
+    "version": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]"
+  },
+  "commands": {
+    "fslmaths": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/fslmaths",
+    "flirt": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/flirt",
+    "fnirt": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/fnirt",
+    "mcflirt": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/mcflirt",
+    "topup": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/topup",
+    "applytopup": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/applytopup",
+    "applywarp": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/applywarp",
+    "convertwarp": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/convertwarp",
+    "melodic": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/melodic",
+    "fix": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/fix",
+    "dual_regression": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/dual_regression",
+    "fugue": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/fugue",
+    "fsl_sub": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20/share/fsl/bin/fsl_sub",
+    "wb_command": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/connectomeworkbench/2.0.1/bin/wb_command",
+    "3dvolreg": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcc12/afni/26.0.09/bin/3dvolreg",
+    "afni": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcc12/afni/26.0.09/bin/afni",
+    "apptainer": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/apptainer/1.4.5/bin/apptainer",
+    "gradient_unwarp.py": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/gradient_unwarp.py",
+    "sbatch": "/opt/software/slurm/bin/sbatch",
+    "squeue": "/opt/software/slurm/bin/squeue",
+    "sinfo": "/opt/software/slurm/bin/sinfo"
+  },
+  "modules": {
+    "numpy": {
+      "status": "READY",
+      "version": "1.26.4",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/numpy/__init__.py"
+    },
+    "scipy": {
+      "status": "READY",
+      "version": "1.17.0",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/scipy/__init__.py"
+    },
+    "pandas": {
+      "status": "READY",
+      "version": "3.0.0",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/pandas/__init__.py"
+    },
+    "nibabel": {
+      "status": "READY",
+      "version": "5.4.2",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/nibabel/__init__.py"
+    },
+    "nilearn": {
+      "status": "READY",
+      "version": "0.13.1",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/nilearn/__init__.py"
+    },
+    "sklearn": {
+      "status": "READY",
+      "version": "1.8.0",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/sklearn/__init__.py"
+    },
+    "statsmodels": {
+      "status": "READY",
+      "version": "0.14.6",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/statsmodels/__init__.py"
+    },
+    "matplotlib": {
+      "status": "READY",
+      "version": "3.10.8",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/matplotlib/__init__.py"
+    },
+    "psutil": {
+      "status": "READY",
+      "version": "7.2.2",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/psutil/__init__.py"
+    },
+    "pydantic": {
+      "status": "READY",
+      "version": "2.12.5",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/pydantic/__init__.py"
+    },
+    "pytest": {
+      "status": "READY",
+      "version": "9.0.2",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/pytest/__init__.py"
+    },
+    "yaml": {
+      "status": "READY",
+      "version": "6.0.3",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/yaml/__init__.py"
+    },
+    "torch": {
+      "status": "READY",
+      "version": "2.11.0",
+      "path": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/lib/python3.11/site-packages/torch/__init__.py"
+    },
+    "gradunwarp": {
+      "status": "READY",
+      "version": "installed",
+      "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/software/gradunwarp-1.2.3/gradunwarp/__init__.py"
+    }
+  },
+  "torch": {
+    "version": "2.11.0",
+    "compiled_cuda": "12.9",
+    "cuda_available": false,
+    "gpu": null
+  },
+  "environment": {
+    "HCPPIPEDIR": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/HCPpipelines-v5.0.0",
+    "FSLDIR": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v3/Core/fsl/6.0.7.20",
+    "FREESURFER_HOME": "",
+    "FS_LICENSE": "/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt",
+    "CARET7DIR": "/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/connectomeworkbench/2.0.1/bin",
+    "HCP_DATA_ROOT": "/scratch/earasteh/Datasets/HCP_YA_2025"
+  },
+  "versions": {
+    "fsl": "6.0.7.20",
+    "workbench": "Connectome Workbench",
+    "afni": "Precompiled binary 1: Mar  4 2026 (Version AFNI_99.99.99 'Alexios V Doukas the Bushy-eyebrowed')",
+    "apptainer": "apptainer version 1.4.5",
+    "slurm": "slurm 24.11.6",
+    "hcp_pipelines": "v5.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "brain_radius_vox_95pct": 48.83102084377354,
+  "direct_match_voxels": 4000,
+  "direct_recovery_maxiter": 12,
+  "fc_pairs": 30000,
+  "fc_voxels": 1200,
+  "irls_iterations": 5,
+  "motion_structure": {
+    "saved_motion_full_lag1": {
+      "mean_abs": 0.03645780914289745,
+      "rx": -0.016814631282018343,
+      "ry": -0.00038650310265583404,
+      "rz": 0.01308519848325683,
+      "tx": -0.0743855976592487,
+      "ty": -0.035824523592155065,
+      "tz": -0.07825040073804991
+    },
+    "saved_motion_full_lag1_mean_abs": 0.03645780914289745,
+    "saved_motion_lag1": {
+      "mean_abs": 0.28992166760204,
+      "rx": 0.3170107704218005,
+      "ry": -0.27467572071817337,
+      "rz": -0.07834866700169127,
+      "tx": 0.05937195592062561,
+      "ty": -0.11440331435596836,
+      "tz": -0.8957195771939812
+    },
+    "saved_motion_lag1_mean_abs": 0.28992166760204
+  },
+  "quadratic_voxels": 3000,
+  "rotation_voxel_scale": 0.8522620908338278,
+  "runtime_sec": 107.33311486244202,
+  "seed": 42,
+  "seed_match_voxels": 4000,
+  "source_results": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Results/full/synthetic/sub-bw01",
+  "status": {
+    "A": "completed",
+    "B": "completed",
+    "C": "completed"
+  },
+  "subject": "sub-bw01",
+  "time_indices": [
+    0,
+    32,
+    65,
+    97,
+    130,
+    162
+  ]
+}

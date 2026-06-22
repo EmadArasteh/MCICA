@@ -1,0 +1,44 @@
+{
+  "script": "run_step3_one_subject_benchmark.py",
+  "subject": "sub-xp101",
+  "dataset_root": "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs",
+  "bold_shape": [
+    106,
+    106,
+    32,
+    163
+  ],
+  "time_indices": [
+    0,
+    32,
+    64,
+    97,
+    129,
+    162
+  ],
+  "reference_indices": [
+    73,
+    75,
+    74,
+    72,
+    58,
+    120,
+    81,
+    71,
+    94,
+    63
+  ],
+  "mask": {
+    "source": "auto_union",
+    "threshold_method": "otsu",
+    "n_voxels": 94768,
+    "total_voxels": 359552,
+    "mask_volume_fraction": 0.26357244571021715,
+    "plausible_fraction": true,
+    "erosion_iters": 0,
+    "dilation_iters": 0
+  },
+  "device": "cpu",
+  "n_case_rows": 72,
+  "n_methods": 12
+}

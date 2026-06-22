@@ -1,0 +1,37 @@
+schema_version: 1
+configuration_id: historical_hcp_ya_flirt_to_sbref_gdc_parity
+method_id: historical_hcp_ya_flirt_to_sbref_gdc_parity
+method_description: >-
+  Historical 3T HCP-YA FLIRT-to-SBRef motion-estimation baseline under
+  HCP-parity gradient-distortion correction.
+analysis:
+  analysis_class: primary
+  scientific_label: HCP-PARITY / GDC-ENABLED
+  gdc_mode: parity
+  GradientDistortionCoeffs: /scratch/earasteh/Datasets/HCP_YA_2025/resources/software/gradient_coefficients/coeff_SC72C_Skyra.grad
+  gdc_enabled: true
+  hcp_parity: true
+  allow_implicit_fallback: false
+  availability_policy: fail_closed_while_coefficient_absent
+baseline:
+  motion_correction_type: FLIRT
+  reference_policy: run_specific_sbref
+  cross_run_reference_used: false
+  fMRIReferenceReg_argument: linear
+  fMRIReferenceReg_effective_role: NOT_APPLICABLE
+  selected_for_current_execution: false
+runtime:
+  container: /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif
+  expected_container_sha256: af05be53fd3d4e70c28a12b6fa6d8f5429a5b7ac2a34ac8e106d97dc497d1b34
+  qunex_version: 1.4.3
+  hcp_pipelines_version: Post-v5.0.0-2463d59
+  hcp_pipelines_commit: 2463d59492a4552874f94a318358614b44cce5bc
+  fsl_version: 6.0.7.19
+integrity:
+  source_paper_sha256: 567901babdff7d2a7d18c708fb927c5fb62caafeccd55d3a325e19fc30516481
+  installed_official_scripts:
+    /opt/HCP/HCPpipelines/fMRIVolume/GenericfMRIVolumeProcessingPipeline.sh: 1a4dc8c9928d5c04fe638cba0570d33ff7f66cacd124fd3e971d4f972cc08547
+    /opt/HCP/HCPpipelines/fMRIVolume/scripts/MotionCorrection.sh: 5a8a39fcd77219cbcea2c496ee96dffbb5c3e44f1edd946546a3666c50a08bcb
+    /opt/HCP/HCPpipelines/global/scripts/mcflirt.sh: 76a7dca4ea95122a6f0a0442ea0f7fb31fe2cc3162aa530c8ec52d4d041e2a0d
+    /opt/HCP/HCPpipelines/global/scripts/mcflirt_acc.sh: 146187c008da2358c05f67e89cd14b9d6c343bc5ca0b75ce5bb30cbf981f014a
+

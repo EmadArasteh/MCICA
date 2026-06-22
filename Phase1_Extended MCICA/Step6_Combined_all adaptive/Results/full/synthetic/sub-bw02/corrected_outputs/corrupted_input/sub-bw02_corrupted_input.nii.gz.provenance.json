@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T16:12:05.029178+00:00",
+  "dataset": "synthetic",
+  "subject": "sub-bw02",
+  "method": "corrupted_input",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/BrainWeb/generated/brainweb_synthetic_motorloc_allsubs/sub-bw02/func/sub-bw02_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/synthetic/sub-bw02/corrected_outputs/corrupted_input/sub-bw02_corrupted_input.nii.gz",
+  "git_commit": "unknown",
+  "pid": 2235893,
+  "content_sha256": "dc56457b3f8f04e265e29f4c4ed4793526c267fa07dddcca216156fa03523219",
+  "profile": "full"
+}

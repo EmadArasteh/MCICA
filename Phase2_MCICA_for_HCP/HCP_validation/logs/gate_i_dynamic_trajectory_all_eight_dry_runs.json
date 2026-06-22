@@ -1,0 +1,515 @@
+{
+  "created_at": "2026-06-19T12:01:13.431032-07:00",
+  "errors": [],
+  "note": "Gate H initializer artifacts are planned prerequisites and are not required for the no-processing dry run.",
+  "processing_started": false,
+  "real_data_smoke": "NOT YET AUTHORIZED",
+  "records": [
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST1_LR",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "high",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR.nii.gz",
+      "run": "rfMRI_REST1_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST1_RL",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "high",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL.nii.gz",
+      "run": "rfMRI_REST1_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST2_LR",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "high",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR.nii.gz",
+      "run": "rfMRI_REST2_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST2_RL",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "high",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL.nii.gz",
+      "run": "rfMRI_REST2_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST1_LR",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "mid",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR.nii.gz",
+      "run": "rfMRI_REST1_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST1_RL",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "mid",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL.nii.gz",
+      "run": "rfMRI_REST1_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL_SBRef.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST2_LR",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "mid",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR.nii.gz",
+      "run": "rfMRI_REST2_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR_SBRef.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "initializer_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST2_RL",
+      "initializer_present": false,
+      "input_validation": {
+        "errors": [],
+        "frame_count": 1200,
+        "processing_started": false,
+        "status": "PASS"
+      },
+      "motion_group": "mid",
+      "planned_output": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL",
+      "processing_started": false,
+      "production_settings": {
+        "confidence_schedule": {
+          "acceleration_clip": [
+            0.002,
+            0.08
+          ],
+          "rule": "min-max normalized seed reference-loss badness",
+          "velocity_clip": [
+            0.005,
+            0.15
+          ]
+        },
+        "direct_refine": {
+          "bound_rotation": 5.0,
+          "bound_translation": 5.0,
+          "maxiter": 40,
+          "normalize_mse": false,
+          "reconstruction_order": 3,
+          "revert_on_worse": true
+        },
+        "local_quadratic": {
+          "finite_difference_steps": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "interpolation_order": 1,
+          "maximum_voxels": 3000,
+          "random_seed": 42,
+          "ridge": 1e-05
+        },
+        "temporal_smoother": {
+          "huber_delta": 1.0,
+          "irls_iterations": 5,
+          "lambda_acceleration": 0.02,
+          "lambda_seed": 0.1,
+          "lambda_velocity": 0.05,
+          "ridge": 1e-05,
+          "rotation_bound_deg": 2.0,
+          "translation_bound_vox": 1.0,
+          "use_temporal_terms": true
+        }
+      },
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL.nii.gz",
+      "run": "rfMRI_REST2_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL_SBRef.nii.gz",
+      "subject_id": "792564"
+    }
+  ],
+  "run_count": 8,
+  "status": "PASS"
+}

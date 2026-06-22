@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "validated_at": "2026-06-19T07:13:48.876925-07:00",
+  "subject_id": "synthetic",
+  "run": "rfMRI_REST1_LR",
+  "motion_parameter_rows": 5,
+  "matrix_count": 5,
+  "matrix_determinant_min": 0.9999999161614774,
+  "matrix_determinant_max": 1.0000000178764856,
+  "temporary_series": {
+    "status": "DELETED_AFTER_VALIDATION",
+    "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_e_synthetic_smoke/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-synthetic/rfMRI_REST1_LR/workspace/temporary_resampled_series.nii.gz",
+    "scientific_output": false,
+    "errors": []
+  },
+  "temporary_series_scientific_output": false,
+  "coverage_diagnostic_is_brain_mask": false,
+  "errors": [],
+  "temporary_series_validation_status_before_deletion": "PASS",
+  "temporary_series_deleted_after_validation": true
+}

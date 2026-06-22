@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-06-19T11:49:53.183293-07:00",
+  "d0_contamination_score": 0.9743955395157735,
+  "guardrails": {
+    "checks": {
+      "edge_sharpness_loss": false,
+      "effective_dof_loss": false,
+      "excess_censored_frames": false,
+      "gm_variance_loss": false,
+      "spatial_fwhm_increase": false,
+      "temporal_sd_loss": false,
+      "tsnr_loss": false
+    },
+    "contamination_improved": true,
+    "likely_smoothing_or_signal_loss_false_win": false,
+    "status": "PASS",
+    "triggered": []
+  },
+  "h0_contamination_score": 0.9979138332401442,
+  "real_data_processing_started": false,
+  "root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_j_synthetic_smoke",
+  "status": "PASS",
+  "validation": {
+    "component_metric_rows": 6,
+    "errors": [],
+    "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_j_synthetic_smoke/outputs",
+    "status": "PASS",
+    "validated_at": "2026-06-19T11:49:53.178606-07:00"
+  }
+}

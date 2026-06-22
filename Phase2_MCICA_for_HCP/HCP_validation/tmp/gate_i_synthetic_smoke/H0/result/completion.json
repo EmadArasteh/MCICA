@@ -1,0 +1,7 @@
+{
+  "completed_at": "2026-06-19T11:36:16.952281-07:00",
+  "contract_sha256": "107a97c5ca20c25ef0bb60a342cad4d5cc5af19f3fa84859e9d25ae79702c606",
+  "provenance_sha256": "f7025b566b1ed16f1a1cd31d9a64e083cbae49a0e3705c2e2e4337a2b9717057",
+  "resampling_audit_sha256": "1ff05185d4e650ad74ea72ec5dec3b79f6b28d4ca1ae2333aea3548d38837762",
+  "status": "PASS"
+}

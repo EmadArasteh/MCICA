@@ -1,0 +1,13 @@
+=== QuNex ===
+/usr/bin/bash: line 4: qunex: command not found
+=== FSL ===
+FSLDIR=UNSET
+/usr/bin/bash: line 9: flirt: command not found
+=== FreeSurfer ===
+FREESURFER_HOME=UNSET
+/usr/bin/bash: line 13: recon-all: command not found
+=== Workbench ===
+/usr/bin/bash: line 16: wb_command: command not found
+=== HCP Pipelines ===
+/opt/HCP/HCPpipelines
+/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/HCPpipelines-v5.0.0

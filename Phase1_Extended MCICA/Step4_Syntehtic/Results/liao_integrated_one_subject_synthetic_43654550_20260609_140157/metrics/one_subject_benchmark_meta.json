@@ -1,0 +1,48 @@
+{
+  "script": "run_step3_one_subject_benchmark.py",
+  "subject": "sub-bw01",
+  "dataset_root": "/scratch/earasteh/MCICA/Data/BrainWeb/generated/brainweb_synthetic_motorloc_allsubs",
+  "dataset_name": "BrainWeb anatomical synthetic motorloc BOLD",
+  "dataset_description": "Y(x,y,z,t) = A(x,y,z) * (1 + sum_k beta_k * M_k(x,y,z) * h_k(t))",
+  "benchmark_family": "Step4 synthetic one-subject",
+  "bold_shape": [
+    106,
+    106,
+    32,
+    163
+  ],
+  "time_indices": [
+    0,
+    32,
+    64,
+    97,
+    129,
+    162
+  ],
+  "reference_indices": [
+    12,
+    32,
+    52,
+    72,
+    92,
+    112,
+    152,
+    132,
+    7,
+    8
+  ],
+  "mask": {
+    "source": "auto_union",
+    "threshold_method": "otsu",
+    "n_voxels": 152424,
+    "total_voxels": 359552,
+    "mask_volume_fraction": 0.42392755428978285,
+    "plausible_fraction": true,
+    "erosion_iters": 0,
+    "dilation_iters": 0
+  },
+  "device": "cuda",
+  "method_profile": "full",
+  "n_case_rows": 78,
+  "n_methods": 13
+}

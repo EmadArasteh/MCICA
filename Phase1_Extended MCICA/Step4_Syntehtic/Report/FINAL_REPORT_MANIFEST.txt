@@ -1,0 +1,8 @@
+source_results_root: /scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43654550_20260609_140157
+build_time: 2026-06-10T06:43:55
+page_count: 265
+archived_previous_report_files: /scratch/earasteh/MCICA/Step4_Syntehtic/Results/archive/reports_previous_20260610_064355
+archived_timestamped_tex: /scratch/earasteh/MCICA/Step4_Syntehtic/Results/archive/reports_previous_20260610_064355/MCICA_Step4_Synthetic_Liao_Final_OneSubject_20260610_064102.tex
+archived_timestamped_pdf: /scratch/earasteh/MCICA/Step4_Syntehtic/Results/archive/reports_previous_20260610_064355/MCICA_Step4_Synthetic_Liao_Final_OneSubject_20260610_064102.pdf
+latest_tex: /scratch/earasteh/MCICA/Step4_Syntehtic/Report/latest_step4_synthetic_liao_final_report.tex
+latest_pdf: /scratch/earasteh/MCICA/Step4_Syntehtic/Report/latest_step4_synthetic_liao_final_report.pdf

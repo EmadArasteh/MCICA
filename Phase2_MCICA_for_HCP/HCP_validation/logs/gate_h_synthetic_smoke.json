@@ -1,0 +1,244 @@
+{
+  "frame_count": 5,
+  "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke",
+  "processing_started": true,
+  "provenance": {
+    "configuration_sha256": "df4982c74eb19b5acd02870242069d1c34facf2f2d2651107b4ea618c94737ab",
+    "corrected_image_generated": false,
+    "created_at": "2026-06-19T11:27:52.664884-07:00",
+    "failure_policy": {
+      "fail_on_bound_exceedance": true,
+      "fail_on_nonfinite_input": true,
+      "fail_on_nonrigid_matrix": true,
+      "fail_on_shape_or_affine_mismatch": true,
+      "identity_fallback": false,
+      "silent_clipping": false
+    },
+    "frame_count": 5,
+    "gate": "H",
+    "gate_g_module_sha256": "13970dcbd347581447bb409ae8280f0fdc2bade9b241f8a01e4a12305895c6cc",
+    "initializer_module_sha256": "628384e0180f7cec310c20cf4367ee8bfb460bce7d5041abae191e400b12bfe3",
+    "input_header_fingerprints": {
+      "reference": "74126403ac0bd5afeb32f82d5c1ea3973acee2f7928d75f9947cc9791b82faca",
+      "source": "0db4e2761864a2fcdacbd78e56e5867e538c618fc702149b84822e09c150fcd6"
+    },
+    "method_description": "Physical principal-axes gross rigid initializer inherited from the Phase 1 Liao basis construction, estimated independently per original raw frame against that run's own SBRef.",
+    "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+    "output_files": {
+      "flirt_matrices": [
+        {
+          "index": 0,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/flirt_matrices/MAT_0000",
+          "sha256": "70aedb89d79041ac0cbe4a69838b45c995419e4c43c8042203623294fff93a0a"
+        },
+        {
+          "index": 1,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/flirt_matrices/MAT_0001",
+          "sha256": "54d03117371e83f01fe0324c06b5a396d9284de86fefd58468f1ea4657a05739"
+        },
+        {
+          "index": 2,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/flirt_matrices/MAT_0002",
+          "sha256": "df55ba0fe3f0d087f1d7f40ce3866261ef4e7a71a8d787ca8ed9d4a9b92f3b9d"
+        },
+        {
+          "index": 3,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/flirt_matrices/MAT_0003",
+          "sha256": "c91dc5042aec9fd10675948727bccd97e525b3eb8b063e655759d4f451a81215"
+        },
+        {
+          "index": 4,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/flirt_matrices/MAT_0004",
+          "sha256": "c9f9ca3f3a54a767025ddbae7ff90a97fb837261c69e4a4605a2a8a18ff6453f"
+        }
+      ],
+      "voxel_matrices": [
+        {
+          "index": 0,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/voxel_matrices/MAT_0000",
+          "sha256": "96733f2a56fe794aa77c921e2d01acafeca08b60b1a1fb8031bca20a0af96fab"
+        },
+        {
+          "index": 1,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/voxel_matrices/MAT_0001",
+          "sha256": "54331b4db64e67ee76e908483ac1e1b36f23260850cf8595db284fe40e4c6f49"
+        },
+        {
+          "index": 2,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/voxel_matrices/MAT_0002",
+          "sha256": "a3f7f1c60c387b4223a4c43dabc23c616303d4dc4f0a56b98fbf67751fa42329"
+        },
+        {
+          "index": 3,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/voxel_matrices/MAT_0003",
+          "sha256": "979a1a25b3ca1e345a9af57fcbcf16f336e2d256f00745aa435e78c41b531bdb"
+        },
+        {
+          "index": 4,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/voxel_matrices/MAT_0004",
+          "sha256": "c2d38dc525d53f2243259361fc35eafde80444503abaa6128719c5b8187d96c3"
+        }
+      ],
+      "world_matrices": [
+        {
+          "index": 0,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/world_matrices/MAT_0000",
+          "sha256": "49d931d332bdcc3b0f3a387efbdf42bc9f0d34fd32e376059c29f5eaeb4d0973"
+        },
+        {
+          "index": 1,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/world_matrices/MAT_0001",
+          "sha256": "40c4038ca6bd2381e5e9ef064f15bc79af6b4795e685e5e9e68cf8d182ae20d1"
+        },
+        {
+          "index": 2,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/world_matrices/MAT_0002",
+          "sha256": "5139c8369c35173f19b6e7b6d05ec3928b5ab9a32a979b87ae20e78dac11c87f"
+        },
+        {
+          "index": 3,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/world_matrices/MAT_0003",
+          "sha256": "a0fcdc1ba9769bdeeceb093067b681e7ff85d1ff6ba89155f3c68322e337ce59"
+        },
+        {
+          "index": 4,
+          "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke/world_matrices/MAT_0004",
+          "sha256": "f1448a7257744cd1ff3653b969f8fe016abc820377bf45b4daa80d9975b100d8"
+        }
+      ]
+    },
+    "parameter_contract": {
+      "euler_composition": "Rz @ Ry @ Rx",
+      "order": [
+        "tx_vox",
+        "ty_vox",
+        "tz_vox",
+        "rx_deg",
+        "ry_deg",
+        "rz_deg"
+      ],
+      "rotation": "degrees",
+      "rotation_center": "(spatial_shape - 1) / 2",
+      "translation": "voxels"
+    },
+    "pca_weights_used_as_motion_parameters": false,
+    "phase1_liao_source_sha256": "f260ade4c6cbe635410a09d524c1a2a24ac525df4633960f5f0d072fdb1f2605",
+    "phase1_principal_axes_source_sha256": "c9f570b25cf7d62b3d5c1425bdf2db0e4cc2004e4b78afd84832e7d70642eea1",
+    "processing_started": true,
+    "real_data_smoke": "SYNTHETIC ONLY",
+    "reference_geometry": {
+      "affine": [
+        [
+          -2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "affine_determinant": -7.999999999999998,
+      "affine_source": "sform_agrees_with_qform",
+      "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_fixture_eup1wqup/synthetic_sbref.nii.gz",
+      "qform_code": 1,
+      "qform_sform_max_abs_difference": 0.0,
+      "sform_code": 1,
+      "shape": [
+        25,
+        27,
+        29
+      ],
+      "voxel_sizes_mm": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "run_specific_sbref": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_fixture_eup1wqup/synthetic_sbref.nii.gz",
+    "schema_version": 1,
+    "scientific_resampling_performed": false,
+    "settings": {
+      "fallback_mask_percentile": 20.0,
+      "max_abs_rotation_deg": 5.0,
+      "max_abs_translation_vox": 5.0,
+      "max_score_voxels": 6000,
+      "min_mask_voxels": 256,
+      "primary_mask_percentile": 35.0,
+      "random_seed": 17
+    },
+    "source_frame": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_fixture_eup1wqup/synthetic_raw.nii.gz",
+    "source_geometry": {
+      "affine": [
+        [
+          -2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "affine_determinant": -7.999999999999998,
+      "affine_source": "sform_agrees_with_qform",
+      "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_fixture_eup1wqup/synthetic_raw.nii.gz",
+      "qform_code": 1,
+      "qform_sform_max_abs_difference": 0.0,
+      "sform_code": 1,
+      "shape": [
+        25,
+        27,
+        29
+      ],
+      "voxel_sizes_mm": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "synthetic": true,
+    "transform_direction": "source frame to run-specific SBRef",
+    "workflow_sha256": "7076713bff4337bdd7d050f6884d9dfc8f4833ddd605562a7789418f758890fc",
+    "workflow_version": "1.0.0"
+  },
+  "real_data_processing_started": false,
+  "status": "PASS",
+  "validation": {
+    "errors": [],
+    "frame_count": 5,
+    "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_h_synthetic_smoke",
+    "status": "PASS",
+    "validated_at": "2026-06-19T11:27:52.708657-07:00"
+  }
+}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\title{Figure 75 Dynamic Recomputed-Basis FC Stress Test}
+\author{MCICA Step 2}
+\date{20260519_185512}
+\begin{document}
+\maketitle
+\section{Dynamic recomputed-basis and reference-adaptive stress test}
+The original Figure 75 was weakly separated because the default synthetic motion regime was mild. This standalone, non-destructive rerun creates moderate/high temporally smooth motion and evaluates dynamic recomputed-basis MCICA plus reference-adaptive ablations. All claims use subject-level summaries; voxel-pair samples are used only to estimate distributions, not as independent subjects.
+
+\paragraph{Methods.} Adaptive Direct Refine is used as the practical seed. DRB-MCICA builds a local transform cloud around that seed, recomputes basis images per subject and frame, and solves constrained nonnegative weights. DRB-MI-prefilter scores candidates by MI/NCC before convex mixing. Activation-aware DRB is labelled as synthetic-only and not deployable.
+
+\paragraph{Selection.} Selected/fallback dynamic candidates: No dynamic method passed all thresholds; fallback best dynamic methods are reported. .
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & SSIM & rhoC & Short--long FC & MAE/oracle\\
+\midrule
+
+\bottomrule
+\end{tabular}
+\caption{Subject/regime-level summary. Lower short--long FC and MAE/oracle are better; rhoC and SSIM must remain stable for FC improvement to be considered useful.}
+\end{table}
+
+\section{Cautious interpretation}
+The stress test can show whether FC distributions separate under stronger smooth motion, but it does not make voxel-pair-level inferential claims. A dynamic-basis method is considered promising only when FC improves without sacrificing SSIM, MAE, rhoC, AttenC, or FNm. If no method improves over Adaptive Direct Refine by paired subject-level summaries, the main contribution is the stronger predefined Figure 75 stress test and reference-condition ablation.
+\end{document}

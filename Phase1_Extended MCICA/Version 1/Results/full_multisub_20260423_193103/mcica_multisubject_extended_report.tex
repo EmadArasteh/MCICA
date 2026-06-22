@@ -1,0 +1,1285 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\title{Extended Multi-Subject MCICA Benchmark Report (Methodology-Focused Revision)}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Scope and Executive Summary}
+This revised report aggregates subject-level runs under \texttt{/scratch/earasteh/MCICA/Results/full\_multisub\_20260423\_193103} and emphasizes methodological clarity, notation transparency, and explanatory figures while preserving benchmark outcomes.
+
+\paragraph{Central conclusion.}
+Across this benchmark, Adaptive Basis MCICA remains the most reliable method for image-fidelity and parameter-recovery metrics (SSIM/PSNR and parameter L2 error), while Baseline MCICA remains the classical iterative reference point; Amortized MCICA trades quality for speed; and Flow MCICA introduces nonlinear flexibility with an objective family that is not numerically comparable to baseline objective magnitudes.
+
+\section{Data Structure Used}
+\begin{verbatim}
+MCICA Data Structure Used
+=========================
+dataset_root: /scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs
+
+Layout:
+  task-motorloc_events.tsv
+  task-motorloc_bold.json
+  sub-xp101/func/sub-xp101_task-motorloc_bold.nii.gz
+  sub-xp101/func/sub-xp101_task-motorloc_bold.json
+
+Observed checks (example subject):
+  n_timepoints: 163
+  tr_seconds: 2.0
+  run_duration_seconds: 326.0
+  events_within_run: True
+\end{verbatim}
+
+\section{Notation and Symbols}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\toprule
+Symbol & Meaning & Shape / Units & Type \\
+\midrule
+\endhead
+$v_t$ & Corrupted target volume at timepoint $t$ & $N_x\times N_y\times N_z$ & observed \\
+$v^{clean}$ & Clean synthetic ground-truth volume before corruption & $N_x\times N_y\times N_z$ & observed (synthetic setup) \\
+$v^{corr}$ & Corrupted volume after synthetic rigid transform & $N_x\times N_y\times N_z$ & derived \\
+$R$ & Reference ensemble of low-motion volumes & $K \times N_v$ & observed/selected \\
+$B$ & Basis matrix; each row is one candidate corrected volume & $M \times N_v$ & derived \\
+$p$ & Basis-combination weights (mixture over basis candidates) & $M$ & optimized \\
+$p_\theta$ & Predicted basis weights from amortized network & $M$ & predicted \\
+$W$ & Linear ICA/unmixing matrix in baseline objective & $(K+1)\times(K+1)$ & optimized \\
+$f_\theta$ & Amortized encoder (MLP) mapping $x_t \rightarrow p_\theta$ & -- & learned \\
+$f_\psi$ & Invertible flow map in Flow MCICA & -- & learned \\
+$x_t$ & Amortized feature vector $[\mathrm{down}(v_t),\mu_R,\sigma_R]$ & 17496 (5832 per channel) & derived \\
+$\delta$ & Forward synthetic rigid parameters $[t_x,t_y,t_z,r_x,r_y,r_z]$ & 6 & sampled \\
+$\delta^{-1}$ & Ground-truth inverse transform parameters & 6 & derived \\
+$\mu,\sigma$ & Local Gaussian-window means/stds in SSIM map & voxel-wise fields & derived \\
+$I_{\max}$ & Intensity dynamic range used in PSNR ($\max-\min$) & scalar & derived \\
+$H(\cdot)$ & Entropy surrogate used by MCICA objectives & scalar & derived \\
+$J_{\mathrm{MCICA}}$ & MCICA objective ($H(Y)-H(X)$-style) & scalar & optimized \\
+$c_1,c_2$ & SSIM constants: $(0.01\cdot range)^2,(0.03\cdot range)^2$ & scalars & fixed by implementation \\
+$t_{\mathrm{run}}$ & Runtime per method per synthetic case & seconds & measured \\
+$N_v, K, M$ & \#voxels, \#references, \#basis candidates & scalars & configured/derived \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{End-to-End Benchmark Pipeline}
+\subsection*{Pipeline narrative}
+\begin{enumerate}
+\item Select a clean target frame $v^{clean}$ from low-discrepancy timepoints.
+\item Sample synthetic rigid motion $\delta=[t_x,t_y,t_z,r_x,r_y,r_z]^\top$ and generate $v^{corr}=T(\delta)v^{clean}$.
+\item Select references $R$ by medoid-based discrepancy ranking (medoid + nearest neighbors).
+\item Construct basis $B$ from candidate inverse rigid transforms around coarse prealignment.
+\item Run each correction method (Baseline / Amortized / Flow / Adaptive Basis) to produce $\hat{v}$.
+\item Evaluate SSIM, PSNR, parameter L2 error, runtime, and method objective values.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth]{figures_multisub/figure1_methodology_main.png}
+\caption{Main methodology figure with seven panels. (A) synthetic corruption from clean volume, (B) medoid-based reference selection, (C) basis-volume construction, (D) baseline iterative MCICA, (E) amortized one-pass weight prediction, (F) flow-based nonlinear unmixing, and (G) adaptive coarse-to-fine basis refinement. Representative slices are included to make data flow explicit from input to corrected output.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures_multisub/figure1_pipeline_legacy.png}
+\caption{Legacy compact pipeline block diagram retained for backward compatibility with earlier report versions.}
+\end{figure}
+
+\section{Methodology}
+This section is intentionally tutorial-style and self-contained. The goal is not only to state equations, but to explain what is \emph{actually being constructed, optimized, learned, and reconstructed} in each method, and why the extensions add extra reconstruction steps beyond ``find $p$''.
+
+\subsection{How to read this report (three layers)}
+This benchmark report mixes three distinct layers that are easy to accidentally conflate. We therefore separate them explicitly:
+\begin{enumerate}
+\item \textbf{A. Original 2005 MCICA paper (conceptual foundation).} The paper frames motion correction as a source-separation problem and proposes an Infomax-style criterion to choose correction parameters. Key ideas that we inherit \emph{in spirit} are: (i) construct candidate corrections, (ii) choose weights that make the corrected target ``more ICA-compatible'' with references, and (iii) constrain weights to avoid scale ambiguity.
+\item \textbf{B. Benchmark baseline implementation (this codebase).} The baseline here is \emph{not} a literal reproduction of the original experimental setup. It \emph{is} MCICA-faithful in its objective family and optimization structure, but it is embedded in a modern synthetic evaluation pipeline (known ground-truth transforms, explicit SSIM/PSNR/parameter-error metrics, medoid reference selection, and implementation-specific basis construction and stabilization choices).
+\item \textbf{C. Extensions used in this benchmark.} Amortized MCICA adds a \emph{shared} predictor for $p$ from hand-constructed summary features; Flow MCICA replaces the restricted linear-unmixing family with a \emph{per-case} invertible nonlinear transformation; Adaptive Basis MCICA keeps the MCICA objective but changes the \emph{candidate basis construction} via coarse-to-fine refinement.
+\end{enumerate}
+\noindent\textbf{What is inherited vs. modified vs. new.}
+\begin{itemize}
+\item \textbf{Inherited in formula:} The Infomax-style Jacobian term $\log|\det(W)| + \sum_i \log(g'(u_i))$ (baseline), and the norm constraint on $p$ (baseline).
+\item \textbf{Modified in implementation:} How candidate transforms are generated, how references $R$ are selected, and how the objective is computed on a sampled voxel subset for speed/stability.
+\item \textbf{Entirely new in this benchmark:} (i) synthetic corruption with known ground truth, (ii) amortized one-pass prediction of $p$, (iii) flow-based objective family, and (iv) top-$k$ sparsification + transform-space synthesis to reduce blur.
+\end{itemize}
+
+\subsection{Baseline MCICA (per-case joint optimization over $W$, $p$, and $\lambda$)}
+\subsubsection*{What problem is the baseline solving?}
+The baseline corrects \textbf{one corrupted target volume at a time}. For each synthetic corruption case, it optimizes \textbf{one} basis-weight vector $p\in\mathbb{R}^M$ for that case. Importantly:
+\begin{itemize}
+\item $p$ is \textbf{not} shared across volumes and not global across the dataset.
+\item The basis $B$ is built from \textbf{candidate transforms of that same corrupted volume} $v^{corr}$.
+\item The references $R$ are \textbf{low-motion reference volumes} selected from the same run (medoid + neighbors in this benchmark).
+\end{itemize}
+
+\subsubsection*{Objects (defined once, then used consistently)}
+Let $v^{corr}\in\mathbb{R}^{N_x\times N_y\times N_z}$ be the corrupted 3D target volume, and let $N_v=N_xN_yN_z$ be the number of voxels after flattening.
+Let $R\in\mathbb{R}^{K\times N_v}$ denote the reference matrix, whose $k$-th row $r_k^\top$ is a flattened reference volume.
+Let $\{\theta_m\}_{m=1}^M$ be the set of candidate rigid transforms for \emph{this case}, and let each basis row be
+\[
+b_m \;=\; \big(T(\theta_m)v^{corr}\big)^\top \in\mathbb{R}^{1\times N_v}.
+\]
+Stacking these gives the basis matrix $B\in\mathbb{R}^{M\times N_v}$.
+
+\subsubsection*{(1) Candidate corrected target (image mixture)}
+The first core equation is a \emph{candidate corrected target} produced by a weighted mixture of basis images:
+\begin{align}
+\hat{v} &= p^\top B \;=\; \sum_{m=1}^{M} p_m\, b_m.
+\end{align}
+\noindent\textbf{What this formula is doing.} $p$ is a vector of weights (one per candidate correction). Multiplying $p^\top B$ produces a single corrected target image by averaging candidate corrected images.
+\noindent\textbf{What is being updated.} In the baseline, $p$ is optimized iteratively for each case, so $\hat{v}$ changes as $p$ changes.
+
+\subsubsection*{(2) Stack corrected target with references}
+MCICA scores the corrected target \emph{together with} the reference ensemble. Define the stacked data matrix:
+\begin{align}
+X(p) &= \begin{bmatrix} \hat{v}(p)^\top \\ R \end{bmatrix}
+\;\in\;\mathbb{R}^{(K+1)\times N_v}.
+\end{align}
+\noindent\textbf{Operationally.} Each column of $X$ corresponds to a voxel location $n$ and contains a \emph{channel vector} of length $K+1$:
+\[
+x_n(p) \;=\; \big[\hat{v}_n(p),\ r_{1,n},\ldots,r_{K,n}\big]^\top \in\mathbb{R}^{K+1}.
+\]
+Thus the ``samples'' for ICA are voxels, and the ``dimensions'' are (corrected target + references).
+
+\subsubsection*{(3) Baseline nonlinear ICA output (Infomax form)}
+Baseline MCICA uses a linear unmixing matrix $W\in\mathbb{R}^{(K+1)\times(K+1)}$ followed by a fixed nonlinearity (logistic sigmoid) applied elementwise:
+\begin{align}
+Y &= \sigma\!\big(WX(p)\big),
+\end{align}
+where $\sigma(u)=\frac{1}{1+e^{-u}}$.
+\noindent\textbf{What this formula is doing.} $W$ tries to transform the channel vectors so that the outputs become more statistically ``separable'' under the Infomax criterion. The nonlinearity is not arbitrary: it is the classic choice that yields a tractable Jacobian term.
+
+\subsubsection*{(4) Entropy-difference objective and why a Jacobian term appears}
+The conceptual MCICA objective is an entropy difference:
+\begin{align}
+J_{\mathrm{MCICA}}(W,p) &\approx H(Y) - H(X).
+\end{align}
+To see where the implemented surrogate comes from, start from the change-of-variables identity for an invertible mapping $y=f(x)$:
+\begin{align}
+H(Y) &= H(X) + \mathbb{E}\!\left[\log\left|\det\!\left(\frac{\partial y}{\partial x}\right)\right|\right].
+\end{align}
+In the baseline, for a single voxel-sample $x\in\mathbb{R}^{K+1}$ we define
+\[
+y=g(Wx),\qquad g(u)=\sigma(u).
+\]
+The Jacobian of $y$ w.r.t.\ $x$ is
+\[
+\frac{\partial y}{\partial x} \;=\; \mathrm{diag}\!\big(g'(Wx)\big)\,W,
+\qquad g'(u)=\sigma(u)(1-\sigma(u)).
+\]
+Taking determinants yields a sum of two interpretable parts:
+\begin{align}
+\log\left|\det\!\left(\frac{\partial y}{\partial x}\right)\right|
+&= \log|\det(W)| \;+\; \sum_{i=1}^{L}\log\!\big(y_i(1-y_i)\big),
+\end{align}
+where $L=K+1$ is the channel dimension.
+
+\subsubsection*{(5) Implemented Infomax-style surrogate (benchmark form)}
+The benchmark baseline uses the Infomax-style surrogate that matches the above Jacobian structure:
+\begin{align}
+J_{\mathrm{MCICA}}(W,p)
+&= \log|\det(W)|
+ + \frac{1}{N_s}\sum_{n=1}^{N_s}\sum_{i=1}^{L}
+\log\!\big( y_{i,n}(1-y_{i,n}) + \epsilon \big),
+\end{align}
+where $N_s$ is the number of voxel samples used for objective computation (a subset may be used for speed), and $\epsilon$ is a small constant for numerical stability.
+
+\noindent\textbf{What this formula is doing.} The $\log|\det(W)|$ term encourages $W$ to be non-degenerate; the $\log(y(1-y))$ term is the (log) derivative of the sigmoid, which is large when outputs are not saturated. Together they score how well the stacked data can be ``unmixed'' under this specific Infomax family.
+
+\begin{quote}
+\textbf{Baseline MCICA in plain English:} Choose weights $p$ so that the corrected target image, when viewed together with the reference ensemble, becomes more statistically compatible / more separable under an Infomax-style ICA criterion.
+\end{quote}
+
+\subsection{Why $p$ is constrained: the Lagrangian and scale ambiguity}
+Readers often ask: \emph{Why not let $p$ get arbitrarily large if that helps the objective?} The answer is that ICA-style objectives have \textbf{scale ambiguity}. Roughly, if one can scale part of the representation up and compensate by scaling another part down (e.g., scaling a column/row of $W$), the objective can change in uninformative ways unless a scale convention is enforced.
+
+\subsubsection*{Norm constraint}
+The baseline therefore constrains the weight vector to have unit $\ell_2$ norm:
+\begin{align}
+\|p\|_2^2 &= 1.
+\end{align}
+\noindent\textbf{What this constraint means.} The optimizer is searching for the \emph{best direction} of $p$ (which candidates to emphasize), not the largest magnitude. During optimization iterations, $\|p\|$ can be smaller than, larger than, or equal to 1. The constraint is enforced at the solution, not assumed at every intermediate step (although this benchmark optionally projects $p$ back to unit norm each update for stability).
+
+\subsubsection*{Lagrangian}
+To enforce an equality constraint, the baseline uses a Lagrange multiplier $\lambda$:
+\begin{align}
+\mathcal{L}(W,p,\lambda)
+&= J_{\mathrm{MCICA}}(W,p)\;-\;\lambda\big(\|p\|_2^2 - 1\big).
+\end{align}
+\noindent\textbf{Why this is not ``just a positive penalty''.} The term is not a fixed-weight penalty that always pushes $p$ toward zero; $\lambda$ is \emph{learned} so that the constraint is satisfied at the solution.
+
+\subsubsection*{Gradient-style updates (as written in the report and implemented in spirit)}
+The baseline benchmark implementation performs joint updates in the Eq.(11)--(13) spirit:
+\begin{align}
+W^{s+1} &= W^s + \eta_W \nabla_W \mathcal{L},\\
+p^{s+1} &= p^s + \eta_p \big(\nabla_p J_{\mathrm{MCICA}} - 2\lambda\, p^s\big),\\
+\lambda^{s+1} &= \lambda^s + \eta_\lambda\big(\|p^s\|_2^2 - 1\big).
+\end{align}
+\noindent\textbf{What is being optimized.} For each corrupted target case, $(W,p,\lambda)$ are optimized \emph{together}. A new $p$ is found per case; there is no ``global $p$'' shared across volumes.
+
+\subsection{Amortized MCICA (shared MLP, per-case $p_\theta$)}
+\subsubsection*{What stays shared vs. what stays per-case}
+Amortized MCICA introduces a neural network that is trained \textbf{once} (in the benchmark setup) and then reused. However:
+\begin{itemize}
+\item The network is \textbf{shared}, but its output $p_\theta$ is still \textbf{different for each target volume} because the input feature vector depends on the current case.
+\item The network does \textbf{not} output the corrected image directly. It outputs a distribution over basis candidates (a weight vector).
+\item The input $x_t$ is \textbf{not} a CNN embedding and \textbf{not} a raw full-resolution image. It is a hand-constructed summary-statistics feature vector.
+\end{itemize}
+
+\subsubsection*{Feature vector and reference statistics}
+Let $\mathrm{down}(\cdot)$ denote downsampling + flattening used for features. The benchmark feature is
+\begin{align}
+x_t &= \big[\ \mathrm{down}(v^{corr});\ \mu_R;\ \sigma_R\ \big],
+\end{align}
+where the reference mean and standard deviation are computed voxelwise (after matching the feature resolution):
+\begin{align}
+\mu_R(j) &= \frac{1}{K}\sum_{k=1}^{K} R_{k,j},\\
+\sigma_R(j) &= \sqrt{\frac{1}{K-1}\sum_{k=1}^{K}\big(R_{k,j}-\mu_R(j)\big)^2}.
+\end{align}
+\noindent\textbf{Implementation note.} The benchmark code uses the same structure but computes the standard deviation with a population convention (default \texttt{np.std}, i.e., without the $K-1$ correction). This does not change the conceptual role of the feature.
+
+\subsubsection*{MLP mapping and softmax weights}
+The amortized network is a simple MLP:
+\begin{align}
+h_1 &= \phi(A_1 x_t + a_1),\\
+h_2 &= \phi(A_2 h_1 + a_2),\\
+z &= A_3 h_2 + a_3,\\
+p_{\theta,m} &= \frac{\exp(z_m/\tau)}{\sum_\ell \exp(z_\ell/\tau)}.
+\end{align}
+\noindent\textbf{What this formula is doing.} The MLP converts compact summary statistics into logits $z$ over the $M$ basis candidates. A temperature $\tau$ controls how sharp the softmax distribution is.
+
+\subsubsection*{Training objective: conceptual form vs.\ implemented benchmark form}
+For tutorial clarity, one can write a conceptual amortized objective as:
+\begin{align}
+\mathcal{L}_{\mathrm{amort}}
+&= - J_{\mathrm{sur\_MCICA}}(p_\theta, W_\phi)
+ + \lambda_p \|p_\theta\|_2^2
+ + \lambda_W \|W_\phi\|_F^2.
+\end{align}
+\noindent\textbf{What this formula is doing.} The first term trains the network to output $p_\theta$ that scores well under an MCICA-like surrogate; the remaining terms regularize weights and the unmixing proxy.
+
+\noindent\textbf{Implemented benchmark form.} The actual benchmark implementation uses a Gaussian-entropy surrogate computed on voxel samples and a learnable linear unmixing proxy, with regularizers that keep $W$ near orthonormal and encourage low-entropy (sharper) $p_\theta$:
+\[
+\mathcal{L}_{\mathrm{amort,impl}} \;=\; -(\,H(Y)-H(X)\,) \;+\; \lambda_{\mathrm{orth}}\,\|WW^\top-I\|_F^2 \;+\; \lambda_H\,H(p_\theta).
+\]
+This report therefore treats the displayed amortized objective as a \emph{tutorial family} and labels implementation-specific details explicitly.
+
+\subsubsection*{From $p_\theta$ to a final sharp reconstruction}
+Amortized MCICA (and other extensions below) intentionally adds steps after predicting $p$:
+\begin{enumerate}
+\item Compute $p_\theta$ from the shared MLP.
+\item Top-$k$ sparsify it:
+\[
+\tilde{p}_m=\begin{cases}
+p_m,& m\in \mathrm{TopK}(p),\\
+0,&\text{otherwise},
+\end{cases}
+\qquad
+\tilde{p}\leftarrow \tilde{p}\big/\sum_m \tilde{p}_m.
+\]
+\item Convert sparse weights to one transform estimate:
+\[
+\hat{\theta}=\sum_m \tilde{p}_m\,\theta_m.
+\]
+\item Synthesize the corrected image sharply by applying the transform once:
+\[
+\hat{v}=T(\hat{\theta})v^{corr}.
+\]
+\end{enumerate}
+\noindent\textbf{Why this helps.} Dense image mixtures $p^\top B$ can blur edges because they average multiple slightly misaligned images. Transform-space synthesis uses $p$ as a soft vote over transforms and then applies a single transform to produce a sharper image.
+
+\subsection{Why finding $p$ is not yet the final image in the extended methods}
+\subsubsection*{Dense image-mixture reconstruction vs.\ transform-space synthesis}
+In baseline MCICA, it is natural to take the corrected image directly as the image-mixture
+\begin{align}
+\hat{v}_{\mathrm{dense}} &= p^\top B.
+\end{align}
+But in the extended methods, \emph{even after $p$ has been found}, the benchmark often performs an additional reconstruction step:
+\begin{align}
+\tilde{p}_m &= \begin{cases}
+p_m,& m\in \mathrm{TopK}(p),\\
+0,&\text{otherwise},
+\end{cases}
+\qquad
+\tilde{p}\leftarrow \tilde{p}\big/\sum_m \tilde{p}_m,\\
+\hat{\theta} &= \sum_m \tilde{p}_m\,\theta_m,\\
+\hat{v}_{\mathrm{final}} &= T(\hat{\theta})v^{corr}.
+\end{align}
+\noindent\textbf{What this formula is doing.} The first line keeps only the strongest candidate corrections (a sparsification step) and renormalizes. The second line converts the sparse weights into a single transform estimate. The third line applies that transform once to synthesize a sharp corrected volume.
+\noindent\textbf{Why this is not redundant.} $p$ is a \emph{soft vote} over candidate transforms; the reconstruction chooses to interpret that vote in transform-space rather than as an image-space average.
+
+\noindent\textbf{Toy example (blur vs.\ sharpness).}
+Consider a 1D ``edge'' signal and three candidate corrected images that differ only by small shifts: $b_1$ shifted left, $b_2$ centered, $b_3$ shifted right. If $p=[\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3}]$, then $\hat{v}_{\mathrm{dense}}=\sum_m p_m b_m$ averages three slightly misaligned edges and produces a thicker/blurrier transition. If instead we top-$k$ with $k=1$, we keep only the strongest candidate, which corresponds to applying one transform and preserves a single sharp edge.
+
+\subsection{Flow MCICA (per-case invertible nonlinear scoring of candidate corrections)}
+\subsubsection*{What stays the same as baseline}
+Flow MCICA still follows the same ``basis'' idea:
+\begin{itemize}
+\item It constructs candidate basis images from transformed versions of the \emph{same} corrupted volume.
+\item A weight vector $p$ still selects/weights candidate corrections.
+\item The method still operates \textbf{one target case at a time} (one $p$ per case).
+\end{itemize}
+
+\subsubsection*{What is genuinely new}
+The baseline scores candidates using a \emph{restricted} unmixing family followed by a fixed nonlinearity:
+\[
+x \;\rightarrow\; Wx \;\rightarrow\; \sigma(Wx).
+\]
+Flow MCICA replaces that family with a general invertible nonlinear transformation:
+\[
+u \;=\; f_\psi(x).
+\]
+Crucially, the flow neural network is \textbf{not} predicting the corrected image, and it is \textbf{not} a shared amortized predictor of $p$. It is a \textbf{small invertible network optimized from scratch for each case} whose role is to provide an expressive invertible map used to score candidate corrections.
+
+\subsubsection*{Per-case candidate and stacked input}
+As in the baseline,
+\begin{align}
+\hat{v}(p) &= p^\top B,\\
+X(p) &= \begin{bmatrix}\hat{v}(p)^\top\\R\end{bmatrix}.
+\end{align}
+For each voxel $n$, define the channel vector
+\begin{align}
+d_n(p) &= [\,\hat{v}_n(p),\, r_{1,n},\,\ldots,\,r_{K,n}\,]^\top \in \mathbb{R}^{K+1}.
+\end{align}
+\noindent\textbf{What this formula is doing.} Flow MCICA applies its invertible map to the per-voxel channel vectors, not to the whole 3D image as a CNN would.
+
+\subsubsection*{Flow change-of-variables and entropy relation}
+For an invertible flow $u=f_\psi(x)$, densities satisfy the change-of-variables identity:
+\begin{align}
+\log p_X(x) &= \log p_U\big(f_\psi(x)\big) + \log\left|\det\!\left(\frac{\partial f_\psi}{\partial x}\right)\right|.
+\end{align}
+In entropy form, one can write:
+\begin{align}
+H(U) &= H(X) + \mathbb{E}\!\left[\log\left|\det\!\left(\frac{\partial f_\psi}{\partial x}\right)\right|\right].
+\end{align}
+
+\subsubsection*{Flow objective (conceptual form) and comparability warning}
+This benchmark uses a flow-family goodness score of the form
+\begin{align}
+J_{\mathrm{flow}}
+&= H(U) + \mathbb{E}\!\left[\log\left|\det\!\left(\frac{\partial f_\psi}{\partial x}\right)\right|\right] - H(X).
+\end{align}
+\noindent\textbf{What changes relative to baseline.} Baseline has a special structured Jacobian term induced by $\sigma(Wx)$; flow has a general Jacobian determinant from a learned invertible nonlinear map. These are different objective families, so \textbf{objective magnitudes are not directly comparable} between baseline and flow.
+
+\subsubsection*{Implementation-exact score used in this codebase}
+The actual implementation in \texttt{flow\_mcica.py} constructs
+\begin{align}
+d_n(p) &= [\,\hat{v}_n(p), r_{1,n}, \ldots, r_{K,n}\,]^\top,\\
+z_n &= f_\psi(d_n),\\
+H_X &= H(\{d_n\}_{n=1}^{N_v}),\qquad H_Z = H(\{z_n\}_{n=1}^{N_v}),
+\end{align}
+and then optimizes
+\begin{align}
+J_{\mathrm{flow,impl}}(p,\psi)
+= H_Z + \frac{1}{N_v}\sum_{n=1}^{N_v}\log\left|\det J_{f_\psi}(d_n)\right| - H_X.
+\end{align}
+This is the score whose negative is used inside the loss. So, in this benchmark, Flow MCICA is exactly ``optimize $p$ and $\psi$ so that the transformed voxel-channel vectors become more entropic / better separated under an invertible nonlinear map, while accounting for the map Jacobian.''
+
+\subsection{What the neural network in Flow MCICA actually does (architecture and intuition)}
+\subsubsection*{What it is (and what it is not)}
+In this benchmark, Flow MCICA uses a tiny invertible normalizing flow that operates on per-voxel channel vectors:
+\begin{itemize}
+\item It is \textbf{not} a CNN over the whole image.
+\item It does \textbf{not} output $p$.
+\item It does \textbf{not} output the corrected volume directly.
+\item It transforms $d_n(p)\in\mathbb{R}^{K+1}$ into $u_n\in\mathbb{R}^{K+1}$ with a tractable log-determinant Jacobian.
+\end{itemize}
+
+\subsubsection*{Implemented architecture in this benchmark}
+Here $K=10$ references, so the input dimension is $K+1=11$. The benchmark uses:
+\begin{itemize}
+\item \textbf{TinyFlow} with \textbf{two} affine coupling layers.
+\item Alternating binary masks (odd/even channel split).
+\item Each coupling layer uses an MLP: $11 \rightarrow 128 \rightarrow 128 \rightarrow 22$.
+\item The $22$ outputs are split into scale and translation vectors $(s,t)\in\mathbb{R}^{11}\times\mathbb{R}^{11}$.
+\end{itemize}
+
+\subsubsection*{One affine coupling layer in simple mathematics}
+Let a binary mask choose which coordinates are ``kept'' and which are ``updated''. Write $x=[x_{\mathrm{keep}},x_{\mathrm{update}}]$ according to that mask. The coupling layer computes:
+\begin{align}
+[s,t] &= \mathrm{MLP}(x_{\mathrm{keep}}),\\
+y_{\mathrm{keep}} &= x_{\mathrm{keep}},\\
+y_{\mathrm{update}} &= x_{\mathrm{update}} \odot \exp(s) + t.
+\end{align}
+Invertibility is explicit:
+\begin{align}
+x_{\mathrm{update}} &= (y_{\mathrm{update}} - t)\odot \exp(-s).
+\end{align}
+\noindent\textbf{What this formula is doing.} Part of the input stays unchanged; that part determines how to scale and shift the other part. This structure makes the transform invertible and makes the log-determinant Jacobian cheap to compute (it is the sum of the scale terms).
+
+\subsubsection*{Implementation-exact coupling formula with mask}
+The code uses a mask $m\in\{0,1\}^{11}$ and computes
+\begin{align}
+x_a &= m\odot x,\\
+[s,t] &= \mathrm{MLP}(x_a),\\
+s &\leftarrow \tanh(s)\odot (1-m),\qquad t \leftarrow t\odot (1-m),\\
+y &= x_a + (1-m)\odot\big(x\odot \exp(s) + t\big),\\
+\log|\det J| &= \sum_i s_i.
+\end{align}
+Two such layers are composed with complementary masks. This is why the flow is invertible, why the Jacobian determinant is tractable, and why the nonlinear part of Flow MCICA is mathematically more than ``just another MLP.''
+
+\subsection{Flow loss terms: $-J_{\mathrm{flow}}$, $H(p)$, and $R(\psi)$}
+\subsubsection*{Goodness score vs.\ loss}
+$J_{\mathrm{flow}}$ is a \textbf{score to maximize}. Optimization libraries typically \emph{minimize} losses, so the flow method uses $-J_{\mathrm{flow}}$ inside its loss.
+
+\subsubsection*{$H(p)$ is a regularizer on the weight distribution (not image entropy)}
+Flow MCICA also regularizes the basis-weight distribution using an entropy-style term:
+\begin{align}
+H(p) &= -\sum_{m=1}^{M} p_m \log(p_m + \epsilon).
+\end{align}
+This $H(p)$ measures how \emph{diffuse} or \emph{concentrated} the weights are:
+\begin{itemize}
+\item Diffuse $p$ (high entropy): many candidates share weight.
+\item Concentrated $p$ (low entropy): a few candidates dominate.
+\end{itemize}
+\noindent\textbf{Sign matters.} Minimizing $+H(p)$ encourages \emph{lower}-entropy (sharper) weights; minimizing $-H(p)$ encourages higher-entropy (more diffuse) weights.
+
+\noindent\textbf{Tiny numeric example.}
+\[
+p=[0.25,0.25,0.25,0.25]\ \text{has high entropy, while}\ 
+p=[0.97,0.01,0.01,0.01]\ \text{has low entropy.}
+\]
+
+\subsubsection*{Generic tutorial loss vs.\ implemented benchmark loss}
+A generic tutorial form is:
+\begin{align}
+\mathcal{L}_{\mathrm{flow}} &= -J_{\mathrm{flow}}(p,\psi) + \lambda_H H(p) + \lambda_R R(\psi).
+\end{align}
+\noindent\textbf{What $R(\psi)$ would mean.} $R(\psi)$ is a regularizer on flow parameters intended to keep the invertible map from becoming too extreme (stability / generalization / numerical robustness).
+
+\noindent\textbf{Implemented benchmark form.} In this benchmark, the loss includes an entropy regularizer on $p$ with coefficient $0.005$:
+\begin{align}
+\mathcal{L}_{\mathrm{flow,impl}} &= -J_{\mathrm{flow}}(p,\psi) + 0.005\,H(p).
+\end{align}
+An explicit additional $R(\psi)$ is not instantiated in this formula (stability is primarily enforced by architectural constraints and gradient clipping), so we keep $R(\psi)$ as a conceptual explanation rather than claiming it is implemented.
+
+\subsection{Adaptive Basis MCICA (non-neural coarse-to-fine candidate refinement)}
+\subsubsection*{Correct interpretation (common confusion)}
+Adaptive Basis MCICA in this benchmark:
+\begin{itemize}
+\item has \textbf{no neural network},
+\item is \textbf{not} temporal modeling across volumes,
+\item handles \textbf{one target case at a time},
+\item and changes only \textbf{how the candidate basis is constructed before MCICA optimization}.
+\end{itemize}
+Here $\Theta_{\mathrm{coarse}}$ is a set of coarse candidate transforms (not a ``course'' over time).
+
+\subsubsection*{Coarse candidate pool and coarse basis images}
+Start with a coarse candidate pool:
+\begin{align}
+\Theta_{\mathrm{coarse}} &= \{\theta_1,\ldots,\theta_C\}.
+\end{align}
+Each coarse transform yields a candidate image:
+\begin{align}
+b_c &= T(\theta_c) v^{corr}.
+\end{align}
+
+\subsubsection*{Implementation-exact coarse scoring in this benchmark}
+The current code does \emph{not} score each coarse candidate against every reference separately. Instead it first forms the mean reference image
+\begin{align}
+\bar{r} &= \frac{1}{K}\sum_{k=1}^{K} r_k,
+\end{align}
+then computes a normalized correlation score between each coarse candidate and $\bar{r}$:
+\begin{align}
+s(\theta_c)
+&=
+\frac{\langle b_c-\mu(b_c)\mathbf{1},\ \bar{r}-\mu(\bar{r})\mathbf{1}\rangle}
+{\|b_c-\mu(b_c)\mathbf{1}\|_2\ \|\bar{r}-\mu(\bar{r})\mathbf{1}\|_2 + \epsilon}.
+\end{align}
+So, mathematically, the Adaptive coarse stage in this code is a \textbf{correlation ranking against the mean reference volume}. Higher score means ``more similar to the reference mean after centering and normalization.''
+
+\subsubsection*{Top-$k$ selection}
+The coarse centers are chosen by sorting these scores in descending order:
+\begin{align}
+\mathcal{I}_{\mathrm{top}}
+&=
+\operatorname*{arg\,topk}_{c\in\{1,\ldots,C\}} s(\theta_c),\\
+\Theta_{\mathrm{top}} &= \{\theta_c : c\in \mathcal{I}_{\mathrm{top}}\}.
+\end{align}
+\noindent\textbf{What this formula is doing.} It allocates search budget to transform regions that already look reference-consistent, rather than spending equal budget everywhere.
+
+\subsubsection*{Local refinement around promising coarse centers}
+For each selected center, sample local perturbations:
+\begin{align}
+\theta^{\mathrm{refined}}_{c,\ell} &= \theta_c + \varepsilon_{c,\ell},\qquad
+\varepsilon_{c,\ell}\sim \mathcal{N}(0,\Sigma_{\mathrm{local}}),
+\end{align}
+with
+\begin{align}
+\Sigma_{\mathrm{local}} &= \mathrm{diag}(\sigma_t^2,\sigma_t^2,\sigma_t^2,\sigma_r^2,\sigma_r^2,\sigma_r^2),
+\end{align}
+where, in the current benchmark defaults, $\sigma_t=0.5$ voxels and $\sigma_r=0.5$ degrees.
+Collect the refined transform set:
+\begin{align}
+\Theta_{\mathrm{refined}} &= \big\{\theta^{\mathrm{refined}}_{c,\ell}:\theta_c\in\Theta_{\mathrm{top}}\big\}.
+\end{align}
+Build the refined basis:
+\begin{align}
+B_{\mathrm{refined}} &= \big\{T(\theta)v^{corr}:\theta\in\Theta_{\mathrm{refined}}\big\}.
+\end{align}
+
+\subsubsection*{Return to MCICA-style optimization on the refined basis}
+Then the method performs MCICA-style optimization on the refined candidate set:
+\begin{align}
+p^\star &= \arg\max_p\; J_{\mathrm{MCICA}}\big(p;\,B_{\mathrm{refined}},R\big).
+\end{align}
+Finally, it uses the same sharp reconstruction idea:
+\begin{align}
+\hat{\theta} &= \sum_m \tilde{p}_m\,\theta_m,\qquad \hat{v}=T(\hat{\theta})v^{corr}.
+\end{align}
+
+\subsubsection*{Crisp comparison to baseline}
+\begin{itemize}
+\item \textbf{Baseline:} build a fixed candidate basis, then optimize on it.
+\item \textbf{Adaptive Basis:} first identify promising transform regions, refine locally there, then optimize on the refined basis.
+\end{itemize}
+The difference is candidate geometry / search allocation, not neural learning and not temporal dependence.
+
+\subsubsection*{What ``fixed basis'' versus ``adaptive basis'' means in this codebase}
+Baseline MCICA uses one fixed per-case candidate pool $B$ and optimizes directly over it. Adaptive Basis MCICA uses a \emph{search stage before optimization}: coarse candidate pool $\rightarrow$ top-$k$ centers $\rightarrow$ locally refined pool $B_{\mathrm{refined}}$. The new basis-resolution figure later in this report shows the actual 6-parameter candidate coverage for a representative case so that this difference is visible instead of only described in words.
+
+\subsection{Side-by-side summary tables (what changes? what is optimized? common confusions)}
+\subsubsection*{Table A: What changes relative to baseline?}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.15\linewidth}p{0.20\linewidth}p{0.20\linewidth}c c c c p{0.16\linewidth}}
+\toprule
+Method & What stays the same & What changes & Neural? & $p$ per-case? & Shared vs per-case params & Top-$k$? & Final reconstruction \\
+\midrule
+Baseline & Basis idea; Infomax family; per-case optimization & Joint optimize $(W,p,\lambda)$ on fixed basis & No & Yes & all per-case & No & $\hat{v}=p^\top B$ (plus rescale) \\
+Amortized & Basis idea; uses references & Adds shared MLP $f_\theta$ to predict $p_\theta$ from $x_t$ & Yes & Yes & $\theta$ shared; $p_\theta$ per-case & Yes & transform-space synthesis $T(\hat{\theta})v^{corr}$ \\
+Flow & Basis idea; per-case $p$ & Replaces $\sigma(Wx)$ with invertible flow $f_\psi$ & Yes & Yes & $\psi$ per-case; $p$ per-case & Yes & transform-space synthesis $T(\hat{\theta})v^{corr}$ \\
+Adaptive Basis & MCICA objective family; per-case $p$ & Changes candidate construction via coarse-to-fine refinement & No & Yes & all per-case & Yes & transform-space synthesis $T(\hat{\theta})v^{corr}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Table B: What is optimized, learned, and reconstructed?}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.20\linewidth}p{0.33\linewidth}p{0.23\linewidth}p{0.20\linewidth}}
+\toprule
+Method & Per-case optimized variables & Shared learned parameters & Final image formula \\
+\midrule
+Baseline & $p$, $W$, $\lambda$ & none & $\hat{v}=p^\top B$ \\
+Amortized & none at inference (per case only forward pass) & MLP weights $\theta$ and proxy $W$ & $\hat{v}=T(\hat{\theta})v^{corr}$ after top-$k$ \\
+Flow & $p$ (via logits) and flow parameters $\psi$ & none (retrained per case) & $\hat{v}=T(\hat{\theta})v^{corr}$ after top-$k$ \\
+Adaptive Basis & $p$ on refined basis; refined candidate construction & none & $\hat{v}=T(\hat{\theta})v^{corr}$ after top-$k$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Table C: Common confusions and correct interpretation}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.44\linewidth}p{0.52\linewidth}}
+\toprule
+Confusion & Correct interpretation \\
+\midrule
+Is $p$ global across all volumes? & No. $p$ is optimized (or predicted) \emph{separately} for each corrupted target case. \\
+Is Flow MCICA trained once and reused? & No. The flow parameters $\psi$ are optimized from scratch per case in this benchmark. \\
+Is Adaptive Basis temporal? & No. It is a per-case coarse-to-fine refinement of candidate transforms. \\
+Is $H(p)$ the image entropy? & No. $H(p)$ regularizes the \emph{weight distribution} over candidates, not voxel intensities. \\
+Is $p$ itself the final image in extended methods? & No. Extended methods often use $p$ to estimate $\hat{\theta}$ and then synthesize $\hat{v}=T(\hat{\theta})v^{corr}$ for sharpness. \\
+Are Flow and baseline objective magnitudes comparable? & No. They come from different objective families and include different Jacobian structures. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Simple block diagrams (pedagogy-first)}
+\subsubsection*{Baseline MCICA (per-case iterative)}
+\begin{verbatim}
+v_corr (one case)
+  -> candidate transforms {theta_m}
+  -> basis images B = {T(theta_m)v_corr}
+  -> optimize (W, p, lambda) to maximize J_MCICA(W,p)
+  -> dense corrected image v_hat = p^T B
+\end{verbatim}
+
+\subsubsection*{Amortized MCICA (shared MLP, per-case output)}
+\begin{verbatim}
+v_corr + references R (one case)
+  -> build feature x_t = [down(v_corr), mu_R, sigma_R]
+  -> shared MLP f_theta(x_t) -> logits z -> p_theta
+  -> top-k sparsify -> p_tilde
+  -> theta_hat = sum_m p_tilde_m theta_m
+  -> final sharp synthesis v_hat = T(theta_hat) v_corr
+\end{verbatim}
+
+\subsubsection*{Flow MCICA (per-case flow, per-case p)}
+\begin{verbatim}
+v_corr (one case)
+  -> candidate transforms / basis images B
+  -> weights/logits -> p -> candidate corrected target v_hat(p) = p^T B
+  -> stack with references X(p) = [v_hat(p)^T ; R]
+  -> per-voxel vectors d_n(p) in R^{K+1}
+  -> invertible flow f_psi (optimized per case)
+  -> flow objective J_flow(p,psi)
+  -> jointly update p and psi (per case)
+  -> top-k sparsify -> theta_hat -> final sharp synthesis
+\end{verbatim}
+
+\subsubsection*{Inside the flow box: one affine coupling layer}
+\begin{verbatim}
+input x
+  -> split by mask: x_keep , x_update
+  -> MLP(x_keep) -> s,t
+  -> y_keep = x_keep
+  -> y_update = x_update * exp(s) + t
+output y = [y_keep, y_update]   (invertible)
+\end{verbatim}
+
+\subsubsection*{Adaptive Basis MCICA (non-neural refinement before MCICA)}
+\begin{verbatim}
+v_corr (one case)
+  -> coarse transform pool Theta_coarse
+  -> score each theta_c against references R
+  -> keep top coarse centers Theta_top
+  -> locally refine around each center -> Theta_refined
+  -> refined basis B_refined = {T(theta)v_corr : theta in Theta_refined}
+  -> MCICA optimization for p on B_refined
+  -> top-k sparsify -> theta_hat -> final sharp synthesis
+\end{verbatim}
+
+\subsection{Final conceptual takeaways}
+\begin{itemize}
+\item \textbf{Baseline MCICA:} classical per-case optimization over a fixed basis using an Infomax-style ICA criterion (jointly optimizing $W$, $p$, and $\lambda$ under a norm constraint on $p$).
+\item \textbf{Amortized MCICA:} a shared learned predictor for $p$ from compact summary features, followed by deterministic reconstruction (top-$k$ + transform-space synthesis) to reduce blur.
+\item \textbf{Flow MCICA:} a per-case nonlinear invertible source-separation variant; the basis idea remains, but the linear ICA scoring family is replaced by a flow-based one, so objective values should not be compared numerically to baseline.
+\item \textbf{Adaptive Basis MCICA:} a non-neural method that improves the candidate transform set before running MCICA optimization; it performs best here because improving the candidate set mattered strongly for image-space recovery.
+\item \textbf{Benchmark scope statement:} This benchmark is informative and methodologically useful, but it is not an exact reproduction of the full original 2005 paper setup.
+\end{itemize}
+
+\section{Synthetic Evaluation Setup}
+\subsection*{Corruption protocol (implementation-exact)}
+Synthetic corruption follows paper-style motion scale:
+\begin{itemize}
+\item Rotations are sampled from $\{-2,-1,0,1,2\}$ degrees per axis for corruption generation.
+\item Translations are small random values (bounded by config and capped near $0.25$ voxel range in the sampling rule).
+\item Rigid transforms are applied around volume center in voxel coordinates.
+\item Interpolation order for synthesis/correction uses cubic interpolation (\texttt{order=3}) in this benchmark.
+\item Padding/background handling uses constant fill value $0$.
+\end{itemize}
+
+\subsection*{Metrics}
+\begin{align}
+\mathrm{MSE}(v^{clean},\hat{v}) &= \frac{1}{N_v}\sum_{i=1}^{N_v}(v_i^{clean}-\hat{v}_i)^2,\\
+\mathrm{PSNR}(v^{clean},\hat{v}) &= 10\log_{10}\left(\frac{I_{max}^2}{\mathrm{MSE}}\right),\\
+\mathrm{SSIM}(v^{clean},\hat{v}) &= \frac{(2\mu_c\mu_{\hat{v}}+c_1)(2\sigma_{c\hat{v}}+c_2)}
+{(\mu_c^2+\mu_{\hat{v}}^2+c_1)(\sigma_c^2+\sigma_{\hat{v}}^2+c_2)},\\
+e_{param} &= \left\|\hat{\delta}^{-1}-\delta^{-1}\right\|_2,\qquad
+t_{run}=t_{end}-t_{start}.
+\end{align}
+\begin{itemize}
+\item $I_{max}$ is the compared-volume dynamic range (\texttt{max-min}) used by implementation.
+\item SSIM uses local Gaussian-window statistics ($\sigma=1.2$ voxels), so $\mu,\sigma$ are local fields rather than single global scalars.
+\item $c_1=(0.01\cdot range)^2$, $c_2=(0.03\cdot range)^2$.
+\item $e_{param}$ measures transform-parameter-space error directly; image-space impact is reflected by SSIM/PSNR/MSE.
+\end{itemize}
+
+\subsection*{Motion-strength measures used in the new diagnostic figures}
+For a synthetic rigid transform $\delta$, define the voxelwise displacement field
+\begin{align}
+\Delta_\delta(x) &= T_\delta(x) - x,\qquad d_\delta(x)=\|\Delta_\delta(x)\|_2.
+\end{align}
+Restricting to a brain mask $\Omega$, we report:
+\begin{align}
+A_{\mathrm{rms}}(\delta) &= \sqrt{\frac{1}{|\Omega|}\sum_{x\in\Omega} d_\delta(x)^2},\\
+P_{\mathrm{motion}}(\delta) &= \frac{1}{|\Omega|}\sum_{x\in\Omega} d_\delta(x)^2,\\
+Q_{\tau}(\delta) &= 100\cdot \frac{1}{|\Omega|}\sum_{x\in\Omega}\mathbf{1}[d_\delta(x)>\tau].
+\end{align}
+Here $A_{\mathrm{rms}}$ is a motion amplitude, $P_{\mathrm{motion}}$ is motion ``power'' in voxel$^2$, and $Q_{\tau}$ is the percentage of brain voxels whose rigid displacement exceeds threshold $\tau$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures_multisub/figure2_motion_intuition.png}
+\caption{Synthetic motion intuition: translation, rotation, and combined rigid-motion examples. Absolute and signed mismatch maps show how interpolation error appears after motion corruption.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures_multisub/figure11_motion_severity.png}
+\caption{Low-, medium-, and high-motion synthetic cases shown with clean slices, corrupted slices, and induced mismatch maps. The annotation reports the motion amplitude statistics for each case.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures_multisub/figure3_metric_explainer.png}
+\caption{Metric interpretation figure: formulas, optimization directions, synthetic sensitivity examples, and implementation-specific details for SSIM/PSNR/parameter error/runtime.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures_multisub/figure12_method_vs_motion_strength.png}
+\caption{Mean method performance stratified by induced-motion strength, where strength is the RMS rigid-displacement magnitude over brain voxels. This exposes how each method degrades as synthetic motion becomes stronger.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\linewidth]{figures_multisub/figure13_residual_examples.png}
+\caption{Representative low-, medium-, and high-motion cases with clean anatomy shown in grayscale and residual mismatch $|I_{\mathrm{method}}-I_{\mathrm{clean}}|$ shown as a color overlay. This directly visualizes how much motion-related error remains after each correction method.}
+\end{figure}
+
+\section{Model and Training Hyperparameters}
+The following values are extracted from code-defined configurations used in this benchmark run.
+\subsubsection*{Baseline MCICA (joint Eq.11-13 optimizer)}
+\begin{longtable}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\endhead
+apply\_post\_linear\_rescale & True \\
+coarse\_grid\_points & 3 \\
+downsample\_stride & 4 \\
+extra\_range & 0.1 \\
+interpolation\_order & 3 \\
+joint\_batch\_voxels & 2200 \\
+joint\_eval\_every & 4 \\
+joint\_lr\_lambda & 0.01 \\
+joint\_lr\_p & 0.01 \\
+joint\_lr\_w & 0.001 \\
+joint\_project\_p\_each\_step & True \\
+joint\_project\_p\_nonnegative & True \\
+joint\_steps & 220 \\
+joint\_w\_singular\_max & 1000 \\
+joint\_w\_singular\_min & 0.001 \\
+min\_range & 0.05 \\
+min\_transform\_pool & 32 \\
+movement\_voxels & 2500 \\
+nesting & 4 \\
+no\_basis & 50 \\
+no\_comps & 10 \\
+optimizer & joint\_eq1113 \\
+rescale\_gain\_max & 2 \\
+rescale\_gain\_min & 0.5 \\
+rescale\_mode & global\_mean\_std \\
+use\_inverse\_basis\_params & False \\
+use\_mahal & True \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{Amortized MCICA}
+\begin{longtable}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\endhead
+downsample\_stride & 4 \\
+epochs & 20 \\
+hidden\_dim & 384 \\
+hybrid\_alpha & 0.15 \\
+lr & 0.001 \\
+orth\_lambda & 0.002 \\
+p\_entropy\_lambda & 0.005 \\
+reconstruction\_mode & param\_transform \\
+reconstruction\_order & 3 \\
+softmax\_temperature & 0.45 \\
+topk\_sparsify & 4 \\
+weight\_decay & 1e-05 \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{Flow MCICA}
+\begin{longtable}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\endhead
+hidden\_dim & 128 \\
+hybrid\_alpha & 0.15 \\
+lr & 0.005 \\
+p\_entropy\_lambda & 0.005 \\
+reconstruction\_mode & param\_transform \\
+reconstruction\_order & 3 \\
+softmax\_temperature & 0.45 \\
+steps & 60 \\
+topk\_sparsify & 4 \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{Adaptive Basis MCICA}
+\begin{longtable}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\endhead
+coarse\_r\_range & [-3, 3] \\
+coarse\_t\_range & [-3, 3] \\
+hybrid\_alpha & 0.15 \\
+local\_per\_center & 4 \\
+local\_r\_sigma & 0.5 \\
+local\_t\_sigma & 0.5 \\
+n\_coarse & 20 \\
+reconstruction\_mode & param\_transform \\
+reconstruction\_order & 3 \\
+top\_k & 4 \\
+topk\_sparsify & 4 \\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{CEM Optimizer (used in adaptive search)}
+\begin{longtable}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+\endhead
+init\_sigma & 1 \\
+min\_sigma & 0.04 \\
+n\_elite & 4 \\
+n\_steps & 6 \\
+pop\_size & 12 \\
+\bottomrule
+\end{longtable}
+
+\section{Basis Resolution and Adaptive Candidate Selection}
+For one representative synthetic case, the report now makes the candidate geometry explicit in the six rigid parameters $(t_x,t_y,t_z,r_x,r_y,r_z)$. This is the concrete answer to ``what basis does baseline optimize over?'' and ``what exactly does adaptive keep and refine?''
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures_multisub/figure14_basis_resolution.png}
+\caption{Representative 6-DoF basis resolution. Blue marks show the fixed baseline candidate pool. Purple circles show Adaptive coarse candidates, gold stars the selected top-$k$ coarse centers, red marks the refined candidates after local Gaussian perturbations, and the dashed black line the true inverse transform.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Param & Base $n_u$ & Base min & Base max & Base med.\ step & Coarse $n_u$ & Coarse med.\ step & Refined $n_u$ & Refined med.\ step \\
+\midrule
+tx & 94 & -0.384 & 0.112 & 0.003 & 20 & 0.009 & 21 & 0.042 \\
+ty & 93 & -0.335 & 0.139 & 0.002 & 20 & 0.009 & 21 & 0.036 \\
+tz & 93 & -0.191 & 0.282 & 0.004 & 20 & 0.009 & 21 & 0.050 \\
+rx & 17 & -0.315 & 2.500 & 0.019 & 12 & 0.039 & 21 & 0.133 \\
+ry & 21 & -2.500 & 1.300 & 0.019 & 13 & 0.048 & 21 & 0.073 \\
+rz & 67 & -2.500 & 0.925 & 0.001 & 19 & 0.013 & 21 & 0.078 \\
+\bottomrule
+\end{tabular}
+\caption{Representative per-parameter candidate resolution. ``Base'' is the fixed baseline pool, ``Coarse'' is the adaptive coarse proposal pool, and ``Refined'' is the adaptive post-top-$k$ locally refined pool.}
+\end{table}
+
+\section{Reference Selection Details}
+For each pair of time points $(i,j)$, discrepancy is the mean coordinate displacement over brain voxels after principal-axes prealignment:
+\begin{align}
+D_{ij}=\frac{1}{N_b}\sum_{n=1}^{N_b}\left\lVert \mathbf{x}^{(i)}_n-\mathbf{x}^{(j)}_n\right\rVert_2 .
+\end{align}
+Medoid index:
+\begin{align}
+t^\star = \arg\min_t \sum_{j=1}^{T} D_{tj}.
+\end{align}
+Reference set:
+\begin{align}
+\mathcal{R}=\{t^\star\}\cup\operatorname*{arg\,topk}_{t\neq t^\star}\left(-D_{t^\star t}\right),\ |\mathcal{R}|=k_{ref}.
+\end{align}
+Representative subject \texttt{sub-xp101} uses downsample stride 4 for principal-axes discrepancy estimation. The medoid timepoint is 73 with overall discrepancy 0.000. The selected low-motion reference set is [73, 75, 74, 72, 58, 120, 81, 71, 94, 63], and the best-ranked overall candidates are [73, 75, 81, 74, 71, 94, 72, 116]. Overall discrepancy quartiles are (5.534, 6.101, 7.136).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures_multisub/figure10_reference_selection.png}
+\caption{Reference-frame selection diagnostics on a representative subject. The top panel shows discrepancy-to-medoid over time with medoid, selected references, and synthetic target frames highlighted; the lower panels summarize the full discrepancy distribution and the best-ranked low-motion candidates.}
+\end{figure}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ccc}
+\toprule
+Rank & Timepoint Index & Score \\
+\midrule
+1 & 73 & 0.000 \\
+2 & 75 & 0.008 \\
+3 & 74 & 0.010 \\
+4 & 72 & 0.011 \\
+5 & 58 & 0.012 \\
+6 & 120 & 0.013 \\
+7 & 81 & 0.014 \\
+8 & 71 & 0.015 \\
+9 & 94 & 0.015 \\
+10 & 63 & 0.016 \\
+\bottomrule
+\end{tabular}
+\caption{Representative low-motion reference indices and discrepancy scores (lower is better).}
+\end{table}
+
+\section{Primary Quantitative Results}
+\subsection{Global summary}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method & SSIM $\uparrow$ & PSNR $\uparrow$ & Objective $\uparrow$ & Param L2 Err $\downarrow$ & Runtime (s) $\downarrow$ \\
+\midrule
+Corrupted & 0.818\,$\pm$\,0.045 & 26.706\,$\pm$\,1.686 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+Baseline MCICA & 0.822\,$\pm$\,0.054 & 27.041\,$\pm$\,2.204 & -14.652\,$\pm$\,0.020 & 2.042\,$\pm$\,0.659 & 174.818\,$\pm$\,87.474 \\
+Amortized MCICA & 0.809\,$\pm$\,0.052 & 26.960\,$\pm$\,1.850 & -525000036.730\,$\pm$\,499374588.766 & 2.207\,$\pm$\,0.709 & 0.155\,$\pm$\,0.447 \\
+Flow MCICA & 0.777\,$\pm$\,0.042 & 25.490\,$\pm$\,1.556 & \textbf{41.264\,$\pm$\,5.117} & 2.504\,$\pm$\,0.551 & 0.490\,$\pm$\,1.189 \\
+Adaptive Basis MCICA & \textbf{0.918\,$\pm$\,0.016} & \textbf{31.700\,$\pm$\,1.342} & -57.381\,$\pm$\,0.719 & \textbf{0.638\,$\pm$\,0.257} & 55.046\,$\pm$\,4.207 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Mean $\pm$ std across all subject/case rows. Best values by metric are bolded.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & $\Delta$SSIM $\uparrow$ & $\Delta$PSNR $\uparrow$ & Param-L2 Reduction $\uparrow$ \\
+\midrule
+Baseline MCICA & 0.004 & 0.335 & 0.095 \\
+Amortized MCICA & -0.009 & 0.254 & -0.070 \\
+Flow MCICA & -0.041 & -1.216 & -0.367 \\
+Adaptive Basis MCICA & 0.100 & 4.994 & 1.499 \\
+\bottomrule
+\end{tabular}
+\caption{Average gain relative to corrupted input baseline (positive is better).}
+\end{table}
+
+\subsection{Method-leader summaries}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Metric & Subject & Method & Best Value \\
+\midrule
+SSIM & sub-xp106 & Adaptive Basis MCICA & \textbf{0.931} \\
+PSNR & sub-xp106 & Adaptive Basis MCICA & \textbf{33.868} \\
+Objective & sub-xp107 & Flow MCICA & \textbf{44.872} \\
+Param L2 Error & sub-xp106 & Adaptive Basis MCICA & \textbf{0.508} \\
+Runtime (s) & sub-xp101 & Corrupted & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\caption{Global best subject/method per metric.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Subject & Best SSIM & Best PSNR & Best Objective & Best Param L2 Err \\
+\midrule
+sub-xp101 & Adaptive Basis MCICA (0.916) & Adaptive Basis MCICA (31.214) & Flow MCICA (40.937) & Adaptive Basis MCICA (0.667) \\
+sub-xp102 & Adaptive Basis MCICA (0.918) & Adaptive Basis MCICA (32.380) & Flow MCICA (42.679) & Adaptive Basis MCICA (0.737) \\
+sub-xp103 & Adaptive Basis MCICA (0.912) & Adaptive Basis MCICA (30.747) & Flow MCICA (40.788) & Adaptive Basis MCICA (0.620) \\
+sub-xp104 & Adaptive Basis MCICA (0.923) & Adaptive Basis MCICA (31.657) & Flow MCICA (43.452) & Adaptive Basis MCICA (0.567) \\
+sub-xp105 & Adaptive Basis MCICA (0.917) & Adaptive Basis MCICA (32.599) & Flow MCICA (39.863) & Adaptive Basis MCICA (0.687) \\
+sub-xp106 & Adaptive Basis MCICA (0.931) & Adaptive Basis MCICA (33.868) & Flow MCICA (38.915) & Adaptive Basis MCICA (0.508) \\
+sub-xp107 & Adaptive Basis MCICA (0.920) & Adaptive Basis MCICA (30.944) & Flow MCICA (44.872) & Adaptive Basis MCICA (0.629) \\
+sub-xp108 & Adaptive Basis MCICA (0.918) & Adaptive Basis MCICA (31.266) & Flow MCICA (39.580) & Adaptive Basis MCICA (0.601) \\
+sub-xp109 & Adaptive Basis MCICA (0.911) & Adaptive Basis MCICA (31.239) & Flow MCICA (40.290) & Adaptive Basis MCICA (0.621) \\
+sub-xp110 & Adaptive Basis MCICA (0.912) & Adaptive Basis MCICA (31.082) & Flow MCICA (41.267) & Adaptive Basis MCICA (0.741) \\
+\bottomrule
+\end{tabular}
+}
+\caption{Per-subject leaderboard view (best method/value per metric).}
+\end{table}
+
+\section{Visual Benchmark Figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures_multisub/figure2_ssim_heatmap.png}
+\caption{Subject $\times$ method SSIM heatmap. White borders mark per-subject best method.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures_multisub/figure3_psnr_heatmap.png}
+\caption{Subject $\times$ method PSNR heatmap with per-subject winners highlighted.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures_multisub/figure4_objective_vs_dispnorm.png}
+\caption{Objective versus parameter L2 error. Objective values are useful within each method family; scales can differ across families.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures_multisub/figure5_runtime_vs_ssim.png}
+\caption{Runtime-quality tradeoff. Amortized method is fastest, while adaptive basis tends to occupy the best fidelity region.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures_multisub/figure6_best_method_counts.png}
+\caption{Count of subjects where each method is best by key metrics.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures_multisub/figure7_method_block_diagrams.png}
+\caption{Method overview cards summarizing what each extension changes mathematically and computationally.}
+\end{figure}
+
+\section{Training and Optimization Diagnostics}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+Statistic & Mean $\pm$ std \\
+\midrule
+Amortized epochs & 20.000\,$\pm$\,0.000 \\
+Amortized initial loss & 87.679\,$\pm$\,0.834 \\
+Amortized final loss & 49.360\,$\pm$\,1.927 \\
+Amortized loss delta & -38.319\,$\pm$\,1.401 \\
+Amortized loss change (\%) & -43.715\,$\pm$\,1.811 \\
+Baseline objective delta & 3.158\,$\pm$\,0.014 \\
+Flow objective delta & 39.074\,$\pm$\,6.967 \\
+Adaptive objective delta & 0.067\,$\pm$\,0.051 \\
+\bottomrule
+\end{tabular}
+\caption{Aggregate training/optimization diagnostics across subjects.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures_multisub/figure8_training_histories.png}
+\caption{Neural training/optimization histories for representative subject sub-xp101. Left: amortized network loss by epoch. Right: objective traces for iterative optimization methods.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures_multisub/figure9_training_aggregate.png}
+\caption{Aggregate neural-training diagnostics across all available subjects (mean$\pm$std curves).}
+\end{figure}
+
+\subsection{Per-subject diagnostics tables}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lccccc}
+\toprule
+Subject & Epochs & Init Loss & Final Loss & Loss Delta & Loss Change (\%) \\
+\midrule
+\endhead
+sub-xp101 & 20 & 87.998 & 48.783 & -39.214 & -44.563 \\
+sub-xp102 & 20 & 86.977 & 48.481 & -38.497 & -44.261 \\
+sub-xp103 & 20 & 88.631 & 49.274 & -39.357 & -44.406 \\
+sub-xp104 & 20 & 87.640 & 48.242 & -39.398 & -44.955 \\
+sub-xp105 & 20 & 87.892 & 48.679 & -39.214 & -44.615 \\
+sub-xp106 & 20 & 85.885 & 46.991 & -38.893 & -45.286 \\
+sub-xp107 & 20 & 88.549 & 53.082 & -35.466 & -40.053 \\
+sub-xp108 & 20 & 87.324 & 48.579 & -38.745 & -44.369 \\
+sub-xp109 & 20 & 88.708 & 53.023 & -35.685 & -40.228 \\
+sub-xp110 & 20 & 87.187 & 48.463 & -38.725 & -44.415 \\
+\bottomrule
+\end{longtable}
+
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{lccccccccccccc}
+\toprule
+Subject & B-Iters & B-Start & B-Final & B-$\Delta$ & F-Iters & F-Start & F-Final & F-$\Delta$ & A-Iters & A-Start & A-Final & A-$\Delta$ \\
+\midrule
+\endhead
+sub-xp101 & 57 & -17.825 & -14.681 & 3.144 & 60 & 6.368 & 51.295 & 44.927 & 6 & -57.673 & -57.673 & 0.000 \\
+sub-xp102 & 57 & -17.817 & -14.668 & 3.148 & 60 & -0.470 & 51.268 & 51.738 & 7 & -57.416 & -57.316 & 0.100 \\
+sub-xp103 & 57 & -17.824 & -14.667 & 3.157 & 60 & -5.583 & 35.285 & 40.868 & 7 & -58.145 & -58.084 & 0.060 \\
+sub-xp104 & 57 & -17.821 & -14.655 & 3.166 & 60 & 7.235 & 40.480 & 33.245 & 7 & -57.115 & -56.924 & 0.191 \\
+sub-xp105 & 57 & -17.824 & -14.659 & 3.165 & 60 & 10.777 & 40.302 & 29.525 & 6 & -57.637 & -57.560 & 0.076 \\
+sub-xp106 & 57 & -17.824 & -14.649 & 3.175 & 60 & 1.385 & 40.789 & 39.403 & 7 & -55.874 & -55.822 & 0.052 \\
+sub-xp107 & 57 & -17.818 & -14.683 & 3.135 & 60 & 1.445 & 47.696 & 46.250 & 6 & -58.111 & -58.076 & 0.035 \\
+sub-xp108 & 57 & -17.828 & -14.658 & 3.170 & 60 & 7.352 & 46.988 & 39.636 & 6 & -57.440 & -57.425 & 0.015 \\
+sub-xp109 & 57 & -17.848 & -14.671 & 3.177 & 60 & 13.848 & 42.818 & 28.970 & 7 & -58.090 & -58.002 & 0.089 \\
+sub-xp110 & 57 & -17.830 & -14.683 & 3.147 & 60 & 14.317 & 50.499 & 36.182 & 7 & -57.419 & -57.371 & 0.048 \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Representative Slice-Level Comparison}
+For each subject, displayed slices come from the representative synthetic case (\texttt{case\_000}) and from the target timepoint recorded in summary metadata. This target may differ from the selected reference indices.
+Axial planes are shown near 35\%, 50\%, and 65\% of the z-extent.  
+Yellow circles indicate high-error hotspots where $|I_{method}-I_{clean}|$ exceeds the P98.5 threshold over displayed errors.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp101/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp101 (case=case\_000; target timepoint=73; reference indices=[75, 74, 72, 58, 120, 81, 71, 94, 63, 116]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp101/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp101.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp102/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp102 (case=case\_000; target timepoint=57; reference indices=[50, 56, 68, 81, 64, 48, 106, 39, 55, 100]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp102/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp102.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp103/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp103 (case=case\_000; target timepoint=78; reference indices=[74, 95, 92, 79, 56, 52, 104, 61, 107, 109]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp103/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp103.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp104/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp104 (case=case\_000; target timepoint=93; reference indices=[48, 50, 107, 104, 120, 103, 84, 80, 65, 70]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp104/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp104.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp105/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp105 (case=case\_000; target timepoint=92; reference indices=[91, 108, 84, 93, 81, 95, 86, 103, 87, 83]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp105/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp105.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp106/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp106 (case=case\_000; target timepoint=65; reference indices=[60, 83, 58, 82, 69, 105, 64, 76, 117, 132]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp106/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp106.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp107/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp107 (case=case\_000; target timepoint=72; reference indices=[74, 71, 94, 86, 83, 66, 93, 62, 89, 104]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp107/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp107.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp108/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp108 (case=case\_000; target timepoint=73; reference indices=[74, 84, 88, 77, 83, 91, 129, 110, 48, 97]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp108/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp108.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp109/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp109 (case=case\_000; target timepoint=91; reference indices=[70, 99, 60, 86, 50, 68, 67, 102, 101, 103]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp109/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp109.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp110/figures/slice_comparison_case_000.png}
+\caption{Representative slice comparison for sub-xp110 (case=case\_000; target timepoint=74; reference indices=[102, 68, 76, 143, 90, 88, 85, 70, 93, 101]).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{sub-xp110/figures/slice_error_case_000.png}
+\caption{Absolute error maps vs clean target for sub-xp110.}
+\end{figure}
+
+\section{Appendix: Subject-by-Method Detailed Summary}
+\tiny
+\setlength{\tabcolsep}{1.5pt}
+\begin{longtable}{llccccc}
+\toprule
+Subject & Method & SSIM & PSNR & Objective & Param L2 Err & Runtime (s) \\
+\midrule
+\endhead
+sub-xp101 & Corrupted & 0.809\,$\pm$\,0.047 & 26.135\,$\pm$\,1.679 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp101 & Baseline MCICA & 0.826\,$\pm$\,0.072 & 27.216\,$\pm$\,3.179 & -14.657\,$\pm$\,0.025 & 1.826\,$\pm$\,0.859 & 132.545\,$\pm$\,70.378 \\
+sub-xp101 & Amortized MCICA & 0.815\,$\pm$\,0.060 & 26.824\,$\pm$\,2.013 & -625000032.716\,$\pm$\,484122898.688 & 1.945\,$\pm$\,0.814 & 0.084\,$\pm$\,0.003 \\
+sub-xp101 & Flow MCICA & 0.765\,$\pm$\,0.055 & 24.997\,$\pm$\,2.042 & \textbf{40.937\,$\pm$\,6.276} & 2.537\,$\pm$\,0.618 & 0.462\,$\pm$\,0.559 \\
+sub-xp101 & Adaptive Basis MCICA & \textbf{0.916\,$\pm$\,0.013} & \textbf{31.214\,$\pm$\,0.994} & -57.544\,$\pm$\,0.150 & \textbf{0.667\,$\pm$\,0.255} & 55.043\,$\pm$\,4.949 \\
+\midrule
+sub-xp102 & Corrupted & 0.823\,$\pm$\,0.043 & 27.150\,$\pm$\,1.606 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp102 & Baseline MCICA & 0.829\,$\pm$\,0.051 & 27.480\,$\pm$\,1.860 & -14.649\,$\pm$\,0.016 & 2.010\,$\pm$\,0.652 & 150.128\,$\pm$\,75.074 \\
+sub-xp102 & Amortized MCICA & 0.780\,$\pm$\,0.052 & 26.355\,$\pm$\,1.842 & -500000037.712\,$\pm$\,499999979.889 & 2.749\,$\pm$\,0.758 & 0.082\,$\pm$\,0.001 \\
+sub-xp102 & Flow MCICA & 0.767\,$\pm$\,0.017 & 25.384\,$\pm$\,0.616 & \textbf{42.679\,$\pm$\,5.760} & 2.808\,$\pm$\,0.267 & 0.257\,$\pm$\,0.016 \\
+sub-xp102 & Adaptive Basis MCICA & \textbf{0.918\,$\pm$\,0.016} & \textbf{32.380\,$\pm$\,1.014} & -57.130\,$\pm$\,0.129 & \textbf{0.737\,$\pm$\,0.201} & 50.803\,$\pm$\,1.919 \\
+\midrule
+sub-xp103 & Corrupted & 0.807\,$\pm$\,0.047 & 26.205\,$\pm$\,1.400 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp103 & Baseline MCICA & 0.805\,$\pm$\,0.047 & 26.250\,$\pm$\,1.360 & -14.664\,$\pm$\,0.018 & 2.128\,$\pm$\,0.541 & 210.979\,$\pm$\,67.281 \\
+sub-xp103 & Amortized MCICA & 0.774\,$\pm$\,0.039 & 25.798\,$\pm$\,1.050 & -625000033.026\,$\pm$\,484122898.386 & 2.542\,$\pm$\,0.455 & 0.572\,$\pm$\,1.262 \\
+sub-xp103 & Flow MCICA & 0.751\,$\pm$\,0.023 & 24.588\,$\pm$\,0.512 & \textbf{40.788\,$\pm$\,4.325} & 2.634\,$\pm$\,0.437 & 1.484\,$\pm$\,3.260 \\
+sub-xp103 & Adaptive Basis MCICA & \textbf{0.912\,$\pm$\,0.013} & \textbf{30.747\,$\pm$\,0.746} & -58.175\,$\pm$\,0.175 & \textbf{0.620\,$\pm$\,0.185} & 52.004\,$\pm$\,1.639 \\
+\midrule
+sub-xp104 & Corrupted & 0.818\,$\pm$\,0.045 & 26.634\,$\pm$\,1.547 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp104 & Baseline MCICA & 0.815\,$\pm$\,0.042 & 26.597\,$\pm$\,1.496 & -14.647\,$\pm$\,0.014 & 2.134\,$\pm$\,0.539 & 194.189\,$\pm$\,78.471 \\
+sub-xp104 & Amortized MCICA & 0.815\,$\pm$\,0.038 & 27.160\,$\pm$\,1.382 & -500000037.546\,$\pm$\,499999980.046 & 2.134\,$\pm$\,0.533 & 0.082\,$\pm$\,0.001 \\
+sub-xp104 & Flow MCICA & 0.777\,$\pm$\,0.036 & 25.314\,$\pm$\,1.014 & \textbf{43.452\,$\pm$\,3.667} & 2.454\,$\pm$\,0.444 & 0.321\,$\pm$\,0.194 \\
+sub-xp104 & Adaptive Basis MCICA & \textbf{0.923\,$\pm$\,0.014} & \textbf{31.657\,$\pm$\,0.715} & -57.074\,$\pm$\,0.106 & \textbf{0.567\,$\pm$\,0.232} & 55.247\,$\pm$\,2.520 \\
+\midrule
+sub-xp105 & Corrupted & 0.824\,$\pm$\,0.042 & 27.726\,$\pm$\,1.658 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp105 & Baseline MCICA & 0.843\,$\pm$\,0.063 & 28.962\,$\pm$\,3.175 & -14.643\,$\pm$\,0.020 & 1.811\,$\pm$\,0.852 & 133.404\,$\pm$\,69.841 \\
+sub-xp105 & Amortized MCICA & 0.803\,$\pm$\,0.046 & 27.330\,$\pm$\,1.448 & -750000027.769\,$\pm$\,433012684.279 & 2.293\,$\pm$\,0.631 & 0.219\,$\pm$\,0.364 \\
+sub-xp105 & Flow MCICA & 0.780\,$\pm$\,0.032 & 26.240\,$\pm$\,1.089 & \textbf{39.863\,$\pm$\,3.737} & 2.539\,$\pm$\,0.355 & 0.735\,$\pm$\,1.263 \\
+sub-xp105 & Adaptive Basis MCICA & \textbf{0.917\,$\pm$\,0.016} & \textbf{32.599\,$\pm$\,1.047} & -57.596\,$\pm$\,0.151 & \textbf{0.687\,$\pm$\,0.263} & 56.157\,$\pm$\,2.845 \\
+\midrule
+sub-xp106 & Corrupted & 0.832\,$\pm$\,0.042 & 27.481\,$\pm$\,1.722 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp106 & Baseline MCICA & 0.827\,$\pm$\,0.044 & 27.468\,$\pm$\,1.754 & -14.640\,$\pm$\,0.014 & 2.149\,$\pm$\,0.531 & 190.178\,$\pm$\,77.792 \\
+sub-xp106 & Amortized MCICA & 0.819\,$\pm$\,0.017 & 27.377\,$\pm$\,0.368 & -500000036.959\,$\pm$\,499999980.665 & 2.253\,$\pm$\,0.490 & 0.082\,$\pm$\,0.001 \\
+sub-xp106 & Flow MCICA & 0.775\,$\pm$\,0.010 & 25.624\,$\pm$\,0.539 & \textbf{38.915\,$\pm$\,4.449} & 2.694\,$\pm$\,0.231 & 0.372\,$\pm$\,0.317 \\
+sub-xp106 & Adaptive Basis MCICA & \textbf{0.931\,$\pm$\,0.009} & \textbf{33.868\,$\pm$\,1.023} & -55.634\,$\pm$\,0.126 & \textbf{0.508\,$\pm$\,0.128} & 50.680\,$\pm$\,5.109 \\
+\midrule
+sub-xp107 & Corrupted & 0.818\,$\pm$\,0.047 & 26.285\,$\pm$\,1.645 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp107 & Baseline MCICA & 0.826\,$\pm$\,0.054 & 26.640\,$\pm$\,1.928 & -14.660\,$\pm$\,0.017 & 2.000\,$\pm$\,0.625 & 162.782\,$\pm$\,71.731 \\
+sub-xp107 & Amortized MCICA & 0.815\,$\pm$\,0.060 & 26.664\,$\pm$\,2.019 & -500000037.986\,$\pm$\,499999979.531 & 2.194\,$\pm$\,0.766 & 0.174\,$\pm$\,0.243 \\
+sub-xp107 & Flow MCICA & 0.794\,$\pm$\,0.059 & 25.827\,$\pm$\,2.423 & \textbf{44.872\,$\pm$\,3.454} & 2.248\,$\pm$\,0.794 & 0.377\,$\pm$\,0.340 \\
+sub-xp107 & Adaptive Basis MCICA & \textbf{0.920\,$\pm$\,0.010} & \textbf{30.944\,$\pm$\,0.817} & -58.025\,$\pm$\,0.224 & \textbf{0.629\,$\pm$\,0.302} & 57.483\,$\pm$\,3.810 \\
+\midrule
+sub-xp108 & Corrupted & 0.831\,$\pm$\,0.040 & 27.048\,$\pm$\,1.431 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp108 & Baseline MCICA & 0.830\,$\pm$\,0.041 & 26.993\,$\pm$\,1.478 & -14.647\,$\pm$\,0.013 & 2.152\,$\pm$\,0.537 & 258.779\,$\pm$\,113.856 \\
+sub-xp108 & Amortized MCICA & 0.841\,$\pm$\,0.052 & 27.935\,$\pm$\,1.935 & -500000037.533\,$\pm$\,499999980.083 & 1.875\,$\pm$\,0.710 & 0.091\,$\pm$\,0.023 \\
+sub-xp108 & Flow MCICA & 0.788\,$\pm$\,0.021 & 25.607\,$\pm$\,0.756 & \textbf{39.580\,$\pm$\,5.489} & 2.530\,$\pm$\,0.334 & 0.289\,$\pm$\,0.087 \\
+sub-xp108 & Adaptive Basis MCICA & \textbf{0.918\,$\pm$\,0.020} & \textbf{31.266\,$\pm$\,1.060} & -57.246\,$\pm$\,0.185 & \textbf{0.601\,$\pm$\,0.211} & 58.841\,$\pm$\,3.076 \\
+\midrule
+sub-xp109 & Corrupted & 0.808\,$\pm$\,0.045 & 26.326\,$\pm$\,1.583 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp109 & Baseline MCICA & 0.805\,$\pm$\,0.047 & 26.334\,$\pm$\,1.564 & -14.654\,$\pm$\,0.017 & 2.163\,$\pm$\,0.545 & 175.409\,$\pm$\,82.414 \\
+sub-xp109 & Amortized MCICA & 0.812\,$\pm$\,0.038 & 26.976\,$\pm$\,1.768 & -250000048.341\,$\pm$\,433012684.154 & 2.111\,$\pm$\,0.511 & 0.082\,$\pm$\,0.001 \\
+sub-xp109 & Flow MCICA & 0.795\,$\pm$\,0.060 & 25.984\,$\pm$\,2.318 & \textbf{40.290\,$\pm$\,4.537} & 2.128\,$\pm$\,0.731 & 0.346\,$\pm$\,0.257 \\
+sub-xp109 & Adaptive Basis MCICA & \textbf{0.911\,$\pm$\,0.019} & \textbf{31.239\,$\pm$\,1.218} & -58.142\,$\pm$\,0.083 & \textbf{0.621\,$\pm$\,0.329} & 57.446\,$\pm$\,1.337 \\
+\midrule
+sub-xp110 & Corrupted & 0.810\,$\pm$\,0.046 & 26.071\,$\pm$\,1.566 & - & 2.137\,$\pm$\,0.526 & \textbf{0.000\,$\pm$\,0.000} \\
+sub-xp110 & Baseline MCICA & 0.815\,$\pm$\,0.055 & 26.472\,$\pm$\,1.879 & -14.662\,$\pm$\,0.022 & 2.042\,$\pm$\,0.673 & 139.788\,$\pm$\,70.435 \\
+sub-xp110 & Amortized MCICA & 0.814\,$\pm$\,0.064 & 27.184\,$\pm$\,2.724 & -500000037.713\,$\pm$\,499999979.893 & 1.975\,$\pm$\,0.798 & 0.082\,$\pm$\,0.001 \\
+sub-xp110 & Flow MCICA & 0.776\,$\pm$\,0.047 & 25.331\,$\pm$\,1.737 & \textbf{41.267\,$\pm$\,5.411} & 2.468\,$\pm$\,0.619 & 0.254\,$\pm$\,0.008 \\
+sub-xp110 & Adaptive Basis MCICA & \textbf{0.912\,$\pm$\,0.014} & \textbf{31.082\,$\pm$\,1.015} & -57.245\,$\pm$\,0.147 & \textbf{0.741\,$\pm$\,0.300} & 56.753\,$\pm$\,1.785 \\
+\midrule
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Conclusions}
+\begin{itemize}
+\item Adaptive Basis MCICA is the most robust method in this benchmark for image fidelity and parameter recovery.
+\item Baseline MCICA remains an important classical reference but is slower and optimization-sensitive.
+\item Amortized MCICA offers major speed gains; interpretation should consider feature compression and top-$k$ reconstruction.
+\item Flow MCICA introduces nonlinear source-separation flexibility; objective values should be interpreted within flow objective family.
+\end{itemize}
+
+\end{document}

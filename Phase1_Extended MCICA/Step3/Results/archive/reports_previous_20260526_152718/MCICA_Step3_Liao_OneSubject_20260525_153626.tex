@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.8in]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage{float}
+
+\usepackage{longtable}
+
+\usepackage{booktabs}
+
+\title{MCICA Step3 Liao One-Subject Report}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Formal Answer Table}
+
+
+| Question | One-subject answer | Evidence |
+|---|---|---|
+| Does LMS/PCA beat known-transform cubic inverse? | Translation: 3/11 points (27.3\%). Rotation: 5/13 points (38.5\%). | L1, L2, L4 |
+| Does MCICA/PCA beat known-transform cubic inverse? | Translation: 0/11 finite MCICA points. Rotation: 0/13 finite MCICA points. | L1, L2, L7 |
+| Is the Liao PCA basis span sufficient? | LMS/PCA beats cubic at some sweep points (basis span sufficient in centre of Liao pool). LMS oracle (non-deployable) bounds representational ceiling. | LMS/PCA sweeps + oracle-candidate |
+| Is the deployable MCICA estimator sufficient? | MCICA/PCA did not beat cubic at any finite sweep points. Trace: complete. | L7 trace, MCICA sweep rows |
+| Do extended methods use Liao PCA? | Method-specific. | M5, method\_liao\_usage\_audit.csv |
+
+\section*{Direct Numeric Answers}
+
+
+\#\# Direct Numeric Answers
+
+- Translation sweep LMS/PCA below cubic inverse at 3/11 points (27.3\%). Values: -0.25, 0.0, 0.25. Best margin: -4.1152 at sweep=0.0.
+- Rotation sweep LMS/PCA below cubic inverse at 5/13 points (38.5\%). Values: -2.0, -1.0, 0.0, 1.0, 2.0. Best margin: -3.8753 at sweep=-1.0.
+- Translation sweep MCICA/PCA below cubic at 0/11 finite MCICA points. Rotation: 0/13 finite MCICA points.
+
+\section*{Formal Methods: What Is Computed}
+
+This section is deliberately explicit because the names LMS/PCA and MCICA/PCA look similar but answer different scientific questions.
+
+\#\#\# Shared Liao PCA/Eigenimage Basis
+
+For a selected real fMRI volume `x0`, Step3 first creates a synthetically moved image `x\_moved = T(delta) x0`. Around `x\_moved`, it builds the Liao transform pool. In the full setting, the pool contains all 5\textasciicircum{}3 Euler rotations from `[-2, -1, 0, 1, 2]` degrees plus two random translated versions per rotation in `[-0.25, 0.25]` voxels, giving about 375 images. Each pool image is produced by one resampling operation from the source volume; gross alignment and local perturbation are composed before interpolation.
+
+The dense pool is flattened inside the brain mask and decomposed with PCA. The stored mean image is `mu`, and retained PCA/eigenimages are rows of `B = [b1, ..., bk]`. A reconstruction from the Liao basis has the common algebraic form:
+
+`x\_hat(p) = mu + p\textasciicircum{}T B`
+
+Here `p` is a vector of basis weights, not necessarily a physical rigid-body transform. The critical question is how `p` is estimated.
+
+\#\#\# LMS/PCA Diagnostic: Oracle Representational Test
+
+LMS/PCA solves for `p` using the known motionless truth `x0`. It minimizes squared reconstruction error inside the brain mask:
+
+`p\_LMS = argmin\_p ||(mu + p\textasciicircum{}T B) - x0||\_2\textasciicircum{}2`
+
+This is the conceptual analogue of Liao Fig. 10. It is not a deployable motion-correction method because, in a real correction problem, `x0` is exactly the unknown image we are trying to recover. In Step3, LMS/PCA is therefore labeled as a diagnostic only. It answers: if the correct answer were known, can the dense PCA/eigenimage span approximate it with lower interpolation error than known-transform cubic inverse correction?
+
+Interpretation rule: if LMS/PCA beats cubic but MCICA/PCA does not, the Liao basis span is promising, but the deployable estimator did not recover the oracle weights. If LMS/PCA also fails, the basis span itself is not beating the interpolation floor under that displacement/configuration.
+
+\#\#\# MCICA/PCA: Deployable Infomax Estimator on the Same Basis
+
+MCICA/PCA uses the same `mu` and `B`, but it does not see `x0`. Instead, it receives the selected reference ensemble of relatively low-motion fMRI frames. The candidate corrected target `mu + p\textasciicircum{}T B` is combined with those reference volumes into a time-by-voxel data matrix. Step3 then optimizes an Infomax-style MCICA criterion over the unmixing matrix `W`, the basis weights `p`, and the Lagrange multiplier enforcing the Liao unit-L2 constraint on `p`:
+
+`maximize L(W, p, lambda) = log|det(W)| + entropy/Infomax term - lambda (||p||\_2\textasciicircum{}2 - 1)`
+
+Operationally, this means MCICA/PCA tries to choose basis weights that make the corrected target statistically compatible with the reference ensemble under the MCICA independence objective. It is deployable because it uses only the moved target and reference frames. It may fail even when LMS/PCA succeeds because the Infomax objective is an indirect statistical surrogate for voxelwise truth error.
+
+\#\#\# Known-Transform Cubic Inverse
+
+The known-transform cubic inverse is the interpolation-floor comparator. Because the synthetic displacement `delta` is known, Step3 computes `x\_oracle = T(delta\textasciicircum{}-1) x\_moved` using cubic interpolation. This comparator has perfect physical motion knowledge but still suffers interpolation/resampling error. Step3 also records linear and quintic inverse rows for context, but cubic is the main paper-style comparator.
+
+\#\#\# What 'Better Than Oracle' Means Here
+
+The phrase means lower intensity error relative to `x0` than the known-transform cubic inverse image. It does not mean the method estimated motion parameters more accurately than the oracle; the oracle already has the true synthetic transform. A PCA linear combination can sometimes have lower voxel-intensity error because it acts as a data-adaptive interpolation/filtering operator, especially around edges or high-gradient regions.
+
+\#\#\# Extended MCICA-Family Methods
+
+A method is counted as using Liao PCA only when its correction image is computed from the PCA/eigenimage rows. Direct-refine methods do not use the Liao PCA basis internally; they may only use a Liao-derived seed transform. Amortized methods trained on legacy raw bases are not counted as Liao PCA methods unless retrained for the new basis dimension/distribution.
+
+\section*{Figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_fig10_translation_mae_vs_shift.png}}
+\caption{Figure L1 (MAE): Liao Fig. 10-style translation sweep. LMS/PCA is non-deployable oracle; MCICA/PCA is deployable.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_fig10_translation_ssim_vs_shift.png}}
+\caption{Figure L1 (SSIM): translation sweep SSIM.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_fig10_rotation_mae_vs_rotation.png}}
+\caption{Figure L2 (MAE): Liao Fig. 10-style rotation sweep.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_fig10_rotation_ssim_vs_rotation.png}}
+\caption{Figure L2 (SSIM): rotation sweep SSIM.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_pca_component_sweep_mae.png}}
+\caption{Figure L3 (MAE): PCA/eigenimage component sweep.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_pca_component_sweep_ssim.png}}
+\caption{Figure L3 (SSIM): PCA component sweep SSIM.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_fig11_voxel_index_error_absolute.png}}
+\caption{Figure L4: Liao Fig. 11-style voxel-index absolute error.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/liao_fig11_voxel_index_error_signed.png}}
+\caption{Figure L4 (signed): voxel-index signed error.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/L5_error_difference_histogram.png}}
+\caption{Figure L5: voxel-wise error improvement histogram (|cubic error| - |method error|).}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/oracle_candidate_inclusion_mae.png}}
+\caption{Figure L6: oracle-candidate inclusion diagnostic.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/L7_mcica_pca_objective_trace.png}}
+\caption{Figure L7: MCICA/PCA optimization trace (Infomax objective and weight norm vs step).}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/M1_one_subject_ssim_psnr_mae_bar.png}}
+\caption{Figure M1: one-subject method image metrics (all labels explicit).}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/M2_motion_fidelity_vs_activation_preservation.png}}
+\caption{Figure M2: motion fidelity vs activation preservation.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/M3_activation_attenuation_vs_false_outside.png}}
+\caption{Figure M3: activation attenuation vs false outside activation.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/M4_variance_scatter_reduction_summary.png}}
+\caption{Figure M4: temporal variance scatter summary.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/M5_extended_methods_basis_audit_plot.png}}
+\caption{Figure M5: extended-method Liao basis audit.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_one_subject_20260525_072101/figures/M6_fc_distribution_exploratory.png}}
+\caption{Figure M6: exploratory FC distribution.}
+\end{figure}
+
+
+\section*{Method Summary}
+
+| method | display\_name | basis\_mode | ssim\_mean | mae\_mean |
+| --- | --- | --- | --- | --- |
+| adaptive\_direct\_refine\_legacy\_seed | Adaptive Direct Refine (legacy seed) | legacy\_seed | 0.9503422776858012 | 26.739777247111004 |
+| adaptive\_direct\_refine\_liao\_seed | Adaptive Direct Refine (Liao seed) | liao\_seed | 0.9500484665234884 | 26.93045139312744 |
+| adaptive\_hybrid\_legacy | Adaptive Hybrid (legacy seed) | legacy\_seed | 0.9500973323980967 | 26.904185612996418 |
+| adaptive\_hybrid\_liao\_seed | Adaptive Hybrid (Liao seed) | liao\_seed | 0.950364867846171 | 26.68289597829183 |
+| adaptive\_static\_legacy | Adaptive Static (legacy raw basis) | legacy\_raw | 0.8967957397301992 | 43.54099655151367 |
+| adaptive\_static\_liao\_pca | Adaptive Static (Liao PCA/eigenbasis) | liao\_pca | 0.841449499130249 | 53.75055376688639 |
+| baseline\_mcica\_legacy | Baseline MCICA (legacy Step2 raw basis) | legacy\_raw | 0.8033333619435629 | 64.68508720397949 |
+| baseline\_mcica\_liao\_pca | Baseline MCICA (Liao PCA/eigenbasis) | liao\_pca | 0.8526328106721243 | 51.605966567993164 |
+| corrupted\_input | Corrupted input | none | 0.7430320282777151 | 77.67933527628581 |
+| flow\_mcica\_legacy | Flow MCICA (legacy raw basis) | legacy\_raw | 0.773811529080073 | 72.46528561909993 |
+| flow\_mcica\_liao\_pca | Flow MCICA (Liao PCA/eigenbasis) | liao\_pca | 0.7416841089725494 | 75.4167111714681 |
+| oracle\_inverse\_motion | Oracle inverse motion | oracle\_inverse | 0.9547673364480337 | 23.01976426442464 |
+
+\end{document}

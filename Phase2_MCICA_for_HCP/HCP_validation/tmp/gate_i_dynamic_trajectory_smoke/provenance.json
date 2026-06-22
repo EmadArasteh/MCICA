@@ -1,0 +1,334 @@
+{
+  "brain_radius_vox_95pct": 7.143462302184204,
+  "component": "dynamic_method_b_trajectory",
+  "contract": {
+    "configuration_sha256": "67eff9196e8e4c2995c248e944b754fb6162ae2f324fc6a12e5570ca42c4a1bb",
+    "expected_frames": 6,
+    "gate_g_module_sha256": "13970dcbd347581447bb409ae8280f0fdc2bade9b241f8a01e4a12305895c6cc",
+    "initializer_configuration_sha256": "df4982c74eb19b5acd02870242069d1c34facf2f2d2651107b4ea618c94737ab",
+    "initializer_module_sha256": "628384e0180f7cec310c20cf4367ee8bfb460bce7d5041abae191e400b12bfe3",
+    "initializer_params_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_fixture_0aojnwht/initial_params.npy",
+    "initializer_params_sha256": "c5694e80b607284318aa2ed9a5f8de0daaf3194eee0211176663e723695ed848",
+    "method_b_module_sha256": "dd16551d17b41c94573733c7622e9416ad094846fadb8c199576a463dde1e8bc",
+    "method_id": "adaptive_dynamic_mcica_B_confidence_adaptive_no_gdc_nonparity",
+    "motion_module_sha256": "2b4065f0a4b57e884d8b4d9912ae62a25a0357b212858e3495ed4f8c58986316",
+    "pipeline_sha256": "a8fbeb1bc2491a591d41d3892998362df9ee0b42a0651ba1b0958ebd460a33a8",
+    "raw_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_fixture_0aojnwht/synthetic_raw.nii.gz",
+    "raw_sha256": "2c119093862f8e520e1cfce2f8ce536605f1d53835521ca8fe00b1b4c642060c",
+    "sbref_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_fixture_0aojnwht/synthetic_sbref.nii.gz",
+    "sbref_sha256": "d5c24b13bdb67e249af2ff89373c47514aa5d79d79d878266f5aa4a6d532edc8",
+    "seed_module_sha256": "812e5beab08e75af782acdc767b74e0b10d27f7ee02491d421e4c38c58677146",
+    "synthetic": true,
+    "workflow_sha256": "e67ddcda1cbfd49345cfb3dcc7536335d0ca7e8d5504aff6180099ff3a5f0e21"
+  },
+  "contract_sha256": "2de8b189df6d7a5dbd08e3868d39a6ead7616f9746779782a4a3d9693ea8da03",
+  "corrected_image_generated": false,
+  "created_at": "2026-06-19T12:01:14.677685-07:00",
+  "cross_run_reference_used": false,
+  "estimator_mask": {
+    "brain_mask_claim": false,
+    "fixed_across_frames": true,
+    "mask_policy": "primary_percentile",
+    "mask_threshold": 5.656457597069675e-05,
+    "mask_voxel_count": 1115,
+    "source": "run-specific SBRef only"
+  },
+  "fMRIReferenceReg_argument": "linear",
+  "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+  "frame_count": 6,
+  "gate": "I",
+  "input_array_order": "[T,X,Y,Z]",
+  "method_id": "adaptive_dynamic_mcica_B_confidence_adaptive_no_gdc_nonparity",
+  "method_implementation": "adaptive_dynamic_mcica_B_confidence_adaptive",
+  "output_files": {
+    "flirt_matrices": [
+      {
+        "index": 0,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/flirt_matrices/MAT_0000",
+        "sha256": "7ea954fc5c27cf9ff4c924822c62e646daf92515a1ebe027a11582e855f4c2db"
+      },
+      {
+        "index": 1,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/flirt_matrices/MAT_0001",
+        "sha256": "76d445ca58c2f85864b9fb87c0f3ec36ba6364f70fa1d5fba8da466e373d459c"
+      },
+      {
+        "index": 2,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/flirt_matrices/MAT_0002",
+        "sha256": "cd8b414fb9edf1f0c510f2e1c0dbc5a6c72901c3c4752710afa5d85715914427"
+      },
+      {
+        "index": 3,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/flirt_matrices/MAT_0003",
+        "sha256": "7ee3feb30075ca8b992f7630e2bdbf5edbdb031f62adcb331e78c60cd01effab"
+      },
+      {
+        "index": 4,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/flirt_matrices/MAT_0004",
+        "sha256": "5612509e02059f2787280d7e8a9430169406a7b26695f8689dd19091607a8c9c"
+      },
+      {
+        "index": 5,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/flirt_matrices/MAT_0005",
+        "sha256": "8f1a8677e3b9d96d2fc416134f7897abcc1bf488c47a5bf058c08d29b92c3316"
+      }
+    ],
+    "voxel_matrices": [
+      {
+        "index": 0,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/voxel_matrices/MAT_0000",
+        "sha256": "4a07163c210e8b95b8227aebf44b94efe1a00af448b19e5106b271fe49e53223"
+      },
+      {
+        "index": 1,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/voxel_matrices/MAT_0001",
+        "sha256": "19e2ff3b3a83490a55b5bc2e2615893de5eb19dc9ba7755f2e4da4524481b290"
+      },
+      {
+        "index": 2,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/voxel_matrices/MAT_0002",
+        "sha256": "19bb465694a154362d7e991a48d2f21c2b84d2cd425a0398c48c34176c8ed92d"
+      },
+      {
+        "index": 3,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/voxel_matrices/MAT_0003",
+        "sha256": "4f0ddfa8384766fbf1d93291e8beedd3ae07d782bafe3269ce279ff1a35c901f"
+      },
+      {
+        "index": 4,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/voxel_matrices/MAT_0004",
+        "sha256": "4c2ca35185ebae0dd884ebe96c9a4608f4c49b89ff724d17ea9333f7d5733362"
+      },
+      {
+        "index": 5,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/voxel_matrices/MAT_0005",
+        "sha256": "5735520a222b8842846c1f7e9c01a676e43661969e9e2aaa24720a7e663fe8f5"
+      }
+    ],
+    "world_matrices": [
+      {
+        "index": 0,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/world_matrices/MAT_0000",
+        "sha256": "734bb54cf5c351a2772f5f9e23dc4deda6ef84dbd90a35e8406e3459d50fc5d3"
+      },
+      {
+        "index": 1,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/world_matrices/MAT_0001",
+        "sha256": "c66923ac6192b11f94ca64472b26a61ede2f3def6aa435b81a08e4457669b1cf"
+      },
+      {
+        "index": 2,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/world_matrices/MAT_0002",
+        "sha256": "7b4d9659d3f164d8486c6bc4219e58d69903e5748ae16146b8706d12059992c3"
+      },
+      {
+        "index": 3,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/world_matrices/MAT_0003",
+        "sha256": "8b5f8e5c087e99acd81fb170394539e6447fddee27d82fe8f62a122bd0e92352"
+      },
+      {
+        "index": 4,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/world_matrices/MAT_0004",
+        "sha256": "a61f4441c6382653ae9075f022dc1cc05e4d28ced833d90d6ffc6c544c0d01e8"
+      },
+      {
+        "index": 5,
+        "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke/gate_g/world_matrices/MAT_0005",
+        "sha256": "94ba7fc9fb58b1857e241ff573193bd07c40129372845cd78369e02760191d8d"
+      }
+    ]
+  },
+  "parameter_contract": {
+    "direction": "source_frame_to_run_specific_sbref",
+    "euler_composition": "Rz @ Ry @ Rx",
+    "gate_g_output": {
+      "flirt_coordinates": "FSL scaled-mm, fixed-handedness",
+      "flirt_equation": "x_sbref_FSL = MAT_t \u00d7 x_frame_FSL",
+      "voxel": "active source-voxel to reference-voxel",
+      "world": "active NIfTI RAS+ source-world to reference-world"
+    },
+    "output_parameter_order": [
+      "tx_vox",
+      "ty_vox",
+      "tz_vox",
+      "rx_deg",
+      "ry_deg",
+      "rz_deg"
+    ],
+    "rotation_center": "(spatial_shape - 1) / 2"
+  },
+  "processing_started": true,
+  "production_settings": {
+    "confidence_schedule": {
+      "acceleration_clip": [
+        0.002,
+        0.08
+      ],
+      "rule": "min-max normalized seed reference-loss badness",
+      "velocity_clip": [
+        0.005,
+        0.15
+      ]
+    },
+    "direct_refine": {
+      "bound_rotation": 5.0,
+      "bound_translation": 5.0,
+      "maxiter": 40,
+      "normalize_mse": false,
+      "reconstruction_order": 3,
+      "revert_on_worse": true
+    },
+    "local_quadratic": {
+      "finite_difference_steps": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "interpolation_order": 1,
+      "maximum_voxels": 3000,
+      "random_seed": 42,
+      "ridge": 1e-05
+    },
+    "temporal_smoother": {
+      "huber_delta": 1.0,
+      "irls_iterations": 5,
+      "lambda_acceleration": 0.02,
+      "lambda_seed": 0.1,
+      "lambda_velocity": 0.05,
+      "ridge": 1e-05,
+      "rotation_bound_deg": 2.0,
+      "translation_bound_vox": 1.0,
+      "use_temporal_terms": true
+    }
+  },
+  "real_data_smoke": "SYNTHETIC ONLY",
+  "reference_count": 1,
+  "reference_geometry": {
+    "affine": [
+      [
+        -2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "affine_determinant": -7.999999999999998,
+    "affine_source": "sform_agrees_with_qform",
+    "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_fixture_0aojnwht/synthetic_sbref.nii.gz",
+    "qform_code": 1,
+    "qform_sform_max_abs_difference": 0.0,
+    "sform_code": 1,
+    "shape": [
+      11,
+      12,
+      13
+    ],
+    "voxel_sizes_mm": [
+      2.0,
+      2.0,
+      2.0
+    ]
+  },
+  "rotation_voxel_scale": 0.12467693716520847,
+  "schema_version": 1,
+  "scientific_resampling_performed": false,
+  "seed_reverted_or_failed_count": 6,
+  "settings_used": {
+    "direct_refine": {
+      "bound_rotation": 5.0,
+      "bound_translation": 5.0,
+      "maxiter": 2,
+      "normalize_mse": false,
+      "reconstruction_order": 3,
+      "revert_on_worse": true
+    },
+    "profile": "synthetic_validation",
+    "quadratic_voxels": 100,
+    "random_seed": 42,
+    "temporal_smoother": {
+      "huber_delta": 1.0,
+      "irls_iterations": 1,
+      "lambda_acceleration": 0.02,
+      "lambda_seed": 0.1,
+      "lambda_velocity": 0.05,
+      "ridge": 1e-05,
+      "rotation_bound_deg": 2.0,
+      "translation_bound_vox": 1.0,
+      "use_temporal_terms": true
+    }
+  },
+  "source_geometry": {
+    "affine": [
+      [
+        -2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "affine_determinant": -7.999999999999998,
+    "affine_source": "sform_agrees_with_qform",
+    "path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_fixture_0aojnwht/synthetic_raw.nii.gz",
+    "qform_code": 1,
+    "qform_sform_max_abs_difference": 0.0,
+    "sform_code": 1,
+    "shape": [
+      11,
+      12,
+      13
+    ],
+    "voxel_sizes_mm": [
+      2.0,
+      2.0,
+      2.0
+    ]
+  },
+  "stage_runtime_seconds": {
+    "adaptive_direct_refine": 0.40052179300255375,
+    "confidence_adaptive_temporal_smoother": 0.004853600999922492,
+    "load_time_first_float32": 0.0014504110004054382,
+    "local_quadratic_construction": 0.011209953998331912,
+    "total_method_b": 0.416804549000517
+  },
+  "synthetic": true,
+  "workflow_version": "1.0.0"
+}

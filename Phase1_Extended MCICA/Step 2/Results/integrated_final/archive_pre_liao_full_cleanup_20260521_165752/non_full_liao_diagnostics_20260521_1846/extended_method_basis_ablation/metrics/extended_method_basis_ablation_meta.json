@@ -1,0 +1,114 @@
+{
+  "seed": 20260521,
+  "rows": [
+    {
+      "method": "corrupted",
+      "method_family": "control",
+      "basis_mode": "none",
+      "SSIM": 0.9592546224594116,
+      "MSE": 0.0012463204329833388,
+      "MAE": 0.025307271629571915,
+      "runtime_sec": 0.0
+    },
+    {
+      "method": "oracle_motion",
+      "method_family": "control",
+      "basis_mode": "stored_inverse",
+      "SSIM": 0.9414054751396179,
+      "MSE": 0.000969590328168124,
+      "MAE": 0.010941831395030022,
+      "runtime_sec": 0.0
+    },
+    {
+      "method": "adaptive_static_legacy",
+      "method_family": "adaptive_static",
+      "basis_mode": "legacy",
+      "SSIM": 0.9634469151496887,
+      "MSE": 0.0006006462499499321,
+      "MAE": 0.012775189243257046,
+      "runtime_sec": 0.3931868076324463,
+      "n_basis": 7
+    },
+    {
+      "method": "adaptive_static_liao_dense_pca",
+      "method_family": "adaptive_static",
+      "basis_mode": "liao_dense_pca",
+      "SSIM": 0.950791597366333,
+      "MSE": 0.0008603353635407984,
+      "MAE": 0.014677121303975582,
+      "runtime_sec": 1.7161712646484375,
+      "n_basis": 16,
+      "n_pool": 54,
+      "n_pca_components": 24,
+      "pca_variance_explained": 0.9889904579587969
+    },
+    {
+      "method": "flow_legacy",
+      "method_family": "flow",
+      "basis_mode": "legacy",
+      "SSIM": 0.9460340142250061,
+      "MSE": 0.0010937238112092018,
+      "MAE": 0.02115464210510254,
+      "runtime_sec": 8.373173713684082,
+      "n_basis": 16
+    },
+    {
+      "method": "flow_liao_dense_pca",
+      "method_family": "flow",
+      "basis_mode": "liao_dense_pca",
+      "SSIM": 0.9502754211425781,
+      "MSE": 0.000864813628140837,
+      "MAE": 0.014547177590429783,
+      "runtime_sec": 2.4972031116485596,
+      "n_basis": 24,
+      "n_pool": 54,
+      "n_pca_components": 24,
+      "pca_variance_explained": 0.9889904579587969
+    },
+    {
+      "method": "amortized_current_legacy",
+      "method_family": "amortized_current",
+      "basis_mode": "legacy",
+      "SSIM": 0.9569645524024963,
+      "MSE": 0.0007834280258975923,
+      "MAE": 0.015761448070406914,
+      "runtime_sec": 0.5112934112548828,
+      "n_basis": 16
+    },
+    {
+      "method": "amortized_current_liao_dense_pca",
+      "method_family": "amortized_current",
+      "basis_mode": "liao_dense_pca",
+      "SSIM": 0.950343132019043,
+      "MSE": 0.0008608592324890196,
+      "MAE": 0.014524462632834911,
+      "runtime_sec": 0.2898523807525635,
+      "n_basis": 24,
+      "n_pool": 54,
+      "n_pca_components": 24,
+      "pca_variance_explained": 0.9889904579587969
+    },
+    {
+      "method": "drb_legacy",
+      "method_family": "dynamic_recomputed_basis",
+      "basis_mode": "legacy",
+      "SSIM": 0.9553265571594238,
+      "MSE": 0.0010000645415857434,
+      "MAE": 0.021777581423521042,
+      "runtime_sec": 0.2509431838989258,
+      "n_basis": 24,
+      "seed": "zero"
+    },
+    {
+      "method": "drb_liao_seed_diagnostic",
+      "method_family": "dynamic_recomputed_basis",
+      "basis_mode": "liao_dense_pca_seed_diagnostic",
+      "SSIM": 0.949910581111908,
+      "MSE": 0.0008510387851856649,
+      "MAE": 0.013417132198810577,
+      "runtime_sec": 0.07944250106811523,
+      "n_basis": 24,
+      "seed": "baseline_mcica_liao_nearest_pool"
+    }
+  ]
+}

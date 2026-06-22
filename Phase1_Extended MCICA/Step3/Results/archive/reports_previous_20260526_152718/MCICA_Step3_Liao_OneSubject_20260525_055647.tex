@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.8in]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage{float}
+
+\usepackage{longtable}
+
+\usepackage{booktabs}
+
+\title{MCICA Step3 Liao One-Subject Report}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Direct Answers}
+
+ The target implementation is the Rui Liao-style dense shifted/rotated pool: 375 candidate images in the full setting, PCA/eigenimages retaining up to 100 components or about 99.9\% variance, a unit-L2 motion-compensation constraint for deployable MCICA, and the conceptual Fig. 10/Fig. 11 diagnostics. “Better than oracle” below means lower voxel-intensity error after resampling/interpolation, not better knowledge of physical motion.  \#\# Direct Answers  - Translation sweep LMS/PCA below known-transform cubic inverse at 0/11 finite points (0.0\%). Values: none. Best LMS minus cubic margin: 1.1482 at 0.0. - Rotation sweep LMS/PCA below known-transform cubic inverse at 2/13 finite points (15.4\%). Values: -1.0, 0.0. Best LMS minus cubic margin: -1.3798 at 0.0.
+
+\section*{Figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/liao_fig10_translation_mae_vs_shift.png}}
+\caption{Figure L1: Liao Fig. 10-style translation sweep.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/liao_fig10_rotation_mae_vs_rotation.png}}
+\caption{Figure L2: Liao Fig. 10-style rotation sweep.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/liao_pca_component_sweep_mae.png}}
+\caption{Figure L3: PCA component sweep MAE.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/liao_pca_component_sweep_ssim.png}}
+\caption{Figure L4: PCA component sweep SSIM.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/liao_fig11_voxel_index_error_absolute.png}}
+\caption{Figure L5: voxel-index absolute error.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/voxelwise_better_than_oracle_histogram.png}}
+\caption{Figure L6: lower-error-than-oracle histogram.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/oracle_candidate_inclusion_mae.png}}
+\caption{Figure L7: oracle-candidate inclusion diagnostic.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/M1_one_subject_ssim_psnr_mae_bar.png}}
+\caption{Figure M1: one-subject method image metrics.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/M2_motion_fidelity_vs_activation_preservation.png}}
+\caption{Figure M2: motion fidelity vs activation preservation.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/M3_activation_attenuation_vs_false_outside.png}}
+\caption{Figure M3: activation attenuation vs false outside activation.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/M4_variance_scatter_reduction_summary.png}}
+\caption{Figure M4: variance scatter summary.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/smoke_liao_step3_20260525_054717/figures/M5_extended_methods_basis_audit_plot.png}}
+\caption{Figure M5: extended-method basis audit.}
+\end{figure}
+
+
+\paragraph{Missing figure} /scratch/earasteh/MCICA/Step3/Results/smoke\_liao\_step3\_20260525\_054717/figures/M6\_fc\_distribution\_exploratory.png
+
+
+\section*{Method Summary}
+
+| method | display\_name | basis\_mode | ssim\_mean | mae\_mean |
+| --- | --- | --- | --- | --- |
+| adaptive\_direct\_refine\_legacy\_seed | Adaptive Direct Refine (legacy seed) | legacy\_seed | 0.9007745981216431 | 45.099613189697266 |
+| adaptive\_direct\_refine\_liao\_seed | Adaptive Direct Refine (Liao seed) | liao\_seed | 0.6267696022987366 | 100.174560546875 |
+| adaptive\_hybrid\_legacy | Adaptive Hybrid (legacy seed) | legacy\_seed | 0.33670574426651 | 149.24179077148438 |
+| adaptive\_hybrid\_liao\_seed | Adaptive Hybrid (Liao seed) | liao\_seed | 0.6895415782928467 | 85.08343505859375 |
+| adaptive\_static\_legacy | Adaptive Static (legacy raw basis) | legacy\_raw | 0.8926222324371338 | 47.14393997192383 |
+| adaptive\_static\_liao\_pca | Adaptive Static (Liao PCA/eigenbasis) | liao\_pca | 0.8356072306632996 | 55.01724624633789 |
+| baseline\_mcica\_legacy | Baseline MCICA (legacy Step2 raw basis) | legacy\_raw | 0.8867316246032715 | 49.13153076171875 |
+| baseline\_mcica\_liao\_pca | Baseline MCICA (Liao PCA/eigenbasis) | liao\_pca | 0.8550947904586792 | 51.248538970947266 |
+| corrupted\_input | Corrupted input | none | 0.6136519908905029 | 100.3646469116211 |
+| flow\_mcica\_legacy | Flow MCICA (legacy raw basis) | legacy\_raw | 0.8985767364501953 | 47.32536315917969 |
+| flow\_mcica\_liao\_pca | Flow MCICA (Liao PCA/eigenbasis) | liao\_pca | 0.6225545406341553 | 97.29839324951172 |
+| oracle\_inverse\_motion | Oracle inverse motion | oracle\_inverse | 0.9554786086082458 | 23.039894104003906 |
+
+\end{document}

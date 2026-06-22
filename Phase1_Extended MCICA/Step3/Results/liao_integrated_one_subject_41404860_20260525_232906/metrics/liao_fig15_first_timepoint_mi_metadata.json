@@ -1,0 +1,30 @@
+{
+  "n_bins": 64,
+  "mask": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/masks/sub-xp101_brain_mask.nii.gz",
+  "reference_series_index": 0,
+  "reference_definition": "For each method, MI is computed between that method's first saved/corrected time point and its subsequent saved/corrected time points. This matches the Liao Fig. 15 wording more directly than the fixed clean-reference diagnostic.",
+  "time_indices": [
+    0,
+    32,
+    64,
+    97,
+    129,
+    162
+  ],
+  "methods": [
+    "corrupted_input",
+    "oracle_inverse_motion",
+    "baseline_mcica_legacy",
+    "baseline_mcica_liao_pca",
+    "flow_mcica_legacy",
+    "flow_mcica_liao_pca",
+    "adaptive_static_legacy",
+    "adaptive_static_liao_pca",
+    "adaptive_direct_refine_legacy_seed",
+    "adaptive_direct_refine_liao_seed",
+    "adaptive_hybrid_legacy",
+    "adaptive_hybrid_liao_seed",
+    "fsl_mcflirt_default"
+  ],
+  "comparison_note": "Corrupted input is included as the comparator. Source time indices are the original fMRI frame indices saved by the integrated Step3 benchmark."
+}

@@ -1,0 +1,29 @@
+=== Training-file directories ===
+
+=== FIX-related directories ===
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes
+
+=== Packaged FIX models ===
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/HCP25_hp2000.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/HCP7T_hp2000.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/HCP_Style_Single_Multirun_Dedrift.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/NHPHCP_MacaqueCyno_BOLD.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/NHPHCP_Macaque_RIKEN30SRFIX.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/Standard.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/UKBiobank.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/WhII_MB6.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/resources/models/WhII_Standard.pyfix_model
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/tests/testdata/training.RData
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/site-packages/pyfix/tests/testdata/training.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/HCP25_hp2000.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/HCP7T_hp2000.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/HCP_Style_Single_Multirun_Dedrift.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/NHPHCP_MacaqueCyno_BOLD.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/NHPHCP_Macaque_RIKEN30SRFIX.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/Standard.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/UKBiobank.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/WhII_MB6.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/resources/models/WhII_Standard.pyfix_model
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/tests/testdata/training.RData
+/opt/fsl/fsl-6.0.7.19/pkgs/fsl-pyfix-0.10.0-py_0/site-packages/pyfix/tests/testdata/training.pyfix_model
+/opt/qunex/qx_library/etc/mice_pipelines/zerbi_2015_neuroimage.RData

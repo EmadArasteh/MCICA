@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.8in]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage{float}
+
+\usepackage{longtable}
+
+\usepackage{booktabs}
+
+\title{MCICA Step3 Liao Fig. 11/Fig. 15 Validation Report}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Final Direct Answer Table}
+
+| Question | One-subject answer | Evidence |
+| --- | --- | --- |
+| Does LMS/PCA beat known-transform cubic in Fig. 11-style tests? | yes (6/42 cases) | Global MAE lower in 6/42; voxel majority in 6/42. |
+| Does Baseline MCICA (Liao PCA/eigenbasis) beat known-transform cubic? | no (0/42 cases) | Global MAE lower in 0/42; voxel majority in 0/42. |
+| Does MCICA improve MI like Liao Fig.15? | yes (delta mean MI=0.4219) | MI curves and summary. |
+| Does improved MI agree with lower voxelwise MAE? | no | MAE-vs-MI comparison in Fig. 11 and Fig. 15 summaries. |
+| Does performance survive harsher motion? | no (0/18 harsh rows) | Harshness motion cases. |
+| Does performance survive multiple moved timepoints? | no (0/8 settings >50\%) | multi\_timepoint\_motion\_summary.csv. |
+| Does performance survive corrupted references? | no (0/8 settings) | reference\_corruption\_robustness.csv. |
+
+\section*{Paper-Replicated Diagnostics}
+
+Liao Fig. 11 uses an artificially moved real fMRI time point and compares voxelwise intensity errors to the original motionless frame. Liao Fig. 15 plots mutual information with a fixed reference frame. This report keeps deployable MCICA, non-deployable LMS/PCA, and known-transform interpolation comparators separate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/liao_fig11_mae_by_motion_case.png}}
+\caption{Fig. 11-style MAE by motion case.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/liao_fig11_percent_voxels_better_than_cubic.png}}
+\caption{Fig. 11-style percent voxels better than known-transform cubic inverse.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/liao_fig11_boundary_vs_interior_better_than_cubic.png}}
+\caption{Boundary versus interior improvement.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/multi_timepoint_mae_vs_num_moved_frames.png}}
+\caption{Multiple moved time points.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/reference_corruption_mae_vs_n_corrupted_refs.png}}
+\caption{Reference corruption robustness.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/liao_fig15_baseline_mcica_liao_pca_mi_curve.png}}
+\caption{Liao Fig. 15-style baseline MI curve.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/liao_fig15_all_methods_mi_spaghetti.png}}
+\caption{All-method MI spaghetti plot.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\detokenize{/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/liao_fig15_mi_summary_bar.png}}
+\caption{MI summary.}
+\end{figure}
+
+
+\section*{Summary Tables}
+
+| frame\_label | motion\_case | method\_label | MAE | percent\_voxels\_better\_than\_cubic |
+| --- | --- | --- | --- | --- |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Moved image | 62.12602615356445 | 24.172262835770148 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Known-transform linear inverse | 39.409427642822266 | 25.432463447806867 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Known-transform cubic inverse | 25.94695472717285 | 0.0 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Known-transform quintic inverse | 23.892234802246094 | 65.56762155729345 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | LMS/PCA diagnostic (truth-used; not deployable) | 22.444934844970703 | 51.85629887793267 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Baseline MCICA (Liao PCA/eigenbasis) | 50.53219985961914 | 22.68998639918395 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Baseline MCICA (legacy Step2 raw basis) | 48.155887603759766 | 29.10043352601156 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Adaptive Static (Liao PCA/eigenbasis) | 48.676849365234375 | 23.32008670520231 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Adaptive Direct Refine (Liao seed) | 32.678531646728516 | 36.4767511050663 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Adaptive Hybrid (Liao seed) | 32.60881042480469 | 36.332242434546075 |
+| manual\_frame\_003 | paper\_like\_012vox\_1deg | Flow MCICA (Liao PCA/eigenbasis) | 65.95709228515625 | 20.606298877932677 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Moved image | 104.76016998291016 | 15.363609316558993 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Known-transform linear inverse | 38.967247009277344 | 24.623852431145867 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Known-transform cubic inverse | 25.738265991210938 | 0.0 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Known-transform quintic inverse | 23.8749942779541 | 64.2734189051343 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | LMS/PCA diagnostic (truth-used; not deployable) | 25.98094367980957 | 41.60362121727304 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Baseline MCICA (Liao PCA/eigenbasis) | 53.0111198425293 | 21.96213022781367 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Baseline MCICA (legacy Step2 raw basis) | 57.26094055175781 | 25.29858041482489 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Adaptive Static (Liao PCA/eigenbasis) | 54.484596252441406 | 21.50947806868412 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Adaptive Direct Refine (Liao seed) | 30.90389060974121 | 37.05584835090106 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Adaptive Hybrid (Liao seed) | 29.918251037597656 | 38.22573104386263 |
+| manual\_frame\_003 | moderate\_025vox\_2deg | Flow MCICA (Liao PCA/eigenbasis) | 102.53167724609375 | 15.565496429785789 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Moved image | 135.1836395263672 | 12.602006120367221 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Known-transform linear inverse | 39.51570510864258 | 25.18913634818089 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Known-transform cubic inverse | 26.585010528564453 | 0.0 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Known-transform quintic inverse | 24.783784866333008 | 64.6261900714043 |
+| manual\_frame\_003 | strong\_050vox\_3deg | LMS/PCA diagnostic (truth-used; not deployable) | 66.41738891601562 | 20.566984019041143 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Baseline MCICA (Liao PCA/eigenbasis) | 56.35314178466797 | 22.241584495069706 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Baseline MCICA (legacy Step2 raw basis) | 86.04761505126953 | 17.30916354981299 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Adaptive Static (Liao PCA/eigenbasis) | 56.96491241455078 | 21.81230873852431 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Adaptive Direct Refine (Liao seed) | 31.475130081176758 | 38.00259265555933 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Adaptive Hybrid (Liao seed) | 30.875728607177734 | 38.791014960897655 |
+| manual\_frame\_003 | strong\_050vox\_3deg | Flow MCICA (Liao PCA/eigenbasis) | 121.41009521484375 | 13.58912784767086 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | Moved image | 158.25204467773438 | 11.268488609316558 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | Known-transform linear inverse | 39.89954376220703 | 24.872492349540973 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | Known-transform cubic inverse | 27.07110595703125 | 0.0 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | Known-transform quintic inverse | 25.386667251586914 | 63.47330839850392 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | LMS/PCA diagnostic (truth-used; not deployable) | 104.66548156738281 | 14.25960557633458 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | Baseline MCICA (Liao PCA/eigenbasis) | 59.97137451171875 | 21.72624107446447 |
+| manual\_frame\_003 | harsh\_075vox\_4deg | Baseline MCICA (legacy Step2 raw basis) | 122.53750610351562 | 13.39999149948997 |
+
+\section*{Interpretation}
+
+LMS/PCA beating cubic means the basis span can reduce interpolation error under oracle weights. MCICA/PCA beating cubic means the deployable Infomax estimator recovered useful weights. If MI increases but MAE worsens, the objective may improve statistical alignment while not improving voxelwise truth fidelity. The conclusion is intentionally cautious and does not claim MCICA beats the known-transform interpolation comparator unless global MAE or voxelwise percentages support it.
+
+\end{document}

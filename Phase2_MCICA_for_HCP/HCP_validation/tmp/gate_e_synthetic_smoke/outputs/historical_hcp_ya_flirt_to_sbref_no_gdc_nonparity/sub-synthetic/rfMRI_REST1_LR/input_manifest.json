@@ -1,0 +1,85 @@
+{
+  "subject_id": "synthetic",
+  "motion_group": "synthetic",
+  "run": "rfMRI_REST1_LR",
+  "phase_encoding": "LR",
+  "raw_fmri": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_e_synthetic_smoke/fixture/synthetic_3T_rfMRI_REST1_LR.nii.gz",
+  "sbref": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_e_synthetic_smoke/fixture/synthetic_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+  "spin_echo_lr": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_e_synthetic_smoke/fixture/synthetic_3T_SpinEchoFieldMap_LR.nii.gz",
+  "spin_echo_rl": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_e_synthetic_smoke/fixture/synthetic_3T_SpinEchoFieldMap_RL.nii.gz",
+  "official_result_dir": "NOT_APPLICABLE",
+  "expected_frames": 5,
+  "expected_tr": 0.72,
+  "input_status": "PASS",
+  "status": "PASS",
+  "errors": [],
+  "raw_shape": [
+    24,
+    22,
+    18,
+    5
+  ],
+  "sbref_shape": [
+    24,
+    22,
+    18
+  ],
+  "raw_affine": [
+    [
+      2.0,
+      0.0,
+      0.0,
+      -20.0
+    ],
+    [
+      0.0,
+      2.0,
+      0.0,
+      -22.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.0,
+      -18.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sbref_affine": [
+    [
+      2.0,
+      0.0,
+      0.0,
+      -20.0
+    ],
+    [
+      0.0,
+      2.0,
+      0.0,
+      -22.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.0,
+      -18.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tr_seconds": 0.7200000286102295,
+  "raw_header_fingerprint_sha256": "ae73f00fbaad5cc5a0203d5dc7f6665288fcd1cc3cf9c62076ac9c31d109a243",
+  "sbref_header_fingerprint_sha256": "ff9b5fb52dbf35fba19e7eeae6440e6803d63e50cafb40bf79ac1ca5846ab69d",
+  "raw_size_bytes": 134353,
+  "sbref_size_bytes": 28264,
+  "trusted_source_manifest_policy": "Use extracted path, size, and stable NIfTI header fingerprint; do not repeatedly hash full multi-gigabyte NIfTI inputs."
+}

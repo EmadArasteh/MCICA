@@ -1,0 +1,23 @@
+{
+  "subject": "sub-bw01",
+  "frame": 12,
+  "sweep_type": "fig11_representative",
+  "sweep_value": 0.0,
+  "delta_params_json": "[0.11999999731779099,0.11999999731779099,0.11999999731779099,1.0,1.0,1.0]",
+  "movement_mae": 97.15204620361328,
+  "oracle_linear_mae": 62.889427185058594,
+  "oracle_cubic_mae": 47.80069351196289,
+  "oracle_quintic_mae": 46.63467788696289,
+  "lms_pca_mae": 42.647377014160156,
+  "mcica_pca_mae": 99.43894958496094,
+  "movement_ssim": 0.7982333898544312,
+  "oracle_cubic_ssim": 0.9149448871612549,
+  "lms_pca_ssim": 0.939167320728302,
+  "mcica_pca_ssim": 0.77066969871521,
+  "n_pool": 375,
+  "n_pca_components": 100,
+  "pca_variance_captured": 0.992402095166993,
+  "pct_voxels_lms_better_than_oracle": 36.256101401354115,
+  "pct_voxels_mcica_better_than_oracle": 20.795281582952814,
+  "mcica_run": true
+}

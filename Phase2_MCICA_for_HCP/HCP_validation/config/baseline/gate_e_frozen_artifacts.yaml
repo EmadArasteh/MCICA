@@ -1,0 +1,48 @@
+schema_version: 1
+lock_id: gate_e_historical_hcp_ya_flirt_to_sbref_20260619
+method_id: historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity
+created_at: "2026-06-19T07:15:47-07:00"
+
+runtime:
+  qunex_sif:
+    path: /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif
+    sha256: af05be53fd3d4e70c28a12b6fa6d8f5429a5b7ac2a34ac8e106d97dc497d1b34
+  qunex_version: 1.4.3
+  hcp_pipelines_version: Post-v5.0.0-2463d59
+  hcp_pipelines_commit: 2463d59492a4552874f94a318358614b44cce5bc
+  fsl_version: 6.0.7.19
+
+installed_official_scripts:
+  /opt/HCP/HCPpipelines/fMRIVolume/GenericfMRIVolumeProcessingPipeline.sh: 1a4dc8c9928d5c04fe638cba0570d33ff7f66cacd124fd3e971d4f972cc08547
+  /opt/HCP/HCPpipelines/fMRIVolume/scripts/MotionCorrection.sh: 5a8a39fcd77219cbcea2c496ee96dffbb5c3e44f1edd946546a3666c50a08bcb
+  /opt/HCP/HCPpipelines/global/scripts/mcflirt.sh: 76a7dca4ea95122a6f0a0442ea0f7fb31fe2cc3162aa530c8ec52d4d041e2a0d
+  /opt/HCP/HCPpipelines/global/scripts/mcflirt_acc.sh: 146187c008da2358c05f67e89cd14b9d6c343bc5ca0b75ce5bb30cbf981f014a
+
+project_artifacts:
+  gate_e_configuration:
+    path: HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml
+    file_sha256: fba4cadd5b38b72dd064d91dddfe9ad09b31760d8fc39f498d11b648e40d0957
+    contract_sha256: 0e43291b6525d9cd998a1b586c23eb5b3c0628d920417105ab7c277acbf8fd20
+  host_wrapper:
+    path: HCP_validation/workflow/gate_e_baseline.py
+    sha256: c07d50e8c1a6b0446220672f96ceb26e5cacacb8068a5a6ec9558af7e9f5143b
+  container_runner:
+    path: HCP_validation/bin/run_gate_e_flirt_container.sh
+    sha256: 7e343996334f5ae52a23ca76607c9acc92ba72489897032218dc3936f8f45ae2
+  provenance_schema:
+    path: HCP_validation/config/baseline/gate_e_provenance_schema.json
+    sha256: e90839a37af21c8f542901c3f023fb26c7059751bf897d9590b98a111897081d
+  eight_run_manifest:
+    path: HCP_validation/manifests/hcp_selected_runs.tsv
+    sha256: f08f42e6217b02ec54e69c392beeb1579d0f90fd347d75c023baba6c2cd5efe2
+
+decision_sources:
+  source_paper:
+    path: references/papers/nihms479144.pdf
+    sha256: 567901babdff7d2a7d18c708fb927c5fb62caafeccd55d3a325e19fc30516481
+  extended_roadmap_at_decision:
+    path: Dynamic_Adaptive_MCICA_HCP_Extended_Roadmap.md
+    sha256: 9589c7a8b9b00329b6bf7b8045bbd51036cedf6b3ca48ab1a2adc8cf3027bbae
+  dynamic_method_document_at_decision:
+    path: DYNAMIC_ADAPTIVE_MCICA_METHOD.md
+    sha256: 30a2d7fce0a4761cdf7f95741769c233001215d2e2c954f905114e33a8802716

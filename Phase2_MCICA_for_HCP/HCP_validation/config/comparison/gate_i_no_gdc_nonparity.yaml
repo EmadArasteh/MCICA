@@ -1,0 +1,50 @@
+schema_version: 1
+gate: I
+analysis:
+  mode: no-gdc-sensitivity
+  hcp_parity: false
+  label: NO-GDC SENSITIVITY / NON-PARITY
+  GradientDistortionCoeffs: NONE
+branches:
+  H0:
+    method_id: historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity
+    motion_source: Gate E per-frame FLIRT matrices
+  D0:
+    method_id: adaptive_dynamic_mcica_B_confidence_adaptive_no_gdc_nonparity
+    initializer: phase1_principal_axes_to_run_specific_sbref_physical_initializer
+    motion_source: Gate G converted Dynamic per-frame FLIRT matrices
+invariants:
+  raw_source_identical: true
+  run_specific_sbref_identical: true
+  gradient_field_identical: true
+  distortion_field_identical: true
+  epi_to_structural_identical: true
+  structural_to_standard_identical: true
+  target_grid_identical: true
+  interpolation_identical: true
+  masks_identical: true
+  only_motion_trajectory_may_differ: true
+resampling:
+  installed_script: /opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh
+  installed_script_sha256: 5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066
+  use_workbench_resample: false
+  interpolation: FSL applywarp spline
+  scientific_resampling_operations_per_frame: 1
+  input: original raw frame
+  temporary_gate_e_series_allowed: false
+  fMRIReferenceReg_argument: linear
+  fMRIReferenceReg_effective_role: NOT_APPLICABLE
+transform_order:
+  - no-GDC zero relative warp
+  - per-frame source-to-SBRef FLIRT matrix
+  - EPI-distortion/EPI-to-T1w warp
+  - T1w-to-standard warp
+outputs:
+  isolate_branches: true
+  require_resampling_audit: true
+  require_common_coverage_mask: true
+  require_full_provenance: true
+authorization:
+  real_data_smoke: NOT YET AUTHORIZED
+  full_eight_run_comparison: NOT AUTHORIZED
+

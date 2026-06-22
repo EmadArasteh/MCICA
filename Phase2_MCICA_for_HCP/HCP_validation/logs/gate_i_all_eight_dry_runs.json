@@ -1,0 +1,330 @@
+{
+  "created_at": "2026-06-19T11:38:16.217402-07:00",
+  "full_eight_run_comparison": "NOT AUTHORIZED",
+  "processing_started": false,
+  "real_data_smoke": "NOT YET AUTHORIZED",
+  "records": [
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST1_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST1_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST2_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST2_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL_SBRef.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST1_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST1_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL_SBRef.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST2_LR",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR_SBRef.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "branches": {
+        "D0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/gate_g/flirt_matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/D0"
+        },
+        "H0": {
+          "motion_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/motion/matrices",
+          "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/comparison_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/H0"
+        }
+      },
+      "invariants": {
+        "distortion_field_identical": true,
+        "epi_to_structural_identical": true,
+        "gradient_field_identical": true,
+        "interpolation_identical": true,
+        "masks_identical": true,
+        "only_motion_trajectory_may_differ": true,
+        "raw_source_identical": true,
+        "run_specific_sbref_identical": true,
+        "structural_to_standard_identical": true,
+        "target_grid_identical": true
+      },
+      "processing_started": false,
+      "raw_fmri": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL.nii.gz",
+      "resampling": {
+        "fMRIReferenceReg_argument": "linear",
+        "fMRIReferenceReg_effective_role": "NOT_APPLICABLE",
+        "input": "original raw frame",
+        "installed_script": "/opt/HCP/HCPpipelines/fMRIVolume/scripts/OneStepResampling.sh",
+        "installed_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+        "interpolation": "FSL applywarp spline",
+        "scientific_resampling_operations_per_frame": 1,
+        "temporary_gate_e_series_allowed": false,
+        "use_workbench_resample": false
+      },
+      "run": "rfMRI_REST2_RL",
+      "run_specific_sbref": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL_SBRef.nii.gz",
+      "subject_id": "792564"
+    }
+  ],
+  "run_count": 8,
+  "status": "PASS"
+}

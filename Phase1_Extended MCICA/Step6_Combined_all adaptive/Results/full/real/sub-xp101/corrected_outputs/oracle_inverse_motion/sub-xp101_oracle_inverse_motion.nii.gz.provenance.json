@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T09:24:50.020997+00:00",
+  "dataset": "real",
+  "subject": "sub-xp101",
+  "method": "oracle_inverse_motion",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs/sub-xp101/func/sub-xp101_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/real/sub-xp101/corrected_outputs/oracle_inverse_motion/sub-xp101_oracle_inverse_motion.nii.gz",
+  "git_commit": "unknown",
+  "pid": 3397929,
+  "content_sha256": "12e1144b1660f32a56e0da0b1a86957f6d87cc3cd2f25ea635d799a14af5e33b",
+  "profile": "full"
+}

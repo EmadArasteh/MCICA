@@ -1,0 +1,249 @@
+{
+  "timestamp": "20260521_165752",
+  "archive_root": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752",
+  "active_liao_root_preserved": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/liao_faithful_baseline_repair_20260521_162556",
+  "moved": [
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/figures",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/figures",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/metrics",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/metrics",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/report",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/report",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/report_sources",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/report_sources",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/reports",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/reports",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/code_snapshot",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/code_snapshot",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/configs",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/configs",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/raw_links",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/raw_links",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/source_consolidated",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/source_consolidated",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/integration_manifest.json",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/integration_manifest.json",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/INTEGRATION_PROVENANCE.md",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/INTEGRATION_PROVENANCE.md",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/documentation/source_markdown",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/documentation/source_markdown",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/documentation/source_markdown_index.csv",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/integrated_final_old_generated/Results/integrated_final/documentation/source_markdown_index.csv",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_integrated_final_report.tex",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/MCICA_Step2_integrated_final_report.tex",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_integrated_results_summary.md",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/MCICA_Step2_integrated_results_summary.md",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.aux",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.aux",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.log",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.log",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.out",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.out",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556_pdflatex_error.txt",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556_pdflatex_error.txt",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/activation_metric_diagnostics.csv",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/activation_metric_diagnostics.csv",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/activation_metric_sanity.log",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/activation_metric_sanity.log",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/activation_metric_sanity_summary.json",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/activation_metric_sanity_summary.json",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/current",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/current",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/expanded_comparisons_log.txt",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/expanded_comparisons_log.txt",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/figure_manifest.txt",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/figure_manifest.txt",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/figures",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/figures",
+      "kind": "dir"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/implementation_audit.md",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/implementation_audit.md",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/mcica_multisubject_v2_report.tex",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/mcica_multisubject_v2_report.tex",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/mcica_multisubject_v2_report_20260521_163613.tex",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/mcica_multisubject_v2_report_20260521_163613.tex",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/mcica_multisubject_v2_report_smoke.tex",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/mcica_multisubject_v2_report_smoke.tex",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/mcica_multisubject_v2_summary.json",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/mcica_multisubject_v2_summary.json",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/multicriteria_ranking_table.csv",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/multicriteria_ranking_table.csv",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/multicriteria_ranking_table.tex",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/Report_old_generated/Report/multicriteria_ranking_table.tex",
+      "kind": "file"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/liao_faithful_baseline_repair_20260521_162556/archive_partial_smoke",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/liao_partial_archives/liao_faithful_baseline_repair_20260521_162556/archive_partial_smoke",
+      "kind": "dir",
+      "reason": "slow partial smoke was diagnostic-only and not needed in active Liao branch"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/liao_faithful_baseline_repair_20260521_162556/figures",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/figures",
+      "kind": "dir",
+      "reason": "non-full diagnostic/smoke output archived while full pipeline is active"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/liao_faithful_baseline_repair_20260521_162556/metrics",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/metrics",
+      "kind": "dir",
+      "reason": "non-full diagnostic/smoke output archived while full pipeline is active"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/liao_faithful_baseline_repair_20260521_162556/smoke",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/smoke",
+      "kind": "dir",
+      "reason": "non-full diagnostic/smoke output archived while full pipeline is active"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/liao_faithful_baseline_repair_20260521_162556/extended_method_basis_ablation",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/extended_method_basis_ablation",
+      "kind": "dir",
+      "reason": "non-full diagnostic/smoke output archived while full pipeline is active"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.md",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/pre_full_report_files/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.md",
+      "kind": "file",
+      "reason": "pre-full Liao diagnostic report archived; final report should come from active full run"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.pdf",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/pre_full_report_files/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.pdf",
+      "kind": "file",
+      "reason": "pre-full Liao diagnostic report archived; final report should come from active full run"
+    },
+    {
+      "from": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.tex",
+      "to": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/archive_pre_liao_full_cleanup_20260521_165752/non_full_liao_diagnostics_20260521_1846/pre_full_report_files/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.tex",
+      "kind": "file",
+      "reason": "pre-full Liao diagnostic report archived; final report should come from active full run"
+    }
+  ],
+  "kept": [
+    {
+      "path": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/documentation/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.md",
+      "reason": "current Liao audit/report documentation"
+    },
+    {
+      "path": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final/documentation/liao_baseline_code_audit.md",
+      "reason": "current Liao audit/report documentation"
+    },
+    {
+      "path": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.md",
+      "reason": "current Liao report deliverable"
+    },
+    {
+      "path": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.pdf",
+      "reason": "current Liao report deliverable"
+    },
+    {
+      "path": "/scratch/earasteh/MCICA/Step 2/Report/MCICA_Step2_liao_faithful_baseline_repair_20260521_162556.tex",
+      "reason": "current Liao report deliverable"
+    }
+  ],
+  "skipped_missing": [],
+  "notes": [
+    "Archived old generated figures/reports/previous integrated artifacts before the active Liao full pipeline finishes.",
+    "Did not move the active liao_faithful_baseline_repair_20260521_162556 directory or Code/.venv/data roots.",
+    "Moved old generated artifacts rather than deleting them.",
+    "Second cleanup archived Liao diagnostic/smoke artifacts and preliminary Liao report files; active full/, configs/, logs/ were kept in place."
+  ]
+}

@@ -1,0 +1,68 @@
+# Step5 combined MCICA configuration — default targets full profile
+profile: full  # smoke | full
+seed: 42
+
+datasets:
+  real:
+    root: /scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs
+    subjects: [sub-xp101, sub-xp102, sub-xp103, sub-xp104, sub-xp105,
+               sub-xp106, sub-xp107, sub-xp108, sub-xp109, sub-xp110]
+    has_known_activation: false
+  synthetic:
+    root: /scratch/earasteh/MCICA/Data/BrainWeb/generated/brainweb_synthetic_motorloc_allsubs
+    subjects: [sub-bw01, sub-bw02, sub-bw03, sub-bw04, sub-bw05,
+               sub-bw06, sub-bw07, sub-bw08, sub-bw09, sub-bw10]
+    has_known_activation: true
+
+smoke:
+  real_subject: sub-xp101
+  synthetic_subject: sub-bw01
+  n_timepoints: 6
+  sweep_pool_size: 75
+  sweep_pca_components: 20
+
+full:
+  n_timepoints: 0  # 0 = all timepoints
+  liao_steps: 300
+  flow_steps: 15
+  direct_maxiter: 12
+  fc_voxel_sample: 2500
+  fc_pair_sample: 100000
+  fc_hist_bins: 120
+
+paper_config: liao_full_375_pca100
+
+# Four deployable methods (+ comparators run separately)
+methods:
+  deployable:
+    - baseline_mcica_liao_pca
+    - flow_mcica_liao_pca
+    - adaptive_direct_refine_liao_seed
+  comparators:
+    - corrupted_input
+    - oracle_inverse_motion
+
+adaptive_method: adaptive_direct_refine_liao_seed
+
+amortized:
+  status: not_in_liao_pipeline
+  note: "amortized_current/expanded exist in mcica library but require retraining; excluded from Step5"
+
+sweep:
+  pool_sizes: [75, 150, 300, 375, 500, 750, 1000]
+  pca_components: [20, 50, 100, 150, 200]
+  smoke_pool_sizes: [75]
+  smoke_pca_components: [20]
+  heavy_pool_sizes: [750, 1000]  # full profile only
+
+paths:
+  step5_root: /scratch/earasteh/MCICA/Step5_Combined
+  results: /scratch/earasteh/MCICA/Step5_Combined/Results
+  figures: /scratch/earasteh/MCICA/Step5_Combined/Figures
+  report: /scratch/earasteh/MCICA/Step5_Combined/Report
+  paper: /scratch/earasteh/MCICA/Step5_Combined/Paper
+  logs: /scratch/earasteh/MCICA/Step5_Combined/logs
+
+provenance:
+  step3_results: /scratch/earasteh/MCICA/Step3/Results
+  step4_results: /scratch/earasteh/MCICA/Step4_Syntehtic/Results

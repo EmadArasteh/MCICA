@@ -1,0 +1,23 @@
+{
+  "subject": "sub-xp101",
+  "frame": 73,
+  "sweep_type": "fig11_representative",
+  "sweep_value": 0.0,
+  "delta_params_json": "[0.11999999731779099,0.11999999731779099,0.11999999731779099,1.0,1.0,1.0]",
+  "movement_mae": 62.15708923339844,
+  "oracle_linear_mae": 39.3030891418457,
+  "oracle_cubic_mae": 25.6358585357666,
+  "oracle_quintic_mae": 23.57034683227539,
+  "lms_pca_mae": 21.985488891601562,
+  "mcica_pca_mae": 61.73005676269531,
+  "movement_ssim": 0.8342214822769165,
+  "oracle_cubic_ssim": 0.9500454068183899,
+  "lms_pca_ssim": 0.9676967263221741,
+  "mcica_pca_ssim": 0.8113333582878113,
+  "n_pool": 375,
+  "n_pca_components": 100,
+  "pca_variance_captured": 0.9955504235149334,
+  "pct_voxels_lms_better_than_oracle": 52.917800068004084,
+  "pct_voxels_mcica_better_than_oracle": 21.54985549132948,
+  "mcica_run": true
+}

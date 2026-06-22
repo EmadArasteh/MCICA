@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "edge_sharpness_loss": false,
+    "effective_dof_loss": false,
+    "excess_censored_frames": false,
+    "gm_variance_loss": false,
+    "spatial_fwhm_increase": false,
+    "temporal_sd_loss": false,
+    "tsnr_loss": false
+  },
+  "contamination_improved": true,
+  "likely_smoothing_or_signal_loss_false_win": false,
+  "status": "PASS",
+  "triggered": []
+}

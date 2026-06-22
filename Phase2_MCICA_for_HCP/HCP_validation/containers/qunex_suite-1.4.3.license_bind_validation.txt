@@ -1,0 +1,11 @@
+validated_at=2026-06-19T02:51:00-07:00
+host_path=/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt
+container_path=/opt/freesurfer/freesurfer/license.txt
+bind_mode=read-only
+host_nonempty=PASS
+container_exists=PASS
+container_nonempty=PASS
+container_readable=PASS
+FS_LICENSE=/opt/freesurfer/freesurfer/license.txt
+result=FREESURFER_LICENSE_BIND_VALIDATION: PASS
+contents_exposed=false

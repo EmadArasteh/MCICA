@@ -1,0 +1,2704 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+
+\usepackage{graphicx}
+
+\usepackage{float}
+
+\usepackage{longtable}
+
+\usepackage{booktabs}
+
+\usepackage{array}
+
+\usepackage{hyperref}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{caption}
+
+\usepackage{placeins}
+
+\setlength{\LTleft}{0pt}
+
+\setlength{\LTright}{0pt}
+
+\title{MCICA Step4 Synthetic Liao Final One-Subject Long-Form Report\\Pseudo-3D SimTB Base Signal, Cubic Interpolation, Liao PCA/MCICA, Mutual Information, and FC Diagnostics}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\clearpage
+
+\section{Scope and Step2-Style Anchor}
+
+This final Step4 Synthetic report is generated from \texttt{/scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536}. The Step2 long-form report used as a style anchor is /scratch/earasteh/MCICA/Step 2/Report/MCICA\_Step2\_liao\_partial\_xp101\_xp109\_20260525\_043032.tex. Step4 Synthetic keeps the Step2 habit of explicit methodology, metrics, figures, and limitations, but updates the scientific focus to pseudo-3D SimTB-based Liao PCA/eigenimage diagnostics, known-transform cubic interpolation, Fig. 10/Fig. 11-style validation, mutual information, and one-subject robustness panels.
+
+\textbf{Synthetic scope note.} The base dataset is clean\_noiseless pseudo-3D SimTB rather than the real ds002336 motor-localizer dataset, and the retained activation overlay remains a controlled synthetic diagnostic layer.
+
+
+
+\textbf{Central caution.} The report never treats LMS/PCA diagnostic wins as deployable MCICA wins. LMS/PCA uses the truth image. Deployable MCICA/PCA uses reference frames and an Infomax objective.
+
+\section{Data, Reference Frames, Mask, and Motion Model}
+The Step4 Synthetic final report uses subject \texttt{sub-xp101} from the pseudo-3D SimTB dataset root \texttt{/scratch/earasteh/MCICA/Data/simtb-master/generated/clean\_noiseless\_pseudo3d\_motorloc\_allsubs}. The BOLD shape recorded by the integrated run is \texttt{[106, 106, 32, 166]}. The paper configuration is \texttt{liao\_full\_375\_pca100}.
+
+The selected low-motion reference ensemble was \texttt{[153, 33, 133, 53, 93, 73, 103, 120, 23, 63]}. Selection follows the Step2/Liao principal-axis discrepancy logic: compute downsampled weighted principal-axis features for each time point, estimate pairwise rigid discrepancy under sign-consistent axes, choose the medoid, and keep the nearest neighbours. This is the one-subject analogue of the Step2 v2 report's medoid-neighbour reference logic.
+
+The analysis mask was built from the selected-reference mean and a clean frame using the Step4 Synthetic \texttt{auto\_union} brain-mask rule. The saved mask metadata reports 274140 voxels out of 359552 total voxels, with volume fraction 0.7624. Metrics are computed inside this mask unless explicitly marked as display-only.
+
+The base signal comes from clean\_noiseless pseudo-3D SimTB data, and Step4 Synthetic then applies controlled synthetic motion plus the retained Step3-style activation overlay. Synthetic motion uses six rigid parameters $[t_x,t_y,t_z,r_x,r_y,r_z]$ in voxel and degree units. Rotations are applied about the image center using the Step4 transform convention. The known-transform inverse is not a deployable method; it is a comparator with perfect physical motion knowledge but still pays interpolation cost.
+
+Step4 Synthetic explicitly separates three scientific objects: (i) known-transform cubic inverse interpolation, (ii) LMS/PCA diagnostic reconstructions that use the truth volume and are therefore non-deployable, and (iii) deployable MCICA/PCA estimators that use reference frames and an Infomax-style objective. This separation is the central interpretive safeguard in the final report.
+
+\subsection{Mutual Information Estimator}
+Fig. 15-style mutual information uses a fixed reference time point and histogram MI inside the brain mask. The saved metadata records 64 bins, mask definition \texttt{Step3 auto\_union brain mask from selected reference mean}, intensity handling \texttt{0.5-99.5 percentile clipping per pair before fixed-bin histogram}, reference time point \texttt{153}, and raw-vs-normalized status \texttt{raw}. Higher MI is interpreted only as closer statistical alignment to the fixed reference, not as proof of better activation preservation.
+
+\section{Synthetic Dataset Provenance and Pseudo-3D Construction}
+This Step4 Synthetic report is not just a copy of the Step3 report with a different dataset root. The underlying data are generated in two explicit stages: raw 2D SimTB simulation with real motorloc timing, followed by deterministic pseudo-3D embedding into the BIDS-like geometry consumed by the Step4 pipeline.
+
+The tables below record the provenance information saved alongside the dataset. They make the report auditable back to the raw SimTB outputs, the embedding manifests, and the QC summaries produced during export.
+
+\subsection{Dataset-Level Provenance}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Item & Saved value\\
+\midrule
+\endhead
+Dataset root & /scratch/earasteh/MCICA/Data/simtb-master/generated/clean\_noiseless\_pseudo3d\_motorloc\_a...\\
+BIDS derivative name & Controlled synthetic voxelwise BOLD benchmark: pseudo-3D SimTB embedding (clean\_noiseless)\\
+Variant & clean\_noiseless\\
+Label & pseudo-3D SimTB embedding\\
+Benchmark context & controlled synthetic voxelwise BOLD benchmark\\
+Number of exported subjects & 10.0000\\
+Source simulator & 2D SimTB with later pseudo-3D embedding\\
+Raw root & /scratch/earasteh/MCICA/Data/simtb-master/generated/raw\_2d/clean\_noiseless\\
+BIDS root & /scratch/earasteh/MCICA/Data/simtb-master/generated/clean\_noiseless\_pseudo3d\_motorloc\_a...\\
+Motion in SimTB & 0.0000\\
+Noise in SimTB & 0.0000\\
+nV x nT x TR & 106 x 166 x 2\\
+nC components & 12.0000\\
+Mean baseline & 790.4695\\
+Mean CNR & 1.3553\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Task Timing and SimTB Generation}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Item & Saved value\\
+\midrule
+\endhead
+Events source & /scratch/earasteh/MCICA/Data/clean\_ds002336\_motorloc\_allsubs/task-motorloc\_events.tsv\\
+Task rows & 8.0000\\
+Task TR count & 80.0000\\
+TR seconds & 2.0000\\
+Task onsets seconds & [22, 62, 102, 142, 182, 222, 262, 302]\\
+Task durations seconds & [20, 20, 20, 20, 20, 20, 20, 20]\\
+Task component gains & [1.4, -1.1, 0.9, 0, 0.65, 0, -0.5, 0.35, 0, 0.25, 0, -0.2]\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Subject-Level Raw SimTB Source}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Item & Saved value\\
+\midrule
+\endhead
+Subject & sub-xp101\\
+Raw 2D NIfTI & /scratch/earasteh/MCICA/Data/simtb-master/generated/raw\_2d/clean\_noiseless/sub-xp101/su...\\
+SIM.mat source & /scratch/earasteh/MCICA/Data/simtb-master/generated/raw\_2d/clean\_noiseless/sub-xp101/su...\\
+Raw 2D shape & [106, 106, 1, 166]\\
+Noise std & 2.7758\\
+Spatial seed & 114.0000\\
+TC seed & 1014.0000\\
+Noise seed & 2014.0000\\
+Component gains & [1.4, -1.1, 0.9, 0, 0.65, 0, -0.5, 0.35, 0, 0.25, 0, -0.2]\\
+Subject event onsets & [22, 62, 102, 142, 182, 222, 262, 302]\\
+Subject event durations & [20, 20, 20, 20, 20, 20, 20, 20]\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Pseudo-3D Embedding Manifest}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Item & Saved value\\
+\midrule
+\endhead
+Exported BOLD path & /scratch/earasteh/MCICA/Data/simtb-master/generated/clean\_noiseless\_pseudo3d\_motorloc\_a...\\
+Raw shape & [106, 106, 1, 166]\\
+Pseudo-3D shape & [106, 106, 32, 166]\\
+Embedding formula & V(x,y,z,t) = scale[z] * translate\_integer(I(x,y,t), dx[z], dy[z])\\
+z-envelope summary & n=32, min=0.5667, max=0.9991, mean=0.8048\\
+Slice scale summary & n=32, min=0.5735, max=1.0207, mean=0.8049\\
+Unique x-offsets & -1, -2, 0, 1, 2\\
+Unique y-offsets & 0, -1, 1\\
+Unique z-rotations & 0.0000\\
+Transform note & Only fixed per-slice integer x/y translations are applied; rotation is held at zero for...\\
+Embedding manifest & /scratch/earasteh/MCICA/Data/simtb-master/generated/clean\_noiseless\_pseudo3d\_motorloc\_a...\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Export QC for This Subject}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+QC quantity & Saved value\\
+\midrule
+\endhead
+clean\_mean & 578.9868\\
+clean\_std & 321.6666\\
+noisy\_mean & 579.7977\\
+noisy\_std & 320.2233\\
+clean\_noisy\_corr & 1.0000\\
+delta\_rmse & 3.0821\\
+delta\_std & 2.9736\\
+snr\_like\_clean\_over\_noise\_delta & 108.1754\\
+final\_bids\_shape & [106, 106, 32, 166]\\
+\bottomrule
+\end{longtable}
+\normalsize
+The most important interpretation safeguard is that the exported 32-slice volume is \emph{not} a genuine 3D fMRI simulation. The saved embedding manifest makes this explicit: each z-slice is a deterministic slice-wise scaling and integer-translation transform of the same 2D SimTB plane stack. This is suitable for a controlled MCICA benchmark, but not for claims about realistic slice physics or realistic through-plane BOLD variation.
+
+\section{Mathematical Formulation and Method Details}
+This section makes the Step4 Synthetic report mathematically explicit. The equations below are not abstract placeholders; they are tailored to the actual SimTB-to-pseudo-3D data construction and the MCICA-family implementations used in the Step4 code path.
+\subsection{Notation}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Symbol & Meaning & Typical shape\\
+\midrule
+\endhead
+$I_s(x,y,t)$ & Raw 2D SimTB image series for subject $s$ & $106\times 106\times 166$\\
+$V_s(x,y,z,t)$ & Pseudo-3D embedded volume derived from the 2D SimTB series & $106\times 106\times 32\times 166$\\
+$S(x,y,z)$ & Synthetic activation spatial map used by the retained Step3 overlay & $106\times 106\times 32$\\
+$h(t)$ & Task regressor from motorloc events and HRF model & $166$\\
+$X_t$ & Clean target volume before synthetic motion corruption & $106\times 106\times 32$\\
+$Y_t$ & Motion-corrupted observed volume & $106\times 106\times 32$\\
+$R=\{R_\ell\}_{\ell=1}^{L}$ & Reference-volume ensemble selected from low-motion frames & $L=9$ or similar\\
+$\Phi=\{\phi_m\}_{m=1}^{M}$ & Liao transform pool & $M\approx 375$ in full setting\\
+$B_m$ & Flattened transformed candidate image associated with $\phi_m$ & $N_{\mathrm{vox}}$\\
+$p$ & Basis-combination weights & $K$ or $M$\\
+$W$ & Linear ICA/unmixing matrix in the Infomax objective & $(L+1)\times(L+1)$\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Raw SimTB Generation and Pseudo-3D Embedding}
+The raw simulator produces a 2D subject-level time series $I_s(x,y,t)$ with $n_T=166$ frames at $\mathrm{TR}=2$ seconds and $n_C=12$ latent components. Real motorloc timing is injected at the simulation stage through task onsets [22, 62, 102, 142, 182, 222, 262, 302] seconds and task durations [20, 20, 20, 20, 20, 20, 20, 20] seconds.
+\[
+V_s(x,y,z,t) = a_z \, I_s\!\left(x-\Delta x_z,\; y-\Delta y_z,\; t\right),
+\]
+where $a_z$ is the fixed slice-scale coefficient recorded in the embedding manifest and $(\Delta x_z,\Delta y_z)$ are the deterministic integer slice offsets. In the saved dataset, all slice-wise rotations are zero and only the scale/translation terms vary with $z$.
+\subsection{Activation Overlay and Synthetic Motion Corruption}
+\[
+X_t = V_t + h(t)\,S,
+\qquad
+Y_t = \mathcal{T}_{\theta_t}(X_t),
+\]
+where $S$ is the Step3-style synthetic activation spatial map, $h(t)$ is the event/HRF regressor, and $\mathcal{T}_{\theta_t}$ is the rigid transform with parameter vector $\theta_t=[t_x,t_y,t_z,r_x,r_y,r_z]$. The known-transform inverse method applies $\mathcal{T}_{\theta_t}^{-1}$ with cubic interpolation and is therefore an interpolation-floor comparator rather than a deployable estimator.
+\subsection{Reference Selection and Liao PCA/Eigenimage Basis}
+The reference ensemble is selected by ranking frames with principal-axis discrepancy under sign-consistent rigid comparison, choosing a medoid, and retaining its nearest neighbors. For one target frame $Y_t$, the full Liao basis pool is
+\[
+\Phi = \{\phi_m\}_{m=1}^{M},
+\qquad
+B_m = \operatorname{vec}\!\bigl(\mathcal{T}_{\phi_m}(Y_t)\bigr),
+\qquad
+\mu = \frac{1}{M}\sum_{m=1}^{M} B_m .
+\]
+The centered pool matrix is decomposed by SVD/PCA on a masked voxel subset. Retaining $K$ components gives eigenimage rows $e_k$ and the weighted reconstruction family
+\[
+\hat X_t(p) = \mu + \sum_{k=1}^{K} p_k e_k .
+\]
+In the full paper-like Step4 setting this uses the transform grid in \texttt{liao\_full\_375\_pca100}: Euler-axis rotation grid $\{-2,-1,0,1,2\}^\circ$, two random translations per rotation, identity inclusion, and PCA retention up to 100 components at 99.9 percent explained variance.
+\subsection{LMS/PCA Diagnostic Reconstruction}
+The non-deployable LMS/PCA diagnostic fits weights directly against the clean target volume. If $M(\cdot)$ denotes masking/flattening to the brain mask and $x_0$ is the clean target vector, then
+\[
+\hat p_{\mathrm{LMS}}
+=
+\arg\min_{p}\;
+\left\lVert
+M\!\left(\hat X_t(p)\right)-M(x_0)
+\right\rVert_2^2 .
+\]
+This is intentionally an oracle representational diagnostic: it asks whether the Liao PCA span contains a lower-interpolation-error reconstruction than known-transform cubic inverse, but it is not a deployable motion-correction method because it uses the truth image.
+\subsection{Deployable Baseline MCICA on the Liao PCA Basis}
+For the deployable baseline, the target reconstruction and the selected reference frames are stacked as observations in an Infomax-style objective. Let
+\[
+x(p)=
+\begin{bmatrix}
+\hat X_t(p) \\
+R_1 \\
+\vdots \\
+R_L
+\end{bmatrix},
+\qquad
+u = W x,
+\qquad
+\sigma(u)=\frac{1}{1+e^{-u}} .
+\]
+The implemented score follows the code-level logistic Infomax surrogate
+\[
+J_{\mathrm{MCICA}}(W,p)
+=
+\log |\det W|
++ \frac{1}{N}
+\sum_{j=1}^{N}
+\sum_{i=1}^{L+1}
+\log\!\Bigl(\sigma(u_{ij})\bigl(1-\sigma(u_{ij})\bigr)+\varepsilon\Bigr) ,
+\]
+with a projected weight constraint on $p$ (unit-$\ell_2$ in the Liao-PCA baseline, simplex/softmax style in some legacy/adaptive variants). The optimization alternates natural-gradient style updates for $W$ with projected updates for $p$, and the report records the resulting objective traces in the metrics directory.
+\subsection{Legacy Baseline, Adaptive Static, and Iterative/Hybrid Variants}
+The legacy baseline uses the same entropy-style scoring family but builds its candidate basis from explicitly transformed copies rather than from the Liao PCA/eigenimage span. Adaptive Static MCICA changes the candidate construction by using a coarse-to-local proposal stage (legacy raw basis or Liao dense PCA weighted-sum rows), then optimizes
+\[
+\hat p
+=
+\arg\max_{p}\;
+J_{\mathrm{MCICA}}(p^\top B,\;R)
+\]
+with the cross-entropy method (CEM). The iterative/hybrid variants repeat proposal/refinement rounds in transform space, keep the highest-scoring candidates, and optionally pass the resulting estimate to direct continuous rigid refinement.
+\subsection{Flow MCICA Objective}
+Flow MCICA replaces the linear ICA scoring family with a small invertible nonlinear map $f_\psi$. For voxel-wise stacked observations $d_j=[x_{\mathrm{corr}}(j),R_1(j),\dots,R_L(j)]^\top$, the code computes
+\[
+z_j = f_\psi(d_j),
+\qquad
+J_{\mathrm{flow}}(p,\psi)
+=
+H_G(z) + \frac{1}{N}\sum_{j=1}^{N}\log\left|\det J_{f_\psi}(d_j)\right| - H_G(d),
+\]
+where $H_G$ is the Gaussian-covariance entropy surrogate used in the code. The optimized loss is $-J_{\mathrm{flow}}+\lambda_H H(p)$ with a small entropy penalty on the basis weights. As in the Step2/Step3 reports, flow-objective magnitudes are not numerically comparable to the baseline Infomax objective magnitudes because they belong to different objective families.
+\subsection{Direct Continuous Rigid Refinement}
+The direct-refine stage optimizes rigid parameters $\theta$ by minimizing a masked image discrepancy to the reference mean. In the default Step4 benchmark the dominant term is normalized masked MSE, yielding
+\[
+\mathcal{L}_{\mathrm{direct}}(\theta)
+=
+\frac{1}{\sigma_R^2}
+\operatorname{MSE}\!\left(M\!\left(\mathcal{T}_\theta(Y_t)\right),\,M(\bar R)\right)
+- \lambda_{\mathrm{NCC}}\operatorname{NCC}
+- \lambda_{\mathrm{MI}}\operatorname{MI}
+- \lambda_{\mathrm{act}}\operatorname{NCC}_{\mathrm{act}},
+\]
+where the final three terms are optional and default to zero in the benchmark path. Powell search is used for the full setting, while smoke runs switch to a bounded coordinate-search shortcut.
+\subsection{Activation-Preservation Metrics}
+The report's activation-preservation block is computed from GLM beta maps on the recovered activation component. If $C_t$ is the corrected 4D output, $X_t$ the clean reference 4D signal, and $A_t$ the synthetic activation-only 4D signal, then the recovered activation is $\hat A_t=C_t-X_t$. The voxelwise beta maps are obtained by regressing each voxel's time series onto $h(t)$ plus intercept. The saved report metrics then include
+\[
+\beta_{\mathrm{hat}} = \operatorname{GLM}(\hat A_t,h),
+\qquad
+\beta_{\mathrm{true}} = \operatorname{GLM}(A_t,h),
+\]
+followed by whole-mask and cluster-restricted map correlation, asymmetric Dice overlap, centroid error, retained activation mass, false outside-cluster activation, and beta attenuation. This is why the report can discuss motion fidelity and activation fidelity separately.
+\subsection{Mutual Information and Functional-Connectivity Diagnostics}
+The Fig. 15-style MI estimator uses 64 histogram bins and a fixed reference frame 153. For two masked intensity vectors $a$ and $b$, the code computes
+\[
+\operatorname{MI}(a,b)
+=
+\sum_{u,v} p_{ab}(u,v)
+\log\frac{p_{ab}(u,v)}{p_a(u)\,p_b(v)} .
+\]
+Functional-connectivity summaries in this report are exploratory one-subject diagnostics: time-series pairs are sampled from saved corrected outputs, pairwise correlations are summarized, and Wasserstein distance to the truth/reference distribution is reported. These FC diagnostics are useful for consistency checks but are not the primary correctness criterion for Step4 Synthetic.
+
+\section{Method Families and Hyperparameters}
+The following table gives the method-level interpretation and the hyperparameter settings that matter for reading the Step4 Synthetic results. Exact per-run metadata are also saved in the metrics JSON and CSV files in the integrated results folder.
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Deployable? & Basis / model & Technical details and hyperparameters\\
+\midrule
+\endhead
+Known-transform cubic inverse & No & None & Exact inverse rigid transform, cubic interpolation order=3. Perfect synthetic transform...\\
+LMS/PCA diagnostic (truth-used; not deployable) & No & Liao PCA/eigenbasis & Least-squares weights fitted directly to the clean target x0; tests representational ca...\\
+Baseline MCICA (Liao PCA/eigenbasis) & Yes & Liao full 375 PCA up to 100 components & Infomax joint optimization over W, p, lambda; unit-L2 p constraint; core benchmark liao...\\
+Baseline MCICA (legacy Step2 raw basis) & Yes & Legacy transformed-copy basis & Principal-axis prealignment plus transformed-copy basis; no Liao PCA reduction.\\
+Flow MCICA (Liao PCA/eigenbasis) & Yes & Weighted Liao PCA rows & Tiny normalizing-flow objective; GPU used when torch CUDA is available; full profile fl...\\
+Adaptive Static (Liao PCA/eigenbasis) & Yes & Liao dense PCA weighted-sum & Coarse/local adaptive CEM on Liao PCA candidate rows.\\
+Adaptive Direct Refine (Liao seed) & Yes & Continuous rigid after seed & Powell or coordinate-search masked-MSE refinement seeded from Liao-family estimate; ful...\\
+Adaptive Hybrid (Liao seed) & Yes & Iterative seed plus direct refine & Iterative adaptive MCICA seed followed by direct continuous refinement.\\
+FSL MCFLIRT default & External comparator & Rigid registration & Enabled by Slurm wrapper when FSL module is available; failures are recorded in RUN\_LIM...\\
+\bottomrule
+\end{longtable}
+\normalsize
+The Liao PCA/eigenbasis pool follows the paper-inspired full setting: rotations on $[-2,-1,0,1,2]^\circ$ for each Euler axis plus two random translations per rotation in $[-0.25,0.25]$ voxels, with identity included and duplicate transforms removed. PCA retains up to 100 components at 99.9 percent variance, with a minimum of 20 components unless a method-specific cap is used.
+
+\section{Step4 Synthetic Benchmark Audit and Saved Configuration}
+This section is the Step4 Synthetic counterpart of the dense methodological bookkeeping in the Step3 report. It records the exact benchmark profile, method-family usage, transform metadata, and audit tables saved during the run so the final report remains self-contained even when the underlying code evolves later.
+\subsection{Benchmark Metadata Snapshot}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Item & Saved value\\
+\midrule
+\endhead
+Dataset name & clean\_noiseless pseudo-3D SimTB embedding\\
+Dataset description & Controlled synthetic voxelwise BOLD benchmark built from clean\_noiseless pseudo-3D SimT...\\
+Benchmark family & Step4 synthetic one-subject\\
+Run subject & sub-xp101\\
+BOLD shape & [106, 106, 32, 166]\\
+Time indices used & [0, 33, 66, 99, 132, 165]\\
+Reference indices & [153, 33, 133, 53, 93, 73, 103, 120, 23, 63]\\
+Mask source & auto\_union\\
+Mask voxels & 274180.0000\\
+Mask volume fraction & 0.7626\\
+Method profile & full\\
+Device & cuda\\
+Fig11/Fig15 paper config & liao\_full\_375\_pca100\\
+Diagnostic paper config & liao\_full\_375\_pca100\\
+Fig11 selected frames & [['manual\_frame\_003', 3], ['manual\_frame\_004', 4], ['manual\_frame\_005', 5], ['reference...\\
+Fig11 motion cases & ['paper\_like\_012vox\_1deg', 'moderate\_025vox\_2deg', 'strong\_050vox\_3deg', 'harsh\_075vox\_...\\
+Representative delta params & [0.11999999731779099,0.11999999731779099,0.11999999731779099,1.0,1.0,1.0]\\
+Representative pool / PCA & n\_pool=375, n\_pca=100, var=0.9837\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Method-to-Basis Audit}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Basis mode & Deployable & Pool size & PCA count & Weight constraint & Notes\\
+\midrule
+\endhead
+Corrupted input & none & True & 0.0000 & 0.0000 & none & No correction applied\\
+Oracle inverse motion & oracle\_inverse & False & 0.0000 & 0.0000 & none & Uses true inverse params — non-deployable oracle\\
+Baseline MCICA (legacy Step2 raw basis) & legacy\_raw & True & 24.0000 & 0.0000 & unit\_l2 & Legacy Step2 raw transformed-copy basis, no PCA reduction\\
+Baseline MCICA (Liao PCA/eigenbasis) & liao\_pca & True & 375.0000 & 100.0000 & unit\_l2 & Paper Liao PCA/eigenbasis, Infomax joint optimizer\\
+Flow MCICA (legacy raw basis) & legacy\_raw & True & 24.0000 & 0.0000 & param\_transform & Flow MCICA on legacy raw basis, param-transform reconstruction\\
+Flow MCICA (Liao PCA/eigenbasis) & liao\_pca & True & 375.0000 & 100.0000 & weighted\_sum & Flow MCICA on Liao PCA basis, weighted-sum reconstruction\\
+Adaptive Static (legacy raw basis) & legacy\_raw & True & 16.0000 & 0.0000 & param\_transform & Coarse+local adaptive static; legacy raw basis\\
+Adaptive Static (Liao PCA/eigenbasis) & liao\_pca & True & 375.0000 & 100.0000 & weighted\_sum & Adaptive static on Liao dense PCA basis\\
+Adaptive Direct Refine (legacy seed) & legacy\_seed & True & 16.0000 & 0.0000 & continuous\_rigid & Liao-seeded direct refine: legacy seed → scipy rigid param refinement\\
+Adaptive Direct Refine (Liao seed) & liao\_seed & True & 375.0000 & 100.0000 & continuous\_rigid & Liao-seeded direct refine: Liao PCA seed → scipy rigid param refinement\\
+Adaptive Hybrid (legacy seed) & legacy\_seed & True & 16.0000 & 0.0000 & continuous\_rigid & Iterative adaptive MCICA (legacy) → direct refine hybrid\\
+Adaptive Hybrid (Liao seed) & liao\_seed & True & 375.0000 & 100.0000 & continuous\_rigid & Iterative adaptive MCICA (Liao seed) → direct refine hybrid\\
+DRB (legacy seed) & convex & True & 48.0000 & 0.0000 & convex & DRB-MCICA with legacy seed and local re-computed basis\\
+DRB (Liao seed) & convex & True & 375.0000 & 100.0000 & convex & DRB-MCICA seeded from Liao PCA baseline\\
+FSL MCFLIRT default & not\_applicable & True & 0.0000 & 0.0000 & rigid\_fsl & FSL MCFLIRT 6-DOF rigid motion correction, external comparator\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{One-Subject Saved Case Metrics}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Time index & SSIM & PSNR & MAE & Activation corr.\\
+\midrule
+\endhead
+Corrupted input & 0.0000 & 0.8770 & 22.2897 & 32.2457 & 0.0152\\
+Oracle inverse motion & 0.0000 & 0.8171 & 18.6535 & 29.9280 & 0.0232\\
+Baseline MCICA (legacy Step2 raw basis) & 0.0000 & 0.8770 & 22.2897 & 32.2457 & 0.0105\\
+Baseline MCICA (Liao PCA/eigenbasis) & 0.0000 & 0.8283 & 19.9111 & 36.5323 & 0.0428\\
+Flow MCICA (legacy raw basis) & 0.0000 & 0.8264 & 20.8805 & 46.5340 & 0.0314\\
+Flow MCICA (Liao PCA/eigenbasis) & 0.0000 & 0.8211 & 19.4350 & 40.9213 & 0.0273\\
+Adaptive Static (legacy raw basis) & 0.0000 & 0.8532 & 21.6745 & 36.7599 & 0.0252\\
+Adaptive Static (Liao PCA/eigenbasis) & 0.0000 & 0.8224 & 19.4277 & 39.7854 & 0.0409\\
+Adaptive Direct Refine (legacy seed) & 0.0000 & 0.8326 & 20.9209 & 37.1879 & 0.0234\\
+Adaptive Direct Refine (Liao seed) & 0.0000 & 0.8327 & 20.8987 & 37.1599 & 0.0081\\
+Adaptive Hybrid (legacy seed) & 0.0000 & 0.8172 & 21.0237 & 36.0079 & 0.0331\\
+Adaptive Hybrid (Liao seed) & 0.0000 & 0.8146 & 20.7462 & 35.5677 & 0.0132\\
+Corrupted input & 33.0000 & 0.8764 & 22.1896 & 29.5543 & 0.0152\\
+Oracle inverse motion & 33.0000 & 0.8181 & 19.3161 & 29.7082 & 0.0232\\
+Baseline MCICA (legacy Step2 raw basis) & 33.0000 & 0.8764 & 22.1896 & 29.5543 & 0.0105\\
+Baseline MCICA (Liao PCA/eigenbasis) & 33.0000 & 0.8342 & 20.2014 & 34.0313 & 0.0428\\
+Flow MCICA (legacy raw basis) & 33.0000 & 0.8440 & 21.2596 & 45.5395 & 0.0314\\
+Flow MCICA (Liao PCA/eigenbasis) & 33.0000 & 0.8279 & 19.9604 & 37.8319 & 0.0273\\
+Adaptive Static (legacy raw basis) & 33.0000 & 0.8226 & 20.9488 & 36.7352 & 0.0252\\
+Adaptive Static (Liao PCA/eigenbasis) & 33.0000 & 0.8321 & 20.0831 & 32.9001 & 0.0409\\
+Adaptive Direct Refine (legacy seed) & 33.0000 & 0.8498 & 20.6323 & 31.2470 & 0.0234\\
+Adaptive Direct Refine (Liao seed) & 33.0000 & 0.8493 & 20.6930 & 31.0709 & 0.0081\\
+Adaptive Hybrid (legacy seed) & 33.0000 & 0.8293 & 20.2819 & 31.5990 & 0.0331\\
+Adaptive Hybrid (Liao seed) & 33.0000 & 0.8304 & 20.3087 & 31.1674 & 0.0132\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Activation-Preservation Audit Table}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Map corr. & Cluster corr. & Percent retained & Beta attenuation & False outside norm. & Centroid error\\
+\midrule
+\endhead
+Corrupted input & 0.0152 & 0.5246 & 0.9552 & 0.9552 & 2.1193 & 11.4604\\
+Oracle inverse motion & 0.0232 & 1.0000 & 1.0000 & 1.0000 & 0.8777 & 19.7097\\
+Baseline MCICA (legacy Step2 raw basis) & 0.0105 & 0.5304 & 0.8339 & 0.8339 & 2.2008 & 20.7729\\
+Baseline MCICA (Liao PCA/eigenbasis) & 0.0428 & 0.6472 & 0.9170 & 0.9170 & 0.9190 & 14.3639\\
+Flow MCICA (legacy raw basis) & 0.0314 & 0.4900 & 1.2579 & 1.2579 & 2.1255 & 10.1956\\
+Flow MCICA (Liao PCA/eigenbasis) & 0.0273 & 0.3553 & 0.9508 & 0.9508 & 1.5915 & 35.4705\\
+Adaptive Static (legacy raw basis) & 0.0252 & 0.7782 & 1.0399 & 1.0399 & 1.3239 & 15.5014\\
+Adaptive Static (Liao PCA/eigenbasis) & 0.0409 & 0.5077 & 0.9509 & 0.9509 & 1.0427 & 18.9921\\
+Adaptive Direct Refine (legacy seed) & 0.0234 & 0.8232 & 1.0416 & 1.0416 & 1.1965 & 17.6028\\
+Adaptive Direct Refine (Liao seed) & 0.0081 & 0.6596 & 0.5786 & 0.5786 & 1.5912 & 12.2099\\
+Adaptive Hybrid (legacy seed) & 0.0331 & 0.6639 & 1.4947 & 1.4947 & 1.5384 & 11.0479\\
+Adaptive Hybrid (Liao seed) & 0.0132 & 0.7245 & 0.7343 & 0.7343 & 1.2946 & 13.8455\\
+FSL MCFLIRT default & 0.0233 & 0.8890 & 0.9917 & 0.9917 & 1.0752 & 11.4857\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{Fig. 11 Transform and Better-Than-Cubic Audit}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Frame label & Motion case & Forward params & Exact inverse params & Corruption interp. & Convention\\
+\midrule
+\endhead
+manual\_frame\_003 & paper\_like\_012vox\_1deg & [0.11999999731779099, 0.11999999731779099, 0.11999999731779099, 1.0, 1.0, 1.0] & [-0.11996312439441681, -0.12000063061714172, -0.12003622204065323, -0.9825510382652283,... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_003 & moderate\_025vox\_2deg & [0.25, 0.25, 0.25, 2.0, 2.0, 2.0] & [-0.2496901899576187, -0.2500104308128357, -0.25029900670051575, -1.9302548170089722, -... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_003 & strong\_050vox\_3deg & [0.5, 0.5, 0.5, 3.0, 3.0, 3.0] & [-0.49859461188316345, -0.500069797039032, -0.5013318657875061, -2.843256950378418, -3.... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_003 & harsh\_075vox\_4deg & [0.75, 0.75, 0.75, 4.0, 4.0, 4.0] & [-0.7462230920791626, -0.7502456903457642, -0.7535134553909302, -3.721787691116333, -4.... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_003 & x\_only\_075vox & [0.75, 0.0, 0.0, 0.0, 0.0, 0.0] & [-0.75, 0.0, 0.0, 0.0, -0.0, 0.0] & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_003 & zrot\_only\_4deg & [0.0, 0.0, 0.0, 0.0, 0.0, 4.0] & [7.105427357601002e-15, 7.105427357601002e-15, 0.0, 0.0, -0.0, -4.0] & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_003 & mixed\_x\_zrot & [0.75, 0.11999999731779099, 0.11999999731779099, 1.0, 1.0, 4.0] & [-0.7543342709541321, -0.06970446556806564, -0.13198882341384888, -0.9279726147651672, ... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_004 & paper\_like\_012vox\_1deg & [0.11999999731779099, 0.11999999731779099, 0.11999999731779099, 1.0, 1.0, 1.0] & [-0.11996312439441681, -0.12000063061714172, -0.12003622204065323, -0.9825510382652283,... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_004 & moderate\_025vox\_2deg & [0.25, 0.25, 0.25, 2.0, 2.0, 2.0] & [-0.2496901899576187, -0.2500104308128357, -0.25029900670051575, -1.9302548170089722, -... & 3.0000 & forward corruption then exact inverse correction\\
+manual\_frame\_004 & strong\_050vox\_3deg & [0.5, 0.5, 0.5, 3.0, 3.0, 3.0] & [-0.49859461188316345, -0.500069797039032, -0.5013318657875061, -2.843256950378418, -3.... & 3.0000 & forward corruption then exact inverse correction\\
+\bottomrule
+\end{longtable}
+\normalsize
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Diagnostic & MAE & Cubic MAE & Whole-mask \% better & Boundary \% better & Interior \% better & Interpretation\\
+\midrule
+\endhead
+lms\_pca & 21.4869 & 30.7807 & 17.8383 & 35.5934 & 13.0161 & non-deployable: oracle LMS weights used\\
+mcica\_pca & 39.6979 & 30.7807 & 10.5975 & 27.2539 & 6.0737 & deployable: Infomax weights\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection{PCA Sweep, Oracle-Inclusion, and Variance Audits}
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Requested K & Actual K & Unique pool & Variance captured & LMS MAE & Cubic MAE & LMS below cubic?\\
+\midrule
+\endhead
+5.0000 & 5.0000 & 375.0000 & 0.7633 & 36.5769 &  & False\\
+10.0000 & 10.0000 & 375.0000 & 0.8438 & 34.3477 &  & False\\
+20.0000 & 20.0000 & 375.0000 & 0.9054 & 31.5260 &  & False\\
+32.0000 & 32.0000 & 375.0000 & 0.9367 & 29.3610 &  & True\\
+50.0000 & 50.0000 & 375.0000 & 0.9609 & 27.6819 &  & True\\
+64.0000 & 64.0000 & 375.0000 & 0.9710 & 24.3876 &  & True\\
+100.0000 & 100.0000 & 375.0000 & 0.9844 & 21.4358 &  & True\\
+150.0000 & 150.0000 & 375.0000 & 0.9923 & 20.5254 &  & True\\
+200.0000 & 200.0000 & 375.0000 & 0.9961 & 20.3718 &  & True\\
+5.0000 & 5.0000 & 375.0000 & 0.7657 & 39.7563 &  & False\\
+10.0000 & 10.0000 & 375.0000 & 0.8473 & 37.3305 &  & False\\
+20.0000 & 20.0000 & 375.0000 & 0.9061 & 33.4490 &  & False\\
+32.0000 & 32.0000 & 375.0000 & 0.9380 & 32.2998 &  & False\\
+50.0000 & 50.0000 & 375.0000 & 0.9625 & 30.4906 &  & True\\
+64.0000 & 64.0000 & 375.0000 & 0.9725 & 26.0174 &  & True\\
+100.0000 & 100.0000 & 375.0000 & 0.9854 & 22.8975 &  & True\\
+150.0000 & 150.0000 & 375.0000 & 0.9928 & 22.1423 &  & True\\
+200.0000 & 200.0000 & 375.0000 & 0.9964 & 21.6391 &  & True\\
+\bottomrule
+\end{longtable}
+\normalsize
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Diagnostic & Pool & PCA count & Variance captured & LMS MAE & Cubic MAE\\
+\midrule
+\endhead
+oracle candidate excluded & 375.0000 & 100.0000 & 0.9829 & 22.8407 & 30.7807\\
+oracle candidate included: diagnostic only, not deployable & 376.0000 & 100.0000 & 0.9831 & 20.8531 & 30.7807\\
+\bottomrule
+\end{longtable}
+\normalsize
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Corrected var median & Corrupted var median & Corrected var max & Timepoints & Status\\
+\midrule
+\endhead
+Corrupted input & 5771.2051 & 5771.2051 & 205427.2656 & 6.0000 & meaningful\\
+Oracle inverse motion & 2303.3445 & 5771.2051 & 66089.3438 & 6.0000 & meaningful\\
+Baseline MCICA (legacy Step2 raw basis) & 5605.2710 & 5771.2051 & 192304.0156 & 6.0000 & meaningful\\
+Baseline MCICA (Liao PCA/eigenbasis) & 667.4890 & 5771.2051 & 35767.7539 & 6.0000 & meaningful\\
+Flow MCICA (legacy raw basis) & 5876.7051 & 5771.2051 & 189920.8906 & 6.0000 & meaningful\\
+Flow MCICA (Liao PCA/eigenbasis) & 1621.2816 & 5771.2051 & 64771.6523 & 6.0000 & meaningful\\
+Adaptive Static (legacy raw basis) & 3162.8130 & 5771.2051 & 167525.1250 & 6.0000 & meaningful\\
+Adaptive Static (Liao PCA/eigenbasis) & 784.0092 & 5771.2051 & 39518.2188 & 6.0000 & meaningful\\
+Adaptive Direct Refine (legacy seed) & 2647.4546 & 5771.2051 & 170784.9219 & 6.0000 & meaningful\\
+Adaptive Direct Refine (Liao seed) & 3535.3196 & 5771.2051 & 144322.2188 & 6.0000 & meaningful\\
+Adaptive Hybrid (legacy seed) & 2919.4668 & 5771.2051 & 159170.6250 & 6.0000 & meaningful\\
+Adaptive Hybrid (Liao seed) & 2946.3491 & 5771.2051 & 169591.0781 & 6.0000 & meaningful\\
+FSL MCFLIRT default & 2397.0928 & 5771.2051 & 119770.3359 & 6.0000 & meaningful\\
+\bottomrule
+\end{longtable}
+\normalsize
+The audit tables above are especially important for Step4 because the current saved result root is smoke-profile rather than a full production run. The report therefore exposes the exact reduced profile directly, instead of hiding it behind generic prose.
+
+\section{Visual Intuition and Residual Overlay Figures}
+
+These panels bring back the visual report style from Version1, but tailored to Step4 Synthetic. The first figure shows how rigid corruption creates signed and absolute mismatch patterns on the pseudo-3D SimTB truth volume. The second figure compares residual anatomy left after correction across representative Step4 methods and corrupted input.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.82\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/figure2_motion_intuition.png}}
+\caption{Synthetic motion intuition: translation, rotation, and combined rigid-motion examples on the Step4 pseudo-3D SimTB truth volume. Absolute and signed mismatch maps show where interpolation error appears after corruption.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\linewidth,height=0.82\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/figure13_residual_examples.png}}
+\caption{Residual left after correction: truth anatomy as grayscale underlay, residual |Imethod-Itruth| as color overlay, with per-panel SSIM, PSNR, and MAE annotations.}
+\end{figure}
+\clearpage
+
+\section{Executive Summary and Direct Answers}
+
+\small
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Question & One-subject answer & Evidence\\
+\midrule
+\endhead
+Does LMS/PCA beat known-transform cubic in Fig. 11-style tests? & yes: global MAE 18/42, voxel majority 0/42 & liao\_fig11\_frame\_motion\_method\_summary.csv\\
+Does Baseline MCICA (Liao PCA/eigenbasis) beat known-transform cubic? & no: global MAE 0/42, voxel majority 0/42 & Fig. 11 global MAE and voxel percentages\\
+Does MCICA improve mutual information like Liao Fig. 15? & yes: delta mean MI=0.2177 & liao\_fig15\_mi\_summary.csv\\
+Does performance survive multiple moved timepoints? & mixed/no: 0/8 settings above 50 percent better-than-cubic & multi\_timepoint\_motion\_summary.csv\\
+Does performance survive corrupted references? & mixed/no: 0/8 settings lower than cubic & reference\_corruption\_robustness.csv\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+Across the Fig. 11-style validation grid, LMS/PCA diagnostic has lower global MAE than known-transform cubic inverse in 18/42 cases and a voxel-majority win in 0/42 cases. This is an oracle representational result because LMS/PCA uses the clean target.
+
+Baseline MCICA (Liao PCA/eigenbasis) has lower global MAE than known-transform cubic inverse in 0/42 cases and a voxel-majority win in 0/42 cases. This is the deployable estimator result and must not inherit the LMS/PCA diagnostic claim.
+
+
+
+\section{Overall Step4 Synthetic Method Comparison}
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Basis mode & SSIM & PSNR & MAE & Activation corr. & Runtime s\\
+\midrule
+\endhead
+Adaptive Direct Refine (legacy seed) & legacy\_seed & 0.8230 & 20.1524 & 36.5078 & 0.0234 & 44.3011\\
+Adaptive Direct Refine (Liao seed) & liao\_seed & 0.8263 & 20.1745 & 36.1842 & 0.0081 & 41.7668\\
+Adaptive Hybrid (legacy seed) & legacy\_seed & 0.8174 & 20.1545 & 36.3460 & 0.0331 & 144.3140\\
+Adaptive Hybrid (Liao seed) & liao\_seed & 0.8173 & 20.1168 & 36.8523 & 0.0132 & 130.1202\\
+Adaptive Static (legacy raw basis) & legacy\_raw & 0.8153 & 20.2799 & 41.2243 & 0.0252 & 48.5773\\
+Adaptive Static (Liao PCA/eigenbasis) & liao\_pca & 0.8183 & 19.4164 & 41.0683 & 0.0409 & 79.3275\\
+Baseline MCICA (legacy Step2 raw basis) & legacy\_raw & 0.8550 & 21.3941 & 39.1021 & 0.0105 & 37.1060\\
+Baseline MCICA (Liao PCA/eigenbasis) & liao\_pca & 0.8227 & 19.6727 & 39.7681 & 0.0428 & 277.8704\\
+Corrupted input & none & 0.8614 & 21.5120 & 37.9059 & 0.0152 & 0.0000\\
+Flow MCICA (legacy raw basis) & legacy\_raw & 0.8134 & 20.2526 & 53.1619 & 0.0314 & 11.2056\\
+Flow MCICA (Liao PCA/eigenbasis) & liao\_pca & 0.8128 & 19.1803 & 45.4175 & 0.0273 & 0.2897\\
+FSL MCFLIRT default & not\_applicable & 0.8559 & 20.8209 & 34.3942 & 0.0233 & 0.2679\\
+Oracle inverse motion & oracle\_inverse & 0.8141 & 18.7619 & 31.8459 & 0.0232 & 0.0740\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M1_one_subject_ssim_psnr_mae_bar.png}}
+\caption{One-subject SSIM, PSNR, and MAE summary for all Step4 Synthetic methods.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M2_motion_fidelity_vs_activation_preservation.png}}
+\caption{Motion fidelity versus activation preservation.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M3_activation_attenuation_vs_false_outside.png}}
+\caption{Activation attenuation versus false outside activation.}
+\end{figure}
+\clearpage
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/M5\_extended\_methods\_basis\_audit\_plot.png\end{quote}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/L7_mcica_pca_objective_trace.png}}
+\caption{Objective trace for the baseline Liao PCA/eigenbasis MCICA optimization.}
+\end{figure}
+\clearpage
+
+\section{Known-Transform Cubic Inverse and Interpolation Floor}
+
+The known-transform cubic inverse is the central comparator. It knows the exact synthetic transform but still incurs interpolation/resampling error. A method only beats this comparator when its voxelwise error relative to the clean target is lower than cubic inverse, either globally by MAE or locally by the percent of voxels with lower absolute error.
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Case & Method & MAE & Cubic MAE & MAE minus cubic & Below cubic?\\
+\midrule
+\endhead
+sub-xp101\_tp000 & corrupted\_input & 32.2457 & 29.9280 & 2.3177 & False\\
+sub-xp101\_tp000 & oracle\_inverse\_motion & 29.9280 & 29.9280 & 0.0000 & False\\
+sub-xp101\_tp000 & baseline\_mcica\_legacy & 32.2457 & 29.9280 & 2.3177 & False\\
+sub-xp101\_tp000 & baseline\_mcica\_liao\_pca & 36.5323 & 29.9280 & 6.6043 & False\\
+sub-xp101\_tp000 & flow\_mcica\_legacy & 46.5340 & 29.9280 & 16.6060 & False\\
+sub-xp101\_tp000 & flow\_mcica\_liao\_pca & 40.9213 & 29.9280 & 10.9933 & False\\
+sub-xp101\_tp000 & adaptive\_static\_legacy & 36.7599 & 29.9280 & 6.8319 & False\\
+sub-xp101\_tp000 & adaptive\_static\_liao\_pca & 39.7854 & 29.9280 & 9.8574 & False\\
+sub-xp101\_tp000 & adaptive\_direct\_refine\_legacy\_seed & 37.1879 & 29.9280 & 7.2599 & False\\
+sub-xp101\_tp000 & adaptive\_direct\_refine\_liao\_seed & 37.1599 & 29.9280 & 7.2319 & False\\
+sub-xp101\_tp000 & adaptive\_hybrid\_legacy & 36.0079 & 29.9280 & 6.0799 & False\\
+sub-xp101\_tp000 & adaptive\_hybrid\_liao\_seed & 35.5677 & 29.9280 & 5.6397 & False\\
+sub-xp101\_tp033 & corrupted\_input & 29.5543 & 29.7082 & -0.1539 & True\\
+sub-xp101\_tp033 & oracle\_inverse\_motion & 29.7082 & 29.7082 & 0.0000 & False\\
+sub-xp101\_tp033 & baseline\_mcica\_legacy & 29.5543 & 29.7082 & -0.1539 & True\\
+sub-xp101\_tp033 & baseline\_mcica\_liao\_pca & 34.0313 & 29.7082 & 4.3231 & False\\
+sub-xp101\_tp033 & flow\_mcica\_legacy & 45.5395 & 29.7082 & 15.8313 & False\\
+sub-xp101\_tp033 & flow\_mcica\_liao\_pca & 37.8319 & 29.7082 & 8.1237 & False\\
+sub-xp101\_tp033 & adaptive\_static\_legacy & 36.7352 & 29.7082 & 7.0270 & False\\
+sub-xp101\_tp033 & adaptive\_static\_liao\_pca & 32.9001 & 29.7082 & 3.1919 & False\\
+sub-xp101\_tp033 & adaptive\_direct\_refine\_legacy\_seed & 31.2470 & 29.7082 & 1.5388 & False\\
+sub-xp101\_tp033 & adaptive\_direct\_refine\_liao\_seed & 31.0709 & 29.7082 & 1.3627 & False\\
+sub-xp101\_tp033 & adaptive\_hybrid\_legacy & 31.5990 & 29.7082 & 1.8907 & False\\
+sub-xp101\_tp033 & adaptive\_hybrid\_liao\_seed & 31.1674 & 29.7082 & 1.4592 & False\\
+sub-xp101\_tp066 & corrupted\_input & 39.5862 & 31.8619 & 7.7243 & False\\
+sub-xp101\_tp066 & oracle\_inverse\_motion & 31.8619 & 31.8619 & 0.0000 & False\\
+sub-xp101\_tp066 & baseline\_mcica\_legacy & 39.5862 & 31.8619 & 7.7243 & False\\
+sub-xp101\_tp066 & baseline\_mcica\_liao\_pca & 41.1869 & 31.8619 & 9.3250 & False\\
+sub-xp101\_tp066 & flow\_mcica\_legacy & 43.4100 & 31.8619 & 11.5481 & False\\
+sub-xp101\_tp066 & flow\_mcica\_liao\_pca & 47.1287 & 31.8619 & 15.2668 & False\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Liao Fig. 10-Style PCA and Motion Sweeps}
+
+These figures reproduce the spirit of Liao Fig. 10: the target volume is synthetically displaced over translation and rotation sweeps, then the Liao PCA/eigenimage basis is tested against the known-transform cubic inverse. The report separates LMS/PCA diagnostic curves from deployable MCICA/PCA curves.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_rotation_mae_vs_rotation.png}}
+\caption{Liao Fig. 10-style diagnostic: liao\_fig10\_rotation\_mae\_vs\_rotation.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_rotation_ssim_vs_rotation.png}}
+\caption{Liao Fig. 10-style diagnostic: liao\_fig10\_rotation\_ssim\_vs\_rotation.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_translation_mae_vs_shift.png}}
+\caption{Liao Fig. 10-style diagnostic: liao\_fig10\_translation\_mae\_vs\_shift.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_translation_ssim_vs_shift.png}}
+\caption{Liao Fig. 10-style diagnostic: liao\_fig10\_translation\_ssim\_vs\_shift.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_pca_component_sweep_mae.png}}
+\caption{Liao Fig. 10-style diagnostic: liao\_pca\_component\_sweep\_mae.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_pca_component_sweep_ssim.png}}
+\caption{Liao Fig. 10-style diagnostic: liao\_pca\_component\_sweep\_ssim.}
+\end{figure}
+\clearpage
+
+\section{Liao Fig. 11-Style Voxel-Index Error Tests}
+
+These plots follow the logic of Liao Fig. 11: a real fMRI frame is artificially moved, corrected, and compared voxel-by-voxel to the original motionless frame. Legends include average intensity differences. Main-method panels emphasize moved image, known-transform cubic inverse, LMS/PCA diagnostic, and Baseline MCICA (Liao PCA/eigenbasis). Expanded panels include additional available methods.
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Frame & Motion case & Method & MAE & Median abs. & \% voxels better than cubic\\
+\midrule
+\endhead
+manual\_frame\_005 & x\_only\_075vox & Known-transform cubic inverse & 2.6689 & 0.0064 & 0.0000\\
+manual\_frame\_004 & x\_only\_075vox & Known-transform cubic inverse & 2.6691 & 0.0066 & 0.0000\\
+manual\_frame\_003 & x\_only\_075vox & Known-transform cubic inverse & 2.6692 & 0.0068 & 0.0000\\
+reference\_rank\_01 & x\_only\_075vox & Known-transform cubic inverse & 2.6784 & 0.0006 & 0.0000\\
+reference\_rank\_03 & x\_only\_075vox & Known-transform cubic inverse & 2.6784 & 0.0006 & 0.0000\\
+reference\_rank\_02 & x\_only\_075vox & Known-transform cubic inverse & 2.6788 & 0.0020 & 0.0000\\
+manual\_frame\_005 & x\_only\_075vox & Known-transform quintic inverse & 2.7276 & 0.0064 & 50.4622\\
+manual\_frame\_004 & x\_only\_075vox & Known-transform quintic inverse & 2.7278 & 0.0066 & 50.4242\\
+manual\_frame\_003 & x\_only\_075vox & Known-transform quintic inverse & 2.7279 & 0.0068 & 50.4071\\
+reference\_rank\_01 & x\_only\_075vox & Known-transform quintic inverse & 2.7382 & 0.0006 & 42.8427\\
+reference\_rank\_03 & x\_only\_075vox & Known-transform quintic inverse & 2.7382 & 0.0006 & 42.5615\\
+reference\_rank\_02 & x\_only\_075vox & Known-transform quintic inverse & 2.7384 & 0.0021 & 47.1106\\
+manual\_frame\_005 & x\_only\_075vox & Known-transform linear inverse & 2.9511 & 0.0116 & 31.7954\\
+manual\_frame\_004 & x\_only\_075vox & Known-transform linear inverse & 2.9514 & 0.0120 & 31.9742\\
+manual\_frame\_003 & x\_only\_075vox & Known-transform linear inverse & 2.9517 & 0.0123 & 31.8421\\
+reference\_rank\_01 & x\_only\_075vox & Known-transform linear inverse & 2.9586 & 0.0011 & 32.7873\\
+reference\_rank\_03 & x\_only\_075vox & Known-transform linear inverse & 2.9586 & 0.0011 & 32.8143\\
+reference\_rank\_02 & x\_only\_075vox & Known-transform linear inverse & 2.9598 & 0.0035 & 33.1699\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_mae_by_motion_case.png}}
+\caption{Fig. 11-style mean MAE by motion case.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_percent_voxels_better_than_cubic.png}}
+\caption{Percent voxels where each method beats known-transform cubic inverse.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_boundary_vs_interior_better_than_cubic.png}}
+\caption{Boundary versus interior voxel behavior relative to cubic inverse.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/L5_error_difference_histogram.png}}
+\caption{Histogram of voxelwise error difference: positive values mean the method has lower absolute error than cubic inverse.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/voxelwise_better_than_oracle_histogram.png}}
+\caption{Voxelwise better-than-cubic histogram from the core Step3 diagnostic.}
+\end{figure}
+\clearpage
+
+\section{Mutual Information: Liao Fig. 15-Style Diagnostic}
+
+Liao Fig. 15 plots mutual information between a fixed reference time point and subsequent time points. Step4 Synthetic computes this for corrupted input, known inverse cubic, and Baseline MCICA (Liao PCA/eigenbasis). Higher MI is a registration-style diagnostic, not a full biological-validity proof.
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Mean MI & Median MI & Delta vs corrupted & \% timepoints increased\\
+\midrule
+\endhead
+Corrupted input & 1.5616 & 1.4517 & 0.0000 & 0.0000\\
+Known-transform cubic inverse & 2.5945 & 2.5330 & 1.0330 & 100.0000\\
+Baseline MCICA (Liao PCA/eigenbasis) & 1.7793 & 1.7381 & 0.2177 & 80.0000\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_baseline_mcica_liao_pca_mi_curve.png}}
+\caption{Liao Fig. 15-style MI curve for Baseline MCICA (Liao PCA/eigenbasis).}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_all_methods_mi_spaghetti.png}}
+\caption{All-method MI spaghetti plot with distinct markers and colors.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_all_methods_mi_spaghetti_split.png}}
+\caption{Split/compact MI spaghetti plot.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_mi_summary_bar.png}}
+\caption{MI summary: delta mean MI relative to corrupted input.}
+\end{figure}
+\clearpage
+
+\subsection{Extended MCICA-Family Mutual Information on Saved Corrected Outputs}
+
+The preceding Fig. 15-style plot is the paper-style synthetic sequence. To make all extended MCICA methods directly comparable without recomputing correction, Step4 Synthetic also computes MI from the saved benchmark corrected-output 4D files. Every curve below uses the same saved benchmark timepoints, the same fixed clean/true reference frame, the same brain mask, the same histogram MI estimator, and includes corrupted input as the comparator.
+
+\begin{quote}\emph{No rows available.}\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_extended\_core\_methods\_mi.png\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_extended\_liao\_methods\_mi.png\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_extended\_all\_methods\_mi\_spaghetti.png\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_extended\_mi\_summary\_bar.png\end{quote}
+
+\subsection{Paper-Faithful First-Time-Point Mutual Information}
+
+The paper's Fig. 15 wording is MI between the first time point and subsequent time points, before and after correction. To match that convention directly, Step4 Synthetic also computes MI within each saved method output: the first saved/corrected time point is the reference for that same method's subsequent saved/corrected time points. The corrupted input curve is included as the before-correction comparator. Because the integrated benchmark saved six representative volumes, the x-axis uses their original source frame indices rather than every acquired frame.
+
+\begin{quote}\emph{No rows available.}\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_first\_timepoint\_core\_methods\_mi.png\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_first\_timepoint\_liao\_methods\_mi.png\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_first\_timepoint\_all\_methods\_mi\_spaghetti.png\end{quote}
+
+\begin{quote}\textbf{Missing figure:} /scratch/earasteh/MCICA/Step4\_Syntehtic/Results/liao\_integrated\_one\_subject\_synthetic\_43380297\_20260607\_155536/figures/liao\_fig15\_first\_timepoint\_mi\_summary\_bar.png\end{quote}
+
+\section{Functional Connectivity and Variance Diagnostics}
+
+FC distribution summaries are exploratory in this one-subject Step4 Synthetic run. They are included to match the Step2 reporting style, but they should not be over-interpreted as a full FC-cleaning validation.
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & FC mean & FC std & Mean abs FC & Wasserstein to truth & Pairs\\
+\midrule
+\endhead
+Corrupted input & 0.0431 & 0.6298 & 0.5594 & 0.9544 & 99962.0000\\
+Oracle inverse motion & 0.5400 & 0.5262 & 0.6742 & 0.4574 & 99962.0000\\
+Baseline MCICA (legacy Step2 raw basis) & 0.0358 & 0.6194 & 0.5481 & 0.9617 & 99962.0000\\
+Baseline MCICA (Liao PCA/eigenbasis) & 0.0779 & 0.5919 & 0.5246 & 0.9196 & 99962.0000\\
+Flow MCICA (legacy raw basis) & 0.0247 & 0.6422 & 0.5686 & 0.9728 & 99962.0000\\
+Flow MCICA (Liao PCA/eigenbasis) & 0.0406 & 0.6328 & 0.5625 & 0.9569 & 99962.0000\\
+Adaptive Static (legacy raw basis) & 0.0785 & 0.5359 & 0.4614 & 0.9190 & 99962.0000\\
+Adaptive Static (Liao PCA/eigenbasis) & 0.0637 & 0.5901 & 0.5204 & 0.9337 & 99962.0000\\
+Adaptive Direct Refine (legacy seed) & 0.2113 & 0.5199 & 0.4856 & 0.7862 & 99962.0000\\
+Adaptive Direct Refine (Liao seed) & 0.1231 & 0.5794 & 0.5148 & 0.8743 & 99962.0000\\
+Adaptive Hybrid (legacy seed) & 0.1395 & 0.4990 & 0.4402 & 0.8580 & 99962.0000\\
+Adaptive Hybrid (Liao seed) & 0.1304 & 0.5590 & 0.5007 & 0.8671 & 99962.0000\\
+FSL MCFLIRT default & 0.1975 & 0.5385 & 0.4970 & 0.8000 & 99962.0000\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M6_fc_distribution_exploratory.png}}
+\caption{Exploratory FC distribution across method outputs.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M4_variance_scatter_reduction_summary.png}}
+\caption{Temporal variance/scatter reduction summary.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/variance_case_study.png}}
+\caption{Variance case-study visualization.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/variance_scatter_detail.png}}
+\caption{Detailed variance scatter plot.}
+\end{figure}
+\clearpage
+
+\section{Robustness and Harshness Panels}
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Mode & Moved frames & Method & Mean MAE & Cubic MAE & \% cases better\\
+\midrule
+\endhead
+one\_at\_a\_time\_correction & 1.0000 & baseline\_mcica\_liao\_pca & 36.3634 & 30.6288 & 0.0000\\
+one\_at\_a\_time\_correction & 2.0000 & baseline\_mcica\_liao\_pca & 43.0237 & 33.3694 & 0.0000\\
+one\_at\_a\_time\_correction & 3.0000 & baseline\_mcica\_liao\_pca & 50.5130 & 36.6895 & 0.0000\\
+one\_at\_a\_time\_correction & 5.0000 & baseline\_mcica\_liao\_pca & 51.7375 & 32.8011 & 0.0000\\
+multi\_corrupted\_series\_correction & 1.0000 & baseline\_mcica\_liao\_pca & 36.3795 & 30.6288 & 0.0000\\
+multi\_corrupted\_series\_correction & 2.0000 & baseline\_mcica\_liao\_pca & 43.0658 & 33.3694 & 0.0000\\
+multi\_corrupted\_series\_correction & 3.0000 & baseline\_mcica\_liao\_pca & 50.4825 & 36.6895 & 0.0000\\
+multi\_corrupted\_series\_correction & 5.0000 & baseline\_mcica\_liao\_pca & 51.7111 & 32.8011 & 0.0000\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Corrupted refs & MCICA/PCA MAE & Cubic MAE & MCICA below cubic?\\
+\midrule
+\endhead
+0.0000 & 36.5928 & 30.7807 & False\\
+1.0000 & 36.6394 & 30.7807 & False\\
+2.0000 & 36.4523 & 30.7807 & False\\
+3.0000 & 36.4486 & 30.7807 & False\\
+4.0000 & 36.4076 & 30.7807 & False\\
+5.0000 & 36.6508 & 30.7807 & False\\
+6.0000 & 36.7947 & 30.7807 & False\\
+7.0000 & 35.7305 & 30.7807 & False\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/multi_timepoint_mae_vs_num_moved_frames.png}}
+\caption{Mean MAE as the number of moved timepoints increases.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/multi_timepoint_percent_cases_better_than_cubic.png}}
+\caption{Percent of multi-timepoint cases lower than cubic inverse.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/reference_corruption_mae_vs_n_corrupted_refs.png}}
+\caption{Reference corruption robustness for Baseline MCICA (Liao PCA/eigenbasis).}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/between_slice_motion_mae_by_slice.png}}
+\caption{Slice-wise MAE under between-slice motion.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.74\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/between_slice_motion_voxel_error.png}}
+\caption{Voxel-index error under between-slice motion.}
+\end{figure}
+\clearpage
+
+\section{Selected Reference Frames and Availability Audit}
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Subject & Frame & Rank & PA discrepancy & Mean intensity & Std intensity\\
+\midrule
+\endhead
+sub-xp101 & 153.0000 & 1.0000 & 0.0000 & 608.8080 & 116.3449\\
+sub-xp101 & 33.0000 & 2.0000 & 0.0004 & 608.7975 & 116.3490\\
+sub-xp101 & 133.0000 & 3.0000 & 0.0004 & 608.8204 & 116.3470\\
+sub-xp101 & 53.0000 & 4.0000 & 0.0005 & 608.8144 & 116.3456\\
+sub-xp101 & 93.0000 & 5.0000 & 0.0005 & 608.8339 & 116.3503\\
+sub-xp101 & 73.0000 & 6.0000 & 0.0013 & 608.5387 & 116.2749\\
+sub-xp101 & 103.0000 & 7.0000 & 0.0017 & 609.2611 & 116.4380\\
+sub-xp101 & 120.0000 & 8.0000 & 0.0021 & 612.9050 & 117.1349\\
+sub-xp101 & 23.0000 & 9.0000 & 0.0021 & 609.3708 & 116.5096\\
+sub-xp101 & 63.0000 & 10.0000 & 0.0023 & 609.3530 & 116.4504\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\scriptsize
+\begin{longtable}{p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}}
+\toprule
+Method & Available? & Reason & Error\\
+\midrule
+\endhead
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+Adaptive Direct Refine (Liao seed) & True & computed & \\
+Adaptive Hybrid (Liao seed) & True & computed & \\
+Flow MCICA (Liao PCA/eigenbasis) & True & computed on cuda & \\
+FSL MCFLIRT default & False & not run by this add-on unless an external FSL series wrapper is added & \\
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+Adaptive Direct Refine (Liao seed) & True & computed & \\
+Adaptive Hybrid (Liao seed) & True & computed & \\
+Flow MCICA (Liao PCA/eigenbasis) & True & computed on cuda & \\
+FSL MCFLIRT default & False & not run by this add-on unless an external FSL series wrapper is added & \\
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+Adaptive Direct Refine (Liao seed) & True & computed & \\
+Adaptive Hybrid (Liao seed) & True & computed & \\
+Flow MCICA (Liao PCA/eigenbasis) & True & computed on cuda & \\
+FSL MCFLIRT default & False & not run by this add-on unless an external FSL series wrapper is added & \\
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+Adaptive Direct Refine (Liao seed) & True & computed & \\
+Adaptive Hybrid (Liao seed) & True & computed & \\
+Flow MCICA (Liao PCA/eigenbasis) & True & computed on cuda & \\
+FSL MCFLIRT default & False & not run by this add-on unless an external FSL series wrapper is added & \\
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+Adaptive Direct Refine (Liao seed) & True & computed & \\
+Adaptive Hybrid (Liao seed) & True & computed & \\
+Flow MCICA (Liao PCA/eigenbasis) & True & computed on cuda & \\
+FSL MCFLIRT default & False & not run by this add-on unless an external FSL series wrapper is added & \\
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+Adaptive Direct Refine (Liao seed) & True & computed & \\
+Adaptive Hybrid (Liao seed) & True & computed & \\
+Flow MCICA (Liao PCA/eigenbasis) & True & computed on cuda & \\
+FSL MCFLIRT default & False & not run by this add-on unless an external FSL series wrapper is added & \\
+Moved image & True & computed & \\
+Known-transform linear inverse & True & computed & \\
+Known-transform cubic inverse & True & computed & \\
+Known-transform quintic inverse & True & computed & \\
+LMS/PCA diagnostic (truth-used; not deployable) & True & computed & \\
+Baseline MCICA (Liao PCA/eigenbasis) & True & computed & \\
+Baseline MCICA (legacy Step2 raw basis) & True & computed & \\
+Adaptive Static (Liao PCA/eigenbasis) & True & computed & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Extended MI Availability}
+
+\begin{quote}\emph{No rows available.}\end{quote}
+
+\section{Limitations and Conservative Interpretation}
+
+\begin{verbatim}
+## DRB variants
+- `drb_legacy` and `drb_liao_seed` were deferred in the default one-subject run. Enable `--run-drb` for the slower diagnostic.
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+
+## Fig. 11 method availability
+- fsl_mcflirt_default: not run by this add-on unless an external FSL series wrapper is added
+\end{verbatim}
+
+The final interpretation is cautious: LMS/PCA beating cubic shows that the Liao PCA basis span can reduce interpolation error when oracle truth is used. Baseline MCICA (Liao PCA/eigenbasis) beating cubic requires the deployable Infomax estimator to recover useful weights. When MI improves while voxelwise MAE worsens, the objective may be improving statistical alignment without improving truth fidelity.
+
+\appendix
+
+\section{Figure Appendix: Full Step4 Synthetic Output Inventory}
+
+This appendix includes 208 saved figures from the integrated Step4 Synthetic run. The repeated Fig. 11 signed and absolute panels are intentionally included to make the report auditable across frames, motion cases, and method subsets.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/L5_error_difference_histogram.png}}
+\caption{Appendix Figure 1: L5\_error\_difference\_histogram.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/L7_mcica_pca_objective_trace.png}}
+\caption{Appendix Figure 2: L7\_mcica\_pca\_objective\_trace.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M1_one_subject_ssim_psnr_mae_bar.png}}
+\caption{Appendix Figure 3: M1\_one\_subject\_ssim\_psnr\_mae\_bar.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M2_motion_fidelity_vs_activation_preservation.png}}
+\caption{Appendix Figure 4: M2\_motion\_fidelity\_vs\_activation\_preservation.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M3_activation_attenuation_vs_false_outside.png}}
+\caption{Appendix Figure 5: M3\_activation\_attenuation\_vs\_false\_outside.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M4_variance_scatter_reduction_summary.png}}
+\caption{Appendix Figure 6: M4\_variance\_scatter\_reduction\_summary.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M6_fc_distribution_exploratory.png}}
+\caption{Appendix Figure 7: M6\_fc\_distribution\_exploratory.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/between_slice_motion_mae_by_slice.png}}
+\caption{Appendix Figure 8: between\_slice\_motion\_mae\_by\_slice.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/between_slice_motion_voxel_error.png}}
+\caption{Appendix Figure 9: between\_slice\_motion\_voxel\_error.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_all_methods_mi_spaghetti.png}}
+\caption{Appendix Figure 10: liao\_fig15\_all\_methods\_mi\_spaghetti.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_all_methods_mi_spaghetti_split.png}}
+\caption{Appendix Figure 11: liao\_fig15\_all\_methods\_mi\_spaghetti\_split.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_baseline_mcica_liao_pca_mi_curve.png}}
+\caption{Appendix Figure 12: liao\_fig15\_baseline\_mcica\_liao\_pca\_mi\_curve.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig15_mi_summary_bar.png}}
+\caption{Appendix Figure 13: liao\_fig15\_mi\_summary\_bar.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/multi_timepoint_mae_vs_num_moved_frames.png}}
+\caption{Appendix Figure 14: multi\_timepoint\_mae\_vs\_num\_moved\_frames.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/multi_timepoint_percent_cases_better_than_cubic.png}}
+\caption{Appendix Figure 15: multi\_timepoint\_percent\_cases\_better\_than\_cubic.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/oracle_candidate_inclusion_mae.png}}
+\caption{Appendix Figure 16: oracle\_candidate\_inclusion\_mae.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/reference_corruption_mae_vs_n_corrupted_refs.png}}
+\caption{Appendix Figure 17: reference\_corruption\_mae\_vs\_n\_corrupted\_refs.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/variance_case_study.png}}
+\caption{Appendix Figure 18: variance\_case\_study.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/variance_scatter_detail.png}}
+\caption{Appendix Figure 19: variance\_scatter\_detail.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/voxelwise_better_than_oracle_histogram.png}}
+\caption{Appendix Figure 20: voxelwise\_better\_than\_oracle\_histogram.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 21: liao\_fig11\_abs\_main\_frame003\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_mixed_x_zrot.png}}
+\caption{Appendix Figure 22: liao\_fig11\_abs\_main\_frame003\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 23: liao\_fig11\_abs\_main\_frame003\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 24: liao\_fig11\_abs\_main\_frame003\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_strong_050vox_3deg.png}}
+\caption{Appendix Figure 25: liao\_fig11\_abs\_main\_frame003\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_x_only_075vox.png}}
+\caption{Appendix Figure 26: liao\_fig11\_abs\_main\_frame003\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame003_zrot_only_4deg.png}}
+\caption{Appendix Figure 27: liao\_fig11\_abs\_main\_frame003\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 28: liao\_fig11\_abs\_main\_frame004\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_mixed_x_zrot.png}}
+\caption{Appendix Figure 29: liao\_fig11\_abs\_main\_frame004\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 30: liao\_fig11\_abs\_main\_frame004\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 31: liao\_fig11\_abs\_main\_frame004\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_strong_050vox_3deg.png}}
+\caption{Appendix Figure 32: liao\_fig11\_abs\_main\_frame004\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_x_only_075vox.png}}
+\caption{Appendix Figure 33: liao\_fig11\_abs\_main\_frame004\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame004_zrot_only_4deg.png}}
+\caption{Appendix Figure 34: liao\_fig11\_abs\_main\_frame004\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 35: liao\_fig11\_abs\_main\_frame005\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_mixed_x_zrot.png}}
+\caption{Appendix Figure 36: liao\_fig11\_abs\_main\_frame005\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 37: liao\_fig11\_abs\_main\_frame005\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 38: liao\_fig11\_abs\_main\_frame005\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_strong_050vox_3deg.png}}
+\caption{Appendix Figure 39: liao\_fig11\_abs\_main\_frame005\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_x_only_075vox.png}}
+\caption{Appendix Figure 40: liao\_fig11\_abs\_main\_frame005\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame005_zrot_only_4deg.png}}
+\caption{Appendix Figure 41: liao\_fig11\_abs\_main\_frame005\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 42: liao\_fig11\_abs\_main\_frame033\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_mixed_x_zrot.png}}
+\caption{Appendix Figure 43: liao\_fig11\_abs\_main\_frame033\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 44: liao\_fig11\_abs\_main\_frame033\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 45: liao\_fig11\_abs\_main\_frame033\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_strong_050vox_3deg.png}}
+\caption{Appendix Figure 46: liao\_fig11\_abs\_main\_frame033\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_x_only_075vox.png}}
+\caption{Appendix Figure 47: liao\_fig11\_abs\_main\_frame033\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame033_zrot_only_4deg.png}}
+\caption{Appendix Figure 48: liao\_fig11\_abs\_main\_frame033\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 49: liao\_fig11\_abs\_main\_frame133\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_mixed_x_zrot.png}}
+\caption{Appendix Figure 50: liao\_fig11\_abs\_main\_frame133\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 51: liao\_fig11\_abs\_main\_frame133\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 52: liao\_fig11\_abs\_main\_frame133\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_strong_050vox_3deg.png}}
+\caption{Appendix Figure 53: liao\_fig11\_abs\_main\_frame133\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_x_only_075vox.png}}
+\caption{Appendix Figure 54: liao\_fig11\_abs\_main\_frame133\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame133_zrot_only_4deg.png}}
+\caption{Appendix Figure 55: liao\_fig11\_abs\_main\_frame133\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 56: liao\_fig11\_abs\_main\_frame153\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_mixed_x_zrot.png}}
+\caption{Appendix Figure 57: liao\_fig11\_abs\_main\_frame153\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 58: liao\_fig11\_abs\_main\_frame153\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 59: liao\_fig11\_abs\_main\_frame153\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_strong_050vox_3deg.png}}
+\caption{Appendix Figure 60: liao\_fig11\_abs\_main\_frame153\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_x_only_075vox.png}}
+\caption{Appendix Figure 61: liao\_fig11\_abs\_main\_frame153\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_main_frame153_zrot_only_4deg.png}}
+\caption{Appendix Figure 62: liao\_fig11\_abs\_main\_frame153\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 63: liao\_fig11\_signed\_main\_frame003\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_mixed_x_zrot.png}}
+\caption{Appendix Figure 64: liao\_fig11\_signed\_main\_frame003\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 65: liao\_fig11\_signed\_main\_frame003\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 66: liao\_fig11\_signed\_main\_frame003\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_strong_050vox_3deg.png}}
+\caption{Appendix Figure 67: liao\_fig11\_signed\_main\_frame003\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_x_only_075vox.png}}
+\caption{Appendix Figure 68: liao\_fig11\_signed\_main\_frame003\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame003_zrot_only_4deg.png}}
+\caption{Appendix Figure 69: liao\_fig11\_signed\_main\_frame003\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 70: liao\_fig11\_signed\_main\_frame004\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_mixed_x_zrot.png}}
+\caption{Appendix Figure 71: liao\_fig11\_signed\_main\_frame004\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 72: liao\_fig11\_signed\_main\_frame004\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 73: liao\_fig11\_signed\_main\_frame004\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_strong_050vox_3deg.png}}
+\caption{Appendix Figure 74: liao\_fig11\_signed\_main\_frame004\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_x_only_075vox.png}}
+\caption{Appendix Figure 75: liao\_fig11\_signed\_main\_frame004\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame004_zrot_only_4deg.png}}
+\caption{Appendix Figure 76: liao\_fig11\_signed\_main\_frame004\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 77: liao\_fig11\_signed\_main\_frame005\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_mixed_x_zrot.png}}
+\caption{Appendix Figure 78: liao\_fig11\_signed\_main\_frame005\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 79: liao\_fig11\_signed\_main\_frame005\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 80: liao\_fig11\_signed\_main\_frame005\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_strong_050vox_3deg.png}}
+\caption{Appendix Figure 81: liao\_fig11\_signed\_main\_frame005\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_x_only_075vox.png}}
+\caption{Appendix Figure 82: liao\_fig11\_signed\_main\_frame005\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame005_zrot_only_4deg.png}}
+\caption{Appendix Figure 83: liao\_fig11\_signed\_main\_frame005\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 84: liao\_fig11\_signed\_main\_frame033\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_mixed_x_zrot.png}}
+\caption{Appendix Figure 85: liao\_fig11\_signed\_main\_frame033\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 86: liao\_fig11\_signed\_main\_frame033\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 87: liao\_fig11\_signed\_main\_frame033\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_strong_050vox_3deg.png}}
+\caption{Appendix Figure 88: liao\_fig11\_signed\_main\_frame033\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_x_only_075vox.png}}
+\caption{Appendix Figure 89: liao\_fig11\_signed\_main\_frame033\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame033_zrot_only_4deg.png}}
+\caption{Appendix Figure 90: liao\_fig11\_signed\_main\_frame033\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 91: liao\_fig11\_signed\_main\_frame133\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_mixed_x_zrot.png}}
+\caption{Appendix Figure 92: liao\_fig11\_signed\_main\_frame133\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 93: liao\_fig11\_signed\_main\_frame133\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 94: liao\_fig11\_signed\_main\_frame133\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_strong_050vox_3deg.png}}
+\caption{Appendix Figure 95: liao\_fig11\_signed\_main\_frame133\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_x_only_075vox.png}}
+\caption{Appendix Figure 96: liao\_fig11\_signed\_main\_frame133\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame133_zrot_only_4deg.png}}
+\caption{Appendix Figure 97: liao\_fig11\_signed\_main\_frame133\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 98: liao\_fig11\_signed\_main\_frame153\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_mixed_x_zrot.png}}
+\caption{Appendix Figure 99: liao\_fig11\_signed\_main\_frame153\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 100: liao\_fig11\_signed\_main\_frame153\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 101: liao\_fig11\_signed\_main\_frame153\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_strong_050vox_3deg.png}}
+\caption{Appendix Figure 102: liao\_fig11\_signed\_main\_frame153\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_x_only_075vox.png}}
+\caption{Appendix Figure 103: liao\_fig11\_signed\_main\_frame153\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_main_frame153_zrot_only_4deg.png}}
+\caption{Appendix Figure 104: liao\_fig11\_signed\_main\_frame153\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 105: liao\_fig11\_abs\_frame003\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_mixed_x_zrot.png}}
+\caption{Appendix Figure 106: liao\_fig11\_abs\_frame003\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 107: liao\_fig11\_abs\_frame003\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 108: liao\_fig11\_abs\_frame003\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_strong_050vox_3deg.png}}
+\caption{Appendix Figure 109: liao\_fig11\_abs\_frame003\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_x_only_075vox.png}}
+\caption{Appendix Figure 110: liao\_fig11\_abs\_frame003\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame003_zrot_only_4deg.png}}
+\caption{Appendix Figure 111: liao\_fig11\_abs\_frame003\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 112: liao\_fig11\_abs\_frame004\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_mixed_x_zrot.png}}
+\caption{Appendix Figure 113: liao\_fig11\_abs\_frame004\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 114: liao\_fig11\_abs\_frame004\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 115: liao\_fig11\_abs\_frame004\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_strong_050vox_3deg.png}}
+\caption{Appendix Figure 116: liao\_fig11\_abs\_frame004\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_x_only_075vox.png}}
+\caption{Appendix Figure 117: liao\_fig11\_abs\_frame004\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame004_zrot_only_4deg.png}}
+\caption{Appendix Figure 118: liao\_fig11\_abs\_frame004\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 119: liao\_fig11\_abs\_frame005\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_mixed_x_zrot.png}}
+\caption{Appendix Figure 120: liao\_fig11\_abs\_frame005\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 121: liao\_fig11\_abs\_frame005\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 122: liao\_fig11\_abs\_frame005\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_strong_050vox_3deg.png}}
+\caption{Appendix Figure 123: liao\_fig11\_abs\_frame005\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_x_only_075vox.png}}
+\caption{Appendix Figure 124: liao\_fig11\_abs\_frame005\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame005_zrot_only_4deg.png}}
+\caption{Appendix Figure 125: liao\_fig11\_abs\_frame005\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 126: liao\_fig11\_abs\_frame033\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_mixed_x_zrot.png}}
+\caption{Appendix Figure 127: liao\_fig11\_abs\_frame033\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 128: liao\_fig11\_abs\_frame033\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 129: liao\_fig11\_abs\_frame033\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_strong_050vox_3deg.png}}
+\caption{Appendix Figure 130: liao\_fig11\_abs\_frame033\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_x_only_075vox.png}}
+\caption{Appendix Figure 131: liao\_fig11\_abs\_frame033\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame033_zrot_only_4deg.png}}
+\caption{Appendix Figure 132: liao\_fig11\_abs\_frame033\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 133: liao\_fig11\_abs\_frame133\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_mixed_x_zrot.png}}
+\caption{Appendix Figure 134: liao\_fig11\_abs\_frame133\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 135: liao\_fig11\_abs\_frame133\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 136: liao\_fig11\_abs\_frame133\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_strong_050vox_3deg.png}}
+\caption{Appendix Figure 137: liao\_fig11\_abs\_frame133\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_x_only_075vox.png}}
+\caption{Appendix Figure 138: liao\_fig11\_abs\_frame133\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame133_zrot_only_4deg.png}}
+\caption{Appendix Figure 139: liao\_fig11\_abs\_frame133\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 140: liao\_fig11\_abs\_frame153\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_mixed_x_zrot.png}}
+\caption{Appendix Figure 141: liao\_fig11\_abs\_frame153\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 142: liao\_fig11\_abs\_frame153\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 143: liao\_fig11\_abs\_frame153\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_strong_050vox_3deg.png}}
+\caption{Appendix Figure 144: liao\_fig11\_abs\_frame153\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_x_only_075vox.png}}
+\caption{Appendix Figure 145: liao\_fig11\_abs\_frame153\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_abs_frame153_zrot_only_4deg.png}}
+\caption{Appendix Figure 146: liao\_fig11\_abs\_frame153\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_better_than_cubic_map_adaptive_direct_refine_liao_seed.png}}
+\caption{Appendix Figure 147: liao\_fig11\_better\_than\_cubic\_map\_adaptive\_direct\_refine\_liao\_seed.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_better_than_cubic_map_adaptive_hybrid_liao_seed.png}}
+\caption{Appendix Figure 148: liao\_fig11\_better\_than\_cubic\_map\_adaptive\_hybrid\_liao\_seed.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_better_than_cubic_map_baseline_mcica_liao_pca.png}}
+\caption{Appendix Figure 149: liao\_fig11\_better\_than\_cubic\_map\_baseline\_mcica\_liao\_pca.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_better_than_cubic_map_lms_pca_diagnostic.png}}
+\caption{Appendix Figure 150: liao\_fig11\_better\_than\_cubic\_map\_lms\_pca\_diagnostic.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_boundary_vs_interior_better_than_cubic.png}}
+\caption{Appendix Figure 151: liao\_fig11\_boundary\_vs\_interior\_better\_than\_cubic.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_mae_by_motion_case.png}}
+\caption{Appendix Figure 152: liao\_fig11\_mae\_by\_motion\_case.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_percent_voxels_better_than_cubic.png}}
+\caption{Appendix Figure 153: liao\_fig11\_percent\_voxels\_better\_than\_cubic.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 154: liao\_fig11\_signed\_frame003\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_mixed_x_zrot.png}}
+\caption{Appendix Figure 155: liao\_fig11\_signed\_frame003\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 156: liao\_fig11\_signed\_frame003\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 157: liao\_fig11\_signed\_frame003\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_strong_050vox_3deg.png}}
+\caption{Appendix Figure 158: liao\_fig11\_signed\_frame003\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_x_only_075vox.png}}
+\caption{Appendix Figure 159: liao\_fig11\_signed\_frame003\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame003_zrot_only_4deg.png}}
+\caption{Appendix Figure 160: liao\_fig11\_signed\_frame003\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 161: liao\_fig11\_signed\_frame004\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_mixed_x_zrot.png}}
+\caption{Appendix Figure 162: liao\_fig11\_signed\_frame004\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 163: liao\_fig11\_signed\_frame004\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 164: liao\_fig11\_signed\_frame004\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_strong_050vox_3deg.png}}
+\caption{Appendix Figure 165: liao\_fig11\_signed\_frame004\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_x_only_075vox.png}}
+\caption{Appendix Figure 166: liao\_fig11\_signed\_frame004\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame004_zrot_only_4deg.png}}
+\caption{Appendix Figure 167: liao\_fig11\_signed\_frame004\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 168: liao\_fig11\_signed\_frame005\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_mixed_x_zrot.png}}
+\caption{Appendix Figure 169: liao\_fig11\_signed\_frame005\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 170: liao\_fig11\_signed\_frame005\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 171: liao\_fig11\_signed\_frame005\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_strong_050vox_3deg.png}}
+\caption{Appendix Figure 172: liao\_fig11\_signed\_frame005\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_x_only_075vox.png}}
+\caption{Appendix Figure 173: liao\_fig11\_signed\_frame005\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame005_zrot_only_4deg.png}}
+\caption{Appendix Figure 174: liao\_fig11\_signed\_frame005\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 175: liao\_fig11\_signed\_frame033\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_mixed_x_zrot.png}}
+\caption{Appendix Figure 176: liao\_fig11\_signed\_frame033\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 177: liao\_fig11\_signed\_frame033\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 178: liao\_fig11\_signed\_frame033\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_strong_050vox_3deg.png}}
+\caption{Appendix Figure 179: liao\_fig11\_signed\_frame033\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_x_only_075vox.png}}
+\caption{Appendix Figure 180: liao\_fig11\_signed\_frame033\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame033_zrot_only_4deg.png}}
+\caption{Appendix Figure 181: liao\_fig11\_signed\_frame033\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 182: liao\_fig11\_signed\_frame133\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_mixed_x_zrot.png}}
+\caption{Appendix Figure 183: liao\_fig11\_signed\_frame133\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 184: liao\_fig11\_signed\_frame133\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 185: liao\_fig11\_signed\_frame133\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_strong_050vox_3deg.png}}
+\caption{Appendix Figure 186: liao\_fig11\_signed\_frame133\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_x_only_075vox.png}}
+\caption{Appendix Figure 187: liao\_fig11\_signed\_frame133\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame133_zrot_only_4deg.png}}
+\caption{Appendix Figure 188: liao\_fig11\_signed\_frame133\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_harsh_075vox_4deg.png}}
+\caption{Appendix Figure 189: liao\_fig11\_signed\_frame153\_harsh\_075vox\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_mixed_x_zrot.png}}
+\caption{Appendix Figure 190: liao\_fig11\_signed\_frame153\_mixed\_x\_zrot.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_moderate_025vox_2deg.png}}
+\caption{Appendix Figure 191: liao\_fig11\_signed\_frame153\_moderate\_025vox\_2deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_paper_like_012vox_1deg.png}}
+\caption{Appendix Figure 192: liao\_fig11\_signed\_frame153\_paper\_like\_012vox\_1deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_strong_050vox_3deg.png}}
+\caption{Appendix Figure 193: liao\_fig11\_signed\_frame153\_strong\_050vox\_3deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_x_only_075vox.png}}
+\caption{Appendix Figure 194: liao\_fig11\_signed\_frame153\_x\_only\_075vox.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_signed_frame153_zrot_only_4deg.png}}
+\caption{Appendix Figure 195: liao\_fig11\_signed\_frame153\_zrot\_only\_4deg.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/M6_fc_distribution_full_ecdf.png}}
+\caption{Appendix Figure 196: M6\_fc\_distribution\_full\_ecdf.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/figure13_residual_examples.png}}
+\caption{Appendix Figure 197: figure13\_residual\_examples.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/figure2_motion_intuition.png}}
+\caption{Appendix Figure 198: figure2\_motion\_intuition.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_rotation_mae_vs_rotation.png}}
+\caption{Appendix Figure 199: liao\_fig10\_rotation\_mae\_vs\_rotation.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_rotation_ssim_vs_rotation.png}}
+\caption{Appendix Figure 200: liao\_fig10\_rotation\_ssim\_vs\_rotation.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_translation_mae_vs_shift.png}}
+\caption{Appendix Figure 201: liao\_fig10\_translation\_mae\_vs\_shift.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig10_translation_ssim_vs_shift.png}}
+\caption{Appendix Figure 202: liao\_fig10\_translation\_ssim\_vs\_shift.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_voxel_index_error_absolute.png}}
+\caption{Appendix Figure 203: liao\_fig11\_voxel\_index\_error\_absolute.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_fig11_voxel_index_error_signed.png}}
+\caption{Appendix Figure 204: liao\_fig11\_voxel\_index\_error\_signed.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_pca_component_sweep_mae.png}}
+\caption{Appendix Figure 205: liao\_pca\_component\_sweep\_mae.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/liao_pca_component_sweep_ssim.png}}
+\caption{Appendix Figure 206: liao\_pca\_component\_sweep\_ssim.png}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/variance_case_study.pdf}}
+\caption{Appendix Figure 207: variance\_case\_study.pdf}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_integrated_one_subject_synthetic_43380297_20260607_155536/figures/variance_scatter_detail.pdf}}
+\caption{Appendix Figure 208: variance\_scatter\_detail.pdf}
+\end{figure}
+\clearpage
+
+\end{document}

@@ -1,0 +1,158 @@
+{
+  "seed": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "no_motion_activation_only",
+      "passed": true,
+      "metrics": {
+        "activation_map_corr": 1.0,
+        "activation_map_corr_cluster": 1.0,
+        "activation_map_corr_dilated": 1.0,
+        "activation_dice": 1.0,
+        "activation_centroid_error": 0.0,
+        "activation_percent_retained": 1.0,
+        "false_activation_outside_cluster": 0.0,
+        "false_activation_outside_cluster_mean_norm": 0.0,
+        "beta_attenuation": 1.0,
+        "temporal_corr_centroid": 0.9999999999999993,
+        "true_cluster_voxels": 61,
+        "n_brain_voxels_masked": 1960,
+        "n_outside_cluster_voxels": 1899
+      },
+      "expectations": [
+        "beta-map correlation should be close to 1",
+        "beta attenuation should be close to 1",
+        "false outside should stay near 0"
+      ],
+      "diagnostic_note": "passed"
+    },
+    {
+      "name": "known_motion_plus_oracle_inverse",
+      "passed": true,
+      "metrics": {
+        "activation_map_corr": 0.999791493218738,
+        "activation_map_corr_cluster": 0.9996674788105473,
+        "activation_map_corr_dilated": 0.9997462716676074,
+        "activation_dice": 0.9714285714285714,
+        "activation_centroid_error": 0.07414004938031125,
+        "activation_percent_retained": 0.9919617176055908,
+        "false_activation_outside_cluster": 0.03123319521546364,
+        "false_activation_outside_cluster_mean_norm": 0.0010032779586213168,
+        "beta_attenuation": 0.9919617176055908,
+        "temporal_corr_centroid": 0.9999819900102765,
+        "true_cluster_voxels": 61,
+        "n_brain_voxels_masked": 1960,
+        "n_outside_cluster_voxels": 1899
+      },
+      "expectations": [
+        "Oracle beta-map correlation should remain high",
+        "Oracle attenuation should stay near 1",
+        "Oracle false outside should remain low relative to corrupted input"
+      ],
+      "diagnostic_note": "passed"
+    },
+    {
+      "name": "artificial_washing_x0.5",
+      "passed": true,
+      "metrics": {
+        "activation_map_corr": 1.0,
+        "activation_map_corr_cluster": 1.0,
+        "activation_map_corr_dilated": 1.0,
+        "activation_dice": 1.0,
+        "activation_centroid_error": 0.0,
+        "activation_percent_retained": 0.5,
+        "false_activation_outside_cluster": 0.0,
+        "false_activation_outside_cluster_mean_norm": 0.0,
+        "beta_attenuation": 0.5,
+        "temporal_corr_centroid": 0.9999999999999993,
+        "true_cluster_voxels": 61,
+        "n_brain_voxels_masked": 1960,
+        "n_outside_cluster_voxels": 1899
+      },
+      "expectations": [
+        "beta attenuation should be approximately 0.5"
+      ],
+      "diagnostic_note": "passed"
+    },
+    {
+      "name": "artificial_amplification_x1.3",
+      "passed": true,
+      "metrics": {
+        "activation_map_corr": 0.9999999999999992,
+        "activation_map_corr_cluster": 0.9999999999999956,
+        "activation_map_corr_dilated": 0.9999999999999998,
+        "activation_dice": 1.0,
+        "activation_centroid_error": 4.732349667212966e-09,
+        "activation_percent_retained": 1.2999999523162842,
+        "false_activation_outside_cluster": 0.0,
+        "false_activation_outside_cluster_mean_norm": 0.0,
+        "beta_attenuation": 1.2999999523162842,
+        "temporal_corr_centroid": 0.9999999999999986,
+        "true_cluster_voxels": 61,
+        "n_brain_voxels_masked": 1960,
+        "n_outside_cluster_voxels": 1899
+      },
+      "expectations": [
+        "beta attenuation should be approximately 1.3"
+      ],
+      "diagnostic_note": "passed"
+    },
+    {
+      "name": "artificial_false_outside_activation",
+      "passed": true,
+      "metrics": {
+        "activation_map_corr": 0.3748306035189199,
+        "activation_map_corr_cluster": 1.0,
+        "activation_map_corr_dilated": 0.8099340042835753,
+        "activation_dice": 0.36548223350253806,
+        "activation_centroid_error": 4.669929352609192,
+        "activation_percent_retained": 1.0,
+        "false_activation_outside_cluster": 3.3791961669921875,
+        "false_activation_outside_cluster_mean_norm": 0.10854710765761075,
+        "beta_attenuation": 1.0,
+        "temporal_corr_centroid": 0.9999999999999993,
+        "true_cluster_voxels": 61,
+        "n_brain_voxels_masked": 1960,
+        "n_outside_cluster_voxels": 1899
+      },
+      "expectations": [
+        "false outside should increase when off-cluster activation is added",
+        "whole-brain beta-map correlation should decrease when false outside grows"
+      ],
+      "diagnostic_note": "passed"
+    }
+  ],
+  "oracle_reference": {
+    "corrupted_metrics": {
+      "activation_map_corr": 0.9997723230024099,
+      "activation_map_corr_cluster": 0.9987364852946903,
+      "activation_map_corr_dilated": 0.9997281994232036,
+      "activation_dice": 0.9714285714285714,
+      "activation_centroid_error": 0.08116027813981216,
+      "activation_percent_retained": 0.9899978041648865,
+      "false_activation_outside_cluster": 0.02543613128364086,
+      "false_activation_outside_cluster_mean_norm": 0.0008170636681563698,
+      "beta_attenuation": 0.9899978041648865,
+      "temporal_corr_centroid": 0.999798138646633,
+      "true_cluster_voxels": 61,
+      "n_brain_voxels_masked": 1960,
+      "n_outside_cluster_voxels": 1899
+    },
+    "oracle_metrics": {
+      "activation_map_corr": 0.999791493218738,
+      "activation_map_corr_cluster": 0.9996674788105473,
+      "activation_map_corr_dilated": 0.9997462716676074,
+      "activation_dice": 0.9714285714285714,
+      "activation_centroid_error": 0.07414004938031125,
+      "activation_percent_retained": 0.9919617176055908,
+      "false_activation_outside_cluster": 0.03123319521546364,
+      "false_activation_outside_cluster_mean_norm": 0.0010032779586213168,
+      "beta_attenuation": 0.9919617176055908,
+      "temporal_corr_centroid": 0.9999819900102765,
+      "true_cluster_voxels": 61,
+      "n_brain_voxels_masked": 1960,
+      "n_outside_cluster_voxels": 1899
+    }
+  }
+}

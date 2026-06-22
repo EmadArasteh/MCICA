@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T19:10:49.446043+00:00",
+  "dataset": "synthetic",
+  "subject": "sub-bw01",
+  "method": "flow_mcica_liao_pca",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/BrainWeb/generated/brainweb_synthetic_motorloc_allsubs/sub-bw01/func/sub-bw01_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/synthetic/sub-bw01/corrected_outputs/flow_mcica_liao_pca/sub-bw01_flow_mcica_liao_pca.nii.gz",
+  "git_commit": "unknown",
+  "pid": 3899110,
+  "content_sha256": "505059f213e636ed274cbdc17c85516a0adc64c032b6a774c54c0e6a5e5b452a",
+  "profile": "full"
+}

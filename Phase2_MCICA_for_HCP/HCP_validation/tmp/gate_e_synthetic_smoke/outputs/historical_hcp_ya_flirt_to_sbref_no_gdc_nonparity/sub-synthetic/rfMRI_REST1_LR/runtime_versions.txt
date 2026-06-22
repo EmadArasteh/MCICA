@@ -1,0 +1,8 @@
+QuNex: Quantitative Neuroimaging Environment & Toolbox (QuNex) Suite Version: 1.4.3
+HCP Pipelines: Post-v5.0.0-2463d59
+HCP Pipelines commit: 2463d59492a4552874f94a318358614b44cce5bc
+FSL: 6.0.7.19
+FreeSurfer: freesurfer-Linux-centos6_x86_64-stable-pub-v6.0.0-2beb96c
+Workbench: Connectome Workbench
+Python: Python 3.12.11
+FSL_FIXDIR: /opt/fsl/fsl/bin

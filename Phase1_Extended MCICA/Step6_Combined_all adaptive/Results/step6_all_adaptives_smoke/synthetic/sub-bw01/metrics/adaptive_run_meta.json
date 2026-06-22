@@ -1,0 +1,37 @@
+{
+  "dataset": "synthetic",
+  "subject": "sub-bw01",
+  "source_full_subject_dir": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Results/full/synthetic/sub-bw01",
+  "selected_time_indices": [
+    0
+  ],
+  "existing_methods_loaded_from_step5_copy": [
+    "corrupted_input",
+    "baseline_mcica_liao_pca",
+    "flow_mcica_liao_pca",
+    "adaptive_direct_refine_liao_seed",
+    "oracle_inverse_motion"
+  ],
+  "adaptive_methods_requested": [
+    "adaptive_basis_mcica",
+    "adaptive_iterative_mcica",
+    "adaptive_hybrid_mcica"
+  ],
+  "adaptive_methods_available": [
+    "adaptive_basis_mcica",
+    "adaptive_iterative_mcica",
+    "adaptive_hybrid_mcica"
+  ],
+  "config_path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Codes/config/step5_config.yaml",
+  "cpu_light_settings": {
+    "objective_voxels": 300,
+    "cem_steps": 1,
+    "cem_pop_size": 2,
+    "basis_coarse": 4,
+    "basis_top_k": 2,
+    "basis_local_per_center": 1,
+    "iter_rounds": 1,
+    "iter_candidates": 4,
+    "hybrid_direct_maxiter": 2
+  }
+}

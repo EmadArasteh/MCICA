@@ -1,0 +1,15 @@
+{
+  "gradient_distortion_mode": "NONE / zero relative warp",
+  "input_is_original_raw_series": true,
+  "installed_one_step_script_sha256": "5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066",
+  "interpolation": "FSL applywarp spline",
+  "operation_count_per_frame": 1,
+  "temporary_gate_e_series_used": false,
+  "transform_order": [
+    "zero no-GDC relative warp",
+    "per-frame FLIRT motion matrix",
+    "EPI-distortion/EPI-to-T1w warp",
+    "T1w-to-standard warp"
+  ],
+  "wb_resample": false
+}

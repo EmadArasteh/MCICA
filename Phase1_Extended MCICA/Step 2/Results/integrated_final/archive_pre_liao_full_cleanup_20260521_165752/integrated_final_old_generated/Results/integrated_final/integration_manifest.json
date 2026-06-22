@@ -1,0 +1,2017 @@
+{
+  "generated_at": "2026-05-21T08:48:54",
+  "step_root": "/scratch/earasteh/MCICA/Step 2",
+  "integrated_root": "/scratch/earasteh/MCICA/Step 2/Results/integrated_final",
+  "inspected_folders": [
+    "Results/current",
+    "Results/figure75_fc_stress/dynamic_basis_v1",
+    "Report",
+    "Code"
+  ],
+  "backup_root": "Backups/integrated_final_20260521_084844",
+  "archive_root": "Results/archive_old_generated_outputs_20260521_084844",
+  "source_reports": {
+    "current_pdf": "Results/current/mcica_multisubject_v2_report.pdf",
+    "current_tex": "Report/mcica_multisubject_v2_report.tex",
+    "stress_pdf": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report.pdf",
+    "stress_tex": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report.tex"
+  },
+  "source_markdown_files": [
+    {
+      "source_file": "README_v2.md",
+      "copied_to": "documentation/source_markdown/README_v2.md",
+      "exists": true,
+      "final_status": "source provenance",
+      "note": "Original Step 2 benchmark overview."
+    },
+    {
+      "source_file": "Modification and propmts_15 May.md",
+      "copied_to": "documentation/source_markdown/Modification and propmts_15 May.md",
+      "exists": true,
+      "final_status": "source provenance",
+      "note": "User prompt history and ImprovementV6/dynamic-basis requirements; retained for provenance, not treated as final narrative."
+    },
+    {
+      "source_file": "Code/README.md",
+      "copied_to": "documentation/source_markdown/Code/README.md",
+      "exists": true,
+      "final_status": "source provenance",
+      "note": "Code-level benchmark instructions."
+    },
+    {
+      "source_file": "Report/implementation_audit.md",
+      "copied_to": "documentation/source_markdown/Report/implementation_audit.md",
+      "exists": true,
+      "final_status": "source provenance",
+      "note": "Historical implementation audit from the report folder."
+    },
+    {
+      "source_file": "Report/current/implementation_audit.md",
+      "copied_to": "documentation/source_markdown/Report/current/implementation_audit.md",
+      "exists": true,
+      "final_status": "source provenance",
+      "note": "Current report implementation audit."
+    },
+    {
+      "source_file": "Results/current/IMPROVEMENTV6_AUDIT.md",
+      "copied_to": "documentation/source_markdown/Results/current/IMPROVEMENTV6_AUDIT.md",
+      "exists": true,
+      "final_status": "source provenance",
+      "note": "ImprovementV6 audit of existing/missing thesis-style criteria."
+    },
+    {
+      "source_file": "Results/current/metrics/expanded/improvement_v6_summary.md",
+      "copied_to": "documentation/source_markdown/Results/current/metrics/expanded/improvement_v6_summary.md",
+      "exists": true,
+      "final_status": "source summary superseded by integrated summary",
+      "note": "Current benchmark V6 summary; superseded by integrated summary for final interpretation."
+    },
+    {
+      "source_file": "Results/figure75_fc_stress/dynamic_basis_v1/README_DYNAMIC_BASIS_FC_STRESS.md",
+      "copied_to": "documentation/source_markdown/Results/figure75_fc_stress/dynamic_basis_v1/README_DYNAMIC_BASIS_FC_STRESS.md",
+      "exists": true,
+      "final_status": "source summary superseded by integrated summary",
+      "note": "Dynamic-basis FC stress README; superseded by integrated summary for cross-regime interpretation."
+    }
+  ],
+  "configurations": {
+    "current": {
+      "dataset_root": "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs",
+      "subjects": [
+        "sub-xp101",
+        "sub-xp102",
+        "sub-xp103",
+        "sub-xp104",
+        "sub-xp105",
+        "sub-xp106",
+        "sub-xp107",
+        "sub-xp108",
+        "sub-xp109",
+        "sub-xp110"
+      ],
+      "task": "motorloc",
+      "seed": 13,
+      "n_timepoints": 8,
+      "all_timepoints": false,
+      "k_ref": 10,
+      "reference_max_voxels": 6000,
+      "n_basis": 32,
+      "objective_voxel_mode": "full_brain_mask",
+      "objective_voxels": 0,
+      "use_gpu_if_available": true,
+      "require_gpu": true,
+      "enable_fsl": true,
+      "fsl_cost": "normcorr",
+      "methods": [
+        "corrupted",
+        "oracle_motion",
+        "baseline_mcica",
+        "amortized_current",
+        "amortized_expanded",
+        "flow_mcica",
+        "adaptive_static",
+        "adaptive_iterative",
+        "adaptive_direct_refine",
+        "adaptive_hybrid",
+        "fsl_mcflirt"
+      ],
+      "compile_pdf": true,
+      "save_corrected_outputs": true,
+      "resume_completed": false,
+      "mask": {
+        "source": "auto_union",
+        "threshold_method": "otsu",
+        "erosion_iters": 0,
+        "dilation_iters": 0,
+        "keep_largest_component": true,
+        "fill_holes": true,
+        "min_fraction": 0.05,
+        "max_fraction": 0.75
+      },
+      "activation": {
+        "mode": "event_hrf",
+        "location": "motor_like",
+        "n_clusters": 2,
+        "sigma_vox": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "amplitude_fraction": 0.05,
+        "coupling": "low",
+        "task_label_contains": "Task"
+      },
+      "amortized": {
+        "downsample_stride": 4,
+        "hidden_dim": 192,
+        "epochs": 8,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "orth_lambda": 0.002,
+        "p_entropy_lambda": 0.005,
+        "softmax_temperature": 0.45,
+        "topk_sparsify": 4,
+        "reconstruction_mode": "param_transform",
+        "hybrid_alpha": 0.15,
+        "reconstruction_order": 3
+      },
+      "baseline": {
+        "no_basis": 24,
+        "no_comps": 10,
+        "joint_steps": 80,
+        "joint_batch_voxels": 8192,
+        "joint_eval_every": 4
+      },
+      "flow": {
+        "steps": 25,
+        "hidden_dim": 96
+      },
+      "adaptive_static": {
+        "n_coarse": 20,
+        "top_k": 4,
+        "local_per_center": 4
+      },
+      "adaptive_iterative": {
+        "rounds": 3,
+        "candidates_per_round": 18,
+        "n_elite": 5
+      },
+      "direct_refine": {
+        "maxiter": 20
+      },
+      "cem": {
+        "n_steps": 4,
+        "pop_size": 10,
+        "n_elite": 4,
+        "init_sigma": 1.0,
+        "min_sigma": 0.04
+      }
+    },
+    "stress_latest": {
+      "stage": "full-selected",
+      "subjects": [
+        "sub-xp101",
+        "sub-xp102",
+        "sub-xp103",
+        "sub-xp104",
+        "sub-xp105",
+        "sub-xp106",
+        "sub-xp107",
+        "sub-xp108",
+        "sub-xp109",
+        "sub-xp110"
+      ],
+      "pilot_subjects": [
+        "sub-xp101",
+        "sub-xp106",
+        "sub-xp109"
+      ],
+      "motion_regimes": [
+        "moderate",
+        "high"
+      ],
+      "n_timepoints": 24,
+      "dataset_root": "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs",
+      "enable_fsl": true,
+      "command": "Code/figure75_dynamic_basis.py --stage full-selected --output-root Results/figure75_fc_stress/dynamic_basis_v1 --subjects sub-xp101,sub-xp102,sub-xp103,sub-xp104,sub-xp105,sub-xp106,sub-xp107,sub-xp108,sub-xp109,sub-xp110 --motion-regimes moderate,high --n-timepoints 24 --enable-fsl --compile-pdf"
+    },
+    "stress_selected_methods": {
+      "selected_methods": [
+        "DRB_2pass_B64",
+        "DRB_activation_aware_diagnostic",
+        "DRB_B64"
+      ],
+      "selection_rows": [
+        {
+          "method": "DRB_2pass_B64",
+          "score": -0.05886785243793957,
+          "selected_reason": "fallback_best_dynamic_no_threshold_pass"
+        },
+        {
+          "method": "DRB_activation_aware_diagnostic",
+          "score": -0.05909375209567767,
+          "selected_reason": "fallback_best_dynamic_no_threshold_pass"
+        },
+        {
+          "method": "DRB_B64",
+          "score": -0.061025199450336964,
+          "selected_reason": "fallback_best_dynamic_no_threshold_pass"
+        }
+      ]
+    }
+  },
+  "compatibility_assessment": {
+    "directly_poolable": false,
+    "reason": "Results/current uses the original low-motion activation-aware benchmark; figure75_fc_stress/dynamic_basis_v1 uses moderate/high AR(1)-smooth stress motion and a different selected method set.",
+    "final_policy": "Retain current results for original benchmark conclusions and use Figure 75 stress outputs as a complementary FC stress test."
+  },
+  "stress_completion": {
+    "subjects": [
+      "sub-xp101",
+      "sub-xp102",
+      "sub-xp103",
+      "sub-xp104",
+      "sub-xp105",
+      "sub-xp106",
+      "sub-xp107",
+      "sub-xp108",
+      "sub-xp109",
+      "sub-xp110"
+    ],
+    "motion_regimes": [
+      "high",
+      "moderate"
+    ],
+    "methods": [
+      "DRB_2pass_B64",
+      "DRB_B64",
+      "DRB_activation_aware_diagnostic",
+      "adaptive_direct_refine",
+      "adaptive_hybrid",
+      "corrupted",
+      "direct_refine_v2_mi",
+      "fsl_refmean",
+      "oracle_motion"
+    ],
+    "n_subjects": 10,
+    "n_regimes": 2,
+    "n_methods": 9,
+    "n_subject_regime_pairs": 20,
+    "expected_subject_regime_pairs": 20,
+    "n_metric_rows": 180,
+    "expected_metric_rows_if_complete": 180,
+    "missing_subject_regime_pairs": [],
+    "complete": true
+  },
+  "slurm_status": {
+    "job_id": "40782405",
+    "sacct": "JobID|State|Elapsed|Timelimit|ExitCode\n40782405|COMPLETED|00:55:40|12:00:00|0:0\n40782405.batch|COMPLETED|00:55:40||0:0\n40782405.extern|COMPLETED|00:55:40||0:0"
+  },
+  "copied_or_linked_files": [
+    {
+      "source": "Report/MCICA_Step2_integrated_results_summary.md",
+      "destination": "Backups/integrated_final_20260521_084844/Report/MCICA_Step2_integrated_results_summary.md",
+      "kind": "copy",
+      "note": "pre-integration backup"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_final_report.tex",
+      "destination": "Backups/integrated_final_20260521_084844/Report/MCICA_Step2_integrated_final_report.tex",
+      "kind": "copy",
+      "note": "pre-integration backup"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_final_report.pdf",
+      "destination": "Backups/integrated_final_20260521_084844/Report/MCICA_Step2_integrated_final_report.pdf",
+      "kind": "copy",
+      "note": "pre-integration backup"
+    },
+    {
+      "source": "Code/integrate_final_results.py",
+      "destination": "Backups/integrated_final_20260521_084844/Code/integrate_final_results.py",
+      "kind": "copy",
+      "note": "pre-integration backup"
+    },
+    {
+      "source": "Results/integrated_final",
+      "destination": "Results/archive_old_generated_outputs_20260521_084844/integrated_final",
+      "kind": "archive",
+      "note": "previous generated output preserved before rewrite"
+    },
+    {
+      "source": "Results/current/metrics/activation_metric_diagnostics.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/activation_metric_diagnostics.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/activation_metric_sanity_summary.json",
+      "destination": "Results/integrated_final/metrics/current_low_motion/activation_metric_sanity_summary.json",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/activation_preservation_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/activation_preservation_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/adaptive_iterative_diagnostics_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/adaptive_iterative_diagnostics_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/basis_interpretability_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/basis_interpretability_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/case_metrics.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/case_metrics.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/adaptive_direct_v2_selection.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/adaptive_direct_v2_selection.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/adaptive_direct_v2_sweep.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/adaptive_direct_v2_sweep.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/adaptive_iterative_v2_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/adaptive_iterative_v2_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/convergence_logs_summary_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/convergence_logs_summary_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/convergence_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/convergence_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp101.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp101.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp102.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp102.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp103.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp103.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp104.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp104.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp105.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp105.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp106.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp106.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp107.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp107.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp108.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp108.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp109.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp109.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/cross_correlation_sub-xp110.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/cross_correlation_sub-xp110.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_binned_fc_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_binned_fc_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_all_subjects.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_all_subjects.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp101.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp101.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp102.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp102.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp103.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp103.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp104.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp104.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp105.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp105.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp106.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp106.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp107.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp107.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp108.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp108.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp109.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp109.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/distance_dependent_fc_sub-xp110.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/distance_dependent_fc_sub-xp110.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/expanded_comparisons_log.txt",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/expanded_comparisons_log.txt",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/failure_flags_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/failure_flags_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp101.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp101.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp102.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp102.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp103.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp103.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp104.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp104.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp105.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp105.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp106.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp106.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp107.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp107.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp108.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp108.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp109.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp109.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_distribution_sub-xp110.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_distribution_sub-xp110.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fc_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fc_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fsl_commands_v6.txt",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fsl_commands_v6.txt",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/fsl_variant_summary_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/fsl_variant_summary_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/high_motion_stress_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/high_motion_stress_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/improvement_v6_summary.md",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/improvement_v6_summary.md",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mae_interpolation_floor_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mae_interpolation_floor_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mae_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mae_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mae_vs_transformation.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mae_vs_transformation.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mean_absolute_displacement.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mean_absolute_displacement.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mean_pairwise_mi.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mean_pairwise_mi.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mean_pairwise_mi_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mean_pairwise_mi_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_by_subject_method.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_by_subject_method.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp101.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp101.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp102.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp102.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp103.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp103.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp104.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp104.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp105.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp105.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp106.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp106.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp107.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp107.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp108.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp108.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp109.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp109.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/mi_over_time_sub-xp110.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/mi_over_time_sub-xp110.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/motion_stratified_metrics.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/motion_stratified_metrics.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/motion_trace_residuals_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/motion_trace_residuals_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/multicriteria_ranking_table.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/multicriteria_ranking_table.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/multicriteria_ranking_table.tex",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/multicriteria_ranking_table.tex",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/reference_count_sweep_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/reference_count_sweep_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/subject_qc_measures.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/subject_qc_measures.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/expanded/subject_qc_v6.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/expanded/subject_qc_v6.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/global_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/global_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/implementation_audit.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/implementation_audit.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/oracle_ablation_summary.json",
+      "destination": "Results/integrated_final/metrics/current_low_motion/oracle_ablation_summary.json",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp101_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp101_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp101_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp101_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp102_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp102_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp102_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp102_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp103_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp103_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp103_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp103_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp104_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp104_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp104_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp104_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp105_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp105_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp105_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp105_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp106_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp106_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp106_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp106_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp107_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp107_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp107_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp107_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp108_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp108_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp108_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp108_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp109_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp109_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp109_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp109_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp110_fsl_regression_leakage_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp110_fsl_regression_leakage_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/sub-xp110_variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/sub-xp110_variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/current/metrics/variance_scatter_summary.csv",
+      "destination": "Results/integrated_final/metrics/current_low_motion/variance_scatter_summary.csv",
+      "kind": "copy",
+      "note": "current low-motion metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_distance_binned_fc.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_distance_binned_fc.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_fc_distribution_samples.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_fc_distribution_samples.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_hyperparameter_sweep_log.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_hyperparameter_sweep_log.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_method_metrics_by_subject.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_method_metrics_by_subject.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_selected_methods.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_selected_methods.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_stats_vs_corrupted.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_stats_vs_corrupted.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/dynamic_basis_stats_vs_direct_refine.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/dynamic_basis_stats_vs_direct_refine.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/full-selected_dynamic_basis_distance_binned_fc.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/full-selected_dynamic_basis_distance_binned_fc.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/full-selected_dynamic_basis_fc_distribution_samples.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/full-selected_dynamic_basis_fc_distribution_samples.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/full-selected_dynamic_basis_frame_metrics.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/full-selected_dynamic_basis_frame_metrics.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/full-selected_dynamic_basis_hyperparameter_sweep_log.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/full-selected_dynamic_basis_hyperparameter_sweep_log.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/full-selected_dynamic_basis_method_metrics_by_subject.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/full-selected_dynamic_basis_method_metrics_by_subject.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/pilot_dynamic_basis_distance_binned_fc.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/pilot_dynamic_basis_distance_binned_fc.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/pilot_dynamic_basis_fc_distribution_samples.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/pilot_dynamic_basis_fc_distribution_samples.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/pilot_dynamic_basis_frame_metrics.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/pilot_dynamic_basis_frame_metrics.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/pilot_dynamic_basis_hyperparameter_sweep_log.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/pilot_dynamic_basis_hyperparameter_sweep_log.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/pilot_dynamic_basis_method_metrics_by_subject.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/pilot_dynamic_basis_method_metrics_by_subject.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/reference_condition_ablation.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/reference_condition_ablation.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/smoke_dynamic_basis_distance_binned_fc.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/smoke_dynamic_basis_distance_binned_fc.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/smoke_dynamic_basis_fc_distribution_samples.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/smoke_dynamic_basis_fc_distribution_samples.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/smoke_dynamic_basis_frame_metrics.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/smoke_dynamic_basis_frame_metrics.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/smoke_dynamic_basis_hyperparameter_sweep_log.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/smoke_dynamic_basis_hyperparameter_sweep_log.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/metrics/smoke_dynamic_basis_method_metrics_by_subject.csv",
+      "destination": "Results/integrated_final/metrics/figure75_fc_stress/smoke_dynamic_basis_method_metrics_by_subject.csv",
+      "kind": "copy",
+      "note": "Figure 75 stress metrics"
+    },
+    {
+      "source": "Results/current/configs/config_resolved.json",
+      "destination": "Results/integrated_final/configs/current/config_resolved.json",
+      "kind": "copy",
+      "note": "current configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_183218.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_183218.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_183757.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_183757.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_184307.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_184307.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_184528.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_184528.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_185643.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_185643.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_185739.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_185739.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260519_200641.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260519_200641.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260520_221312.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260520_221312.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260520_222058.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260520_222058.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_20260520_222428.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_20260520_222428.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/figure75_dynamic_basis_config_latest.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/figure75_dynamic_basis_config_latest.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/configs/selected_methods.json",
+      "destination": "Results/integrated_final/configs/figure75_fc_stress/selected_methods.json",
+      "kind": "copy",
+      "note": "stress configs"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_final_report.pdf",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/MCICA_Step2_integrated_final_report.pdf",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_final_report.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/MCICA_Step2_integrated_final_report.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_results_summary.md",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/MCICA_Step2_integrated_results_summary.md",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/activation_metric_diagnostics.csv",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/activation_metric_diagnostics.csv",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/activation_metric_sanity_summary.json",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/activation_metric_sanity_summary.json",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/activation_metric_diagnostics.csv",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/activation_metric_diagnostics.csv",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/activation_metric_sanity_summary.json",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/activation_metric_sanity_summary.json",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/expanded_comparisons_log.txt",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/expanded_comparisons_log.txt",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/figure_manifest.txt",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/figure_manifest.txt",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/implementation_audit.md",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/implementation_audit.md",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/mcica_multisubject_v2_report.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/mcica_multisubject_v2_report.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/mcica_multisubject_v2_report_20260517_222557.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/mcica_multisubject_v2_report_20260517_222557.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/mcica_multisubject_v2_summary.json",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/mcica_multisubject_v2_summary.json",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/multicriteria_ranking_table.csv",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/multicriteria_ranking_table.csv",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/current/multicriteria_ranking_table.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/current/multicriteria_ranking_table.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/expanded_comparisons_log.txt",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/expanded_comparisons_log.txt",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/figure_manifest.txt",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/figure_manifest.txt",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/implementation_audit.md",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/implementation_audit.md",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/mcica_multisubject_v2_report.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/mcica_multisubject_v2_report.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/mcica_multisubject_v2_report_20260517_221534.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/mcica_multisubject_v2_report_20260517_221534.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/mcica_multisubject_v2_report_20260517_222557.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/mcica_multisubject_v2_report_20260517_222557.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/mcica_multisubject_v2_summary.json",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/mcica_multisubject_v2_summary.json",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/multicriteria_ranking_table.csv",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/multicriteria_ranking_table.csv",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Report/multicriteria_ranking_table.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/Report/multicriteria_ranking_table.tex",
+      "kind": "copy",
+      "note": "legacy/generated report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report.pdf",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report.pdf",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260519_185512.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260519_185512.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260519_185644.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260519_185644.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260519_185740.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260519_185740.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260520_221318.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260520_221318.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260520_222102.pdf",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260520_222102.pdf",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260520_222102.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260520_222102.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260520_231921.pdf",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260520_231921.pdf",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report_20260520_231921.tex",
+      "destination": "Results/integrated_final/reports/legacy_report_outputs/figure75_dynamic_basis_report/figure75_dynamic_basis_report_20260520_231921.tex",
+      "kind": "copy",
+      "note": "legacy stress report outputs"
+    },
+    {
+      "source": "Results/current/IMPROVEMENTV6_AUDIT.md",
+      "destination": "Results/integrated_final/reports/source_reports/IMPROVEMENTV6_AUDIT.md",
+      "kind": "copy",
+      "note": "current V6 audit"
+    },
+    {
+      "source": "Results/current/mcica_multisubject_v2_report.pdf",
+      "destination": "Results/integrated_final/reports/source_reports/current_mcica_multisubject_v2_report.pdf",
+      "kind": "copy",
+      "note": "source current PDF"
+    },
+    {
+      "source": "Report/mcica_multisubject_v2_report.tex",
+      "destination": "Results/integrated_final/reports/source_reports/current_mcica_multisubject_v2_report.tex",
+      "kind": "copy",
+      "note": "source current LaTeX"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/README_DYNAMIC_BASIS_FC_STRESS.md",
+      "destination": "Results/integrated_final/reports/source_reports/README_DYNAMIC_BASIS_FC_STRESS.md",
+      "kind": "copy",
+      "note": "source stress README"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report.pdf",
+      "destination": "Results/integrated_final/reports/source_reports/figure75_dynamic_basis_report.pdf",
+      "kind": "copy",
+      "note": "source stress PDF"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/report/figure75_dynamic_basis_report.tex",
+      "destination": "Results/integrated_final/reports/source_reports/figure75_dynamic_basis_report.tex",
+      "kind": "copy",
+      "note": "source stress LaTeX"
+    },
+    {
+      "source": "README_v2.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/README_v2.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Modification and propmts_15 May.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Modification and propmts_15 May.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Code/README.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Code/README.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Report/implementation_audit.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Report/implementation_audit.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Report/current/implementation_audit.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Report/current/implementation_audit.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Results/current/IMPROVEMENTV6_AUDIT.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Results/current/IMPROVEMENTV6_AUDIT.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Results/current/metrics/expanded/improvement_v6_summary.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Results/current/metrics/expanded/improvement_v6_summary.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/README_DYNAMIC_BASIS_FC_STRESS.md",
+      "destination": "Results/integrated_final/documentation/source_markdown/Results/figure75_fc_stress/dynamic_basis_v1/README_DYNAMIC_BASIS_FC_STRESS.md",
+      "kind": "copy",
+      "note": "source markdown provenance"
+    },
+    {
+      "source": "Results/current/figures/report_summary/motion_ssim_summary.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/motion_ssim_summary.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/activation_map_corr_summary.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/activation_map_corr_summary.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/activation_beta_attenuation_summary.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/activation_beta_attenuation_summary.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/activation_washing_scatter.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/activation_washing_scatter.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/motion_activation_tradeoff_scatter.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/motion_activation_tradeoff_scatter.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/subject_method_ssim_heatmap_v2.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/subject_method_ssim_heatmap_v2.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/subject_method_activation_corr_heatmap_v2.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/subject_method_activation_corr_heatmap_v2.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/report_summary/subject_method_beta_attenuation_heatmap_v2.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/report_summary/subject_method_beta_attenuation_heatmap_v2.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/fig_multicriteria_ranking.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/fig_multicriteria_ranking.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/fig_pareto_ssim_runtime.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/fig_pareto_ssim_runtime.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/fig_pareto_rhoC_runtime.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/fig_pareto_rhoC_runtime.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/mi_over_time_mean_sem.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/mi_over_time_mean_sem.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/mean_pairwise_mi_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/mean_pairwise_mi_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/motion_trace_sub-xp101_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/motion_trace_sub-xp101_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/mae_vs_interpolation_floor_scatter_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/mae_vs_interpolation_floor_scatter_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/mae_ratio_to_oracle_floor_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/mae_ratio_to_oracle_floor_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/distance_binned_fc_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/distance_binned_fc_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/subject_qc_violins_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/subject_qc_violins_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/objective_failure_flags_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/objective_failure_flags_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/reference_count_sweep_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/reference_count_sweep_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/adaptive_direct_v2_tradeoff.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/adaptive_direct_v2_tradeoff.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/adaptive_direct_v2_beta_maps.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/adaptive_direct_v2_beta_maps.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/high_motion_stress_v6.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/high_motion_stress_v6.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/fig_fc_group_level.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/fig_fc_group_level.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/current/figures/expanded/fig_fc_summary_bars.png",
+      "destination": "Results/integrated_final/figures/current_low_motion/expanded/fig_fc_summary_bars.png",
+      "kind": "copy",
+      "note": "selected current figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75F_dynamic_basis_fc_distribution.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75F_dynamic_basis_fc_distribution.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75F_by_regime_fc_distribution.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75F_by_regime_fc_distribution.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75F_representative_subject_fc_distribution.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75F_representative_subject_fc_distribution.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75G_dynamic_basis_group_fc_kde.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75G_dynamic_basis_group_fc_kde.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75H_dynamic_basis_distance_binned_fc.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75H_dynamic_basis_distance_binned_fc.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75I_activation_fc_tradeoff.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75I_activation_fc_tradeoff.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75J_dynamic_basis_interpolation_floor_ratio.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75J_dynamic_basis_interpolation_floor_ratio.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75K_reference_condition_ablation.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75K_reference_condition_ablation.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/figures/fig75L_dynamic_basis_weight_diagnostics.png",
+      "destination": "Results/integrated_final/figures/figure75_fc_stress/fig75L_dynamic_basis_weight_diagnostics.png",
+      "kind": "copy",
+      "note": "selected stress figure"
+    },
+    {
+      "source": "Code/run_benchmark_v2.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/run_benchmark_v2.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/improvement_v6.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/improvement_v6.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/figure75_dynamic_basis.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/figure75_dynamic_basis.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/expanded_comparisons.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/expanded_comparisons.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/baseline_mcica.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/baseline_mcica.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/adaptive_basis_mcica.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/adaptive_basis_mcica.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/adaptive_iterative_mcica.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/adaptive_iterative_mcica.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/direct_theta_refine.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/direct_theta_refine.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/dynamic_recomputed_basis.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/dynamic_recomputed_basis.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/amortized_mcica.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/amortized_mcica.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/methods/flow_mcica.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/methods/flow_mcica.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/mcica/fsl_integration.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/mcica/fsl_integration.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/tests/test_improvement_v6_metrics.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/tests/test_improvement_v6_metrics.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Code/tests/test_figure75_dynamic_basis.py",
+      "destination": "Results/integrated_final/code_snapshot/Code/tests/test_figure75_dynamic_basis.py",
+      "kind": "copy",
+      "note": "code snapshot for reproducibility"
+    },
+    {
+      "source": "Results/current/activation_ground_truth",
+      "destination": "Results/integrated_final/raw_links/current_low_motion/activation_ground_truth",
+      "kind": "symlink",
+      "note": "raw/current symlink"
+    },
+    {
+      "source": "Results/current/corrected_outputs",
+      "destination": "Results/integrated_final/raw_links/current_low_motion/corrected_outputs",
+      "kind": "symlink",
+      "note": "raw/current symlink"
+    },
+    {
+      "source": "Results/current/masks",
+      "destination": "Results/integrated_final/raw_links/current_low_motion/masks",
+      "kind": "symlink",
+      "note": "raw/current symlink"
+    },
+    {
+      "source": "Results/current/references",
+      "destination": "Results/integrated_final/raw_links/current_low_motion/references",
+      "kind": "symlink",
+      "note": "raw/current symlink"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/activation_ground_truth",
+      "destination": "Results/integrated_final/raw_links/figure75_fc_stress/activation_ground_truth",
+      "kind": "symlink",
+      "note": "raw/stress symlink"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/corrected_outputs",
+      "destination": "Results/integrated_final/raw_links/figure75_fc_stress/corrected_outputs",
+      "kind": "symlink",
+      "note": "raw/stress symlink"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/references",
+      "destination": "Results/integrated_final/raw_links/figure75_fc_stress/references",
+      "kind": "symlink",
+      "note": "raw/stress symlink"
+    },
+    {
+      "source": "Results/figure75_fc_stress/dynamic_basis_v1/logs",
+      "destination": "Results/integrated_final/raw_links/figure75_fc_stress/logs",
+      "kind": "symlink",
+      "note": "raw/stress symlink"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_results_summary.md",
+      "destination": "Results/integrated_final/report/MCICA_Step2_integrated_results_summary.md",
+      "kind": "copy",
+      "note": "generated integrated markdown"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_final_report.tex",
+      "destination": "Results/integrated_final/report/MCICA_Step2_integrated_final_report.tex",
+      "kind": "copy",
+      "note": "generated integrated LaTeX"
+    },
+    {
+      "source": "Report/MCICA_Step2_integrated_final_report.pdf",
+      "destination": "Results/integrated_final/report/MCICA_Step2_integrated_final_report.pdf",
+      "kind": "copy",
+      "note": "generated integrated PDF"
+    }
+  ],
+  "generated_outputs": {
+    "markdown_summary": "Report/MCICA_Step2_integrated_results_summary.md",
+    "latex_report": "Report/MCICA_Step2_integrated_final_report.tex",
+    "pdf_report": "Report/MCICA_Step2_integrated_final_report.pdf",
+    "provenance": "Results/integrated_final/INTEGRATION_PROVENANCE.md",
+    "manifest": "Results/integrated_final/integration_manifest.json"
+  },
+  "assumptions": [
+    "FSL refmean/refmean+sinc are treated as fairer FSL comparators than historical default FSL.",
+    "Activation-aware diagnostic methods are synthetic-only and not deployable.",
+    "FC distribution evidence is interpreted with subject-level paired summaries, not voxel-pair-level independence.",
+    "No raw/intermediate data were deleted; large source directories are referenced by symlink."
+  ],
+  "pdf_compiled": true,
+  "post_integration_source_consolidation": {
+    "timestamp": "2026-05-21T09:39:12",
+    "destination_root": "Results/integrated_final/source_consolidated",
+    "dry_run": false,
+    "sources": [
+      {
+        "source_root": "Results/current",
+        "destination_root": "Results/integrated_final/source_consolidated/current",
+        "source_file_count": 1315,
+        "moved_unique_count": 757,
+        "duplicate_removed_count": 558,
+        "symlinks_moved_count": 0,
+        "removed_source_root": true
+      },
+      {
+        "source_root": "Results/figure75_fc_stress",
+        "destination_root": "Results/integrated_final/source_consolidated/figure75_fc_stress",
+        "source_file_count": 1174,
+        "moved_unique_count": 811,
+        "duplicate_removed_count": 363,
+        "symlinks_moved_count": 0,
+        "removed_source_root": true
+      }
+    ],
+    "raw_symlink_records": [
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/current_low_motion/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/activation_ground_truth"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/current_low_motion/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/corrected_outputs"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/current_low_motion/masks",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/masks"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/current_low_motion/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/references"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/figure75_fc_stress/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/activation_ground_truth"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/figure75_fc_stress/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/corrected_outputs"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/figure75_fc_stress/logs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/logs"
+      },
+      {
+        "action": "remove_symlink",
+        "source": "Results/integrated_final/raw_links/figure75_fc_stress/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/references"
+      }
+    ],
+    "source_folders_removed": {
+      "Results/current": true,
+      "Results/figure75_fc_stress": true
+    }
+  },
+  "legacy_results_consolidation": {
+    "timestamp": "2026-05-21T09:40:40",
+    "destination_root": "Results/integrated_final/source_consolidated/legacy_results",
+    "sources": [
+      {
+        "source_root": "Results/archive_old_generated_outputs_20260520_224214",
+        "destination_root": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214",
+        "source_file_count": 198,
+        "moved_unique_count": 21,
+        "duplicate_removed_count": 177,
+        "symlinks_moved_count": 8,
+        "removed_source_root": true
+      },
+      {
+        "source_root": "Results/archive_old_generated_outputs_20260520_232001",
+        "destination_root": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001",
+        "source_file_count": 199,
+        "moved_unique_count": 5,
+        "duplicate_removed_count": 194,
+        "symlinks_moved_count": 8,
+        "removed_source_root": true
+      },
+      {
+        "source_root": "Results/archive_old_generated_outputs_20260521_084844",
+        "destination_root": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844",
+        "source_file_count": 199,
+        "moved_unique_count": 2,
+        "duplicate_removed_count": 197,
+        "symlinks_moved_count": 8,
+        "removed_source_root": true
+      },
+      {
+        "source_root": "Results/logs",
+        "destination_root": "Results/integrated_final/source_consolidated/legacy_results/logs",
+        "source_file_count": 17,
+        "moved_unique_count": 15,
+        "duplicate_removed_count": 2,
+        "symlinks_moved_count": 0,
+        "removed_source_root": true
+      }
+    ],
+    "legacy_result_folders_removed": {
+      "Results/archive_old_generated_outputs_20260520_224214": true,
+      "Results/archive_old_generated_outputs_20260520_232001": true,
+      "Results/archive_old_generated_outputs_20260521_084844": true,
+      "Results/logs": true
+    }
+  },
+  "broken_legacy_symlinks_removed": {
+    "count": 24,
+    "records": [
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/current_low_motion/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/activation_ground_truth"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/current_low_motion/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/references"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/current_low_motion/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/corrected_outputs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/current_low_motion/masks",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/masks"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/figure75_fc_stress/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/activation_ground_truth"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/figure75_fc_stress/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/references"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/figure75_fc_stress/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/corrected_outputs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260521_084844/integrated_final/raw_links/figure75_fc_stress/logs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/logs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/current_low_motion/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/activation_ground_truth"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/current_low_motion/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/references"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/current_low_motion/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/corrected_outputs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/current_low_motion/masks",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/masks"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/figure75_fc_stress/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/activation_ground_truth"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/figure75_fc_stress/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/references"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/figure75_fc_stress/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/corrected_outputs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_224214/integrated_final/raw_links/figure75_fc_stress/logs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/logs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/current_low_motion/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/activation_ground_truth"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/current_low_motion/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/references"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/current_low_motion/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/corrected_outputs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/current_low_motion/masks",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/current/masks"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/figure75_fc_stress/activation_ground_truth",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/activation_ground_truth"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/figure75_fc_stress/references",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/references"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/figure75_fc_stress/corrected_outputs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/corrected_outputs"
+      },
+      {
+        "path": "Results/integrated_final/source_consolidated/legacy_results/archive_old_generated_outputs_20260520_232001/integrated_final/raw_links/figure75_fc_stress/logs",
+        "target": "/scratch/earasteh/MCICA/Step 2/Results/figure75_fc_stress/dynamic_basis_v1/logs"
+      }
+    ]
+  },
+  "report_updates": [
+    {
+      "timestamp": "2026-05-21T13:50:12",
+      "action": "removed former low-motion report Figures 75-81, preserved high-motion Figure 75 stress panels, added technical method-settings supplement",
+      "report_tex": "Report/MCICA_Step2_integrated_final_report.tex",
+      "report_pdf": "Report/MCICA_Step2_integrated_final_report.pdf",
+      "summary_md": "Report/MCICA_Step2_integrated_results_summary.md"
+    }
+  ]
+}

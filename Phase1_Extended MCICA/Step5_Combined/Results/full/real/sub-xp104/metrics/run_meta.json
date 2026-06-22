@@ -1,0 +1,15 @@
+{
+  "dataset": "real",
+  "subject": "sub-xp104",
+  "profile": "full",
+  "n_timepoints_used": 166,
+  "has_known_activation": false,
+  "methods": [
+    "corrupted_input",
+    "oracle_inverse_motion",
+    "baseline_mcica_liao_pca",
+    "flow_mcica_liao_pca",
+    "adaptive_direct_refine_liao_seed"
+  ],
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml"
+}

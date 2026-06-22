@@ -1,0 +1,24 @@
+{
+  "selected_methods": [
+    "DRB_2pass_B64",
+    "DRB_activation_aware_diagnostic",
+    "DRB_B64"
+  ],
+  "selection_rows": [
+    {
+      "method": "DRB_2pass_B64",
+      "score": -0.05886785243793957,
+      "selected_reason": "fallback_best_dynamic_no_threshold_pass"
+    },
+    {
+      "method": "DRB_activation_aware_diagnostic",
+      "score": -0.05909375209567767,
+      "selected_reason": "fallback_best_dynamic_no_threshold_pass"
+    },
+    {
+      "method": "DRB_B64",
+      "score": -0.061025199450336964,
+      "selected_reason": "fallback_best_dynamic_no_threshold_pass"
+    }
+  ]
+}

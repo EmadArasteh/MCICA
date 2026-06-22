@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+\title{Figure 75 Dynamic Recomputed-Basis FC Stress Test}
+\author{MCICA Step 2}
+\date{20260520_231921}
+\begin{document}
+\maketitle
+\section{Executive summary}
+This report is the standalone Figure~75 FC stress-test rerun under \texttt{Results/figure75\_fc\_stress/dynamic\_basis\_v1}. It does not overwrite the main Step~2 report. The original Figure~75 was weakly separated because the default synthetic motion was mild, so this experiment uses moderate/high temporally smooth motion and adds dynamic recomputed-basis MCICA (DRB-MCICA) variants seeded by Adaptive Direct Refine.
+
+\paragraph{Current completion.} The full-selected table contains all 20 planned subject/regime pairs.
+
+\paragraph{Main reading rule.} Voxel pairs are not independent subjects. The FC curves and histograms estimate distribution shape; inferential claims should come from paired subject/regime summaries. A method is not considered better just because its FC distribution narrows: SSIM, MAE, $\rho_C$, Atten$_C$, FN$_m$, and runtime must remain acceptable.
+
+\paragraph{Selected/fallback dynamic candidates.} DRB\_2pass\_B64, DRB\_activation\_aware\_diagnostic, DRB\_B64 .
+
+\section{Experimental design}
+\begin{itemize}
+\item \textbf{Subjects/regimes currently represented:} sub-xp101, sub-xp102, sub-xp103, sub-xp104, sub-xp105, sub-xp106, sub-xp107, sub-xp108, sub-xp109, sub-xp110 across high, moderate motion regimes.
+\item \textbf{Methods currently represented:} corrupted, oracle\_motion, adaptive\_direct\_refine, adaptive\_hybrid, fsl\_refmean, direct\_refine\_v2\_mi, DRB\_B64, DRB\_2pass\_B64, DRB\_activation\_aware\_diagnostic.
+\item \textbf{FC distribution samples:} 540000 sampled voxel-pair rows using fixed subject/regime/method sampling.
+\item \textbf{Hyperparameter log rows:} 4320 attempted frame-level settings, including status flags.
+\item \textbf{Motion model:} deterministic AR(1)-smooth trajectories; moderate clips translations to $\pm0.75$ vox and rotations to $\pm3^\circ$, high clips translations to $\pm1.5$ vox and rotations to $\pm4^\circ$.
+\end{itemize}
+
+\section{Methods being compared}
+Adaptive Direct Refine is the practical continuous-transform seed. DRB-MCICA builds a local transform cloud around that seed, recomputes basis images per subject/frame, and solves constrained nonnegative weights. DRB-MCICA-2pass repeats the basis construction once around the first-pass effective transform. DRB-MI-prefilter scores candidate basis images by MI/NCC against references before convex mixing. The activation-aware diagnostic is explicitly synthetic-only and not deployable because it can use ground-truth activation information.
+
+\section{Primary numerical summary}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & N & SSIM & MAE/oracle & $\rho_C$ & Atten$_C$ & FN$_m$ & Short--long FC & Wdist clean\\
+\midrule
+Corrupted & 20 & 0.6185 & 4.328 & 0.1591 & 1.029 & 1.086 & 0.0426 & 0.0615 \\
+Oracle & 20 & 0.9595 & 1.000 & 0.6228 & 1.000 & 0.261 & 0.0081 & 0.0167 \\
+Adaptive Direct Refine & 20 & 0.6256 & 4.240 & 0.1651 & 1.027 & 1.055 & 0.0393 & 0.0611 \\
+Adaptive Hybrid & 20 & 0.5846 & 4.375 & 0.0961 & 0.950 & 1.359 & 0.0780 & 0.0467 \\
+FSL refmean & 20 & 0.8586 & 2.223 & 0.3430 & 0.983 & 0.494 & -0.0018 & 0.0662 \\
+Direct Refine V2 MI & 20 & 0.6257 & 4.240 & 0.1651 & 1.028 & 1.055 & 0.0393 & 0.0611 \\
+DRB-MCICA & 20 & 0.7277 & 3.274 & 0.2399 & 1.004 & 0.735 & 0.0320 & 0.0641 \\
+DRB-MCICA-2pass & 20 & 0.7647 & 2.971 & 0.2519 & 1.001 & 0.682 & 0.0174 & 0.0608 \\
+DRB activation-aware diagnostic, not deployable & 20 & 0.7282 & 3.272 & 0.2323 & 1.007 & 0.726 & 0.0298 & 0.0652 \\
+\bottomrule
+\end{tabular}
+\caption{Subject/regime-level means. Lower MAE/oracle, FN$_m$, short--long FC, and Wasserstein distance to clean are better; higher SSIM and $\rho_C$ are better; Atten$_C$ should remain near one rather than simply becoming large.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Runtime / subject-regime & Active basis & Weight entropy\\
+\midrule
+Adaptive Direct Refine & 6.04 & 0.0 & 0.000 \\
+Adaptive Hybrid & 925.47 & 0.0 & 0.000 \\
+FSL refmean & 4.78 & 0.0 & 0.000 \\
+DRB-MCICA & 52.86 & 7.6 & 1.714 \\
+DRB-MCICA-2pass & 106.40 & 12.1 & 2.243 \\
+DRB activation-aware diagnostic, not deployable & 53.09 & 7.6 & 1.711 \\
+\bottomrule
+\end{tabular}
+\caption{Runtime and dynamic-basis diagnostics. Active-basis and entropy columns are most meaningful for DRB methods; direct/FSL rows are included as practical runtime anchors.}
+\end{table}
+
+\section{FC distribution figures}
+The following distribution panels are intentionally placed before the remaining diagnostics because Figure~75 is the focus of this rerun. Good FC cleaning should move the corrupted distribution toward oracle/clean without collapsing activation preservation.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75F_dynamic_basis_fc_distribution.png}
+\caption{Figure 75F. High-motion voxel-pair FC distribution for controls and dynamic-basis methods. This is the primary stress-test distribution panel: useful separation should narrow corrupted FC while staying close to oracle/clean behaviour.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75F_by_regime_fc_distribution.png}
+\caption{Supplement to Figure 75F. Same FC-distribution calculation split by moderate versus high temporally smooth motion, showing whether separation only appears in the stronger regime.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75F_representative_subject_fc_distribution.png}
+\caption{Representative-subject FC distribution for one high-motion case. This panel makes the per-case distribution shape visible rather than relying only on pooled group curves.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75G_dynamic_basis_group_fc_kde.png}
+\caption{Figure 75G. Group-level FC density/histogram pooled over the fixed subject-level voxel-pair samples.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75H_dynamic_basis_distance_binned_fc.png}
+\caption{Figure 75H. Distance-binned mean absolute FC. Short-distance FC is the main motion-inflation target, while long-distance FC helps detect broad artefactual structure.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75I_activation_fc_tradeoff.png}
+\caption{Figure 75I. Activation-vs-FC trade-off. Methods moving left without dropping rhoC are preferred; large points indicate higher runtime.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75J_dynamic_basis_interpolation_floor_ratio.png}
+\caption{Figure 75J. MAE relative to oracle interpolation floor. Ratios near one are close to interpolation-only inverse-motion error.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75K_reference_condition_ablation.png}
+\caption{Figure 75K. Reference-condition ablation. Empty or flat panels indicate no completed non-default reference condition in the selected full run.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig75L_dynamic_basis_weight_diagnostics.png}
+\caption{Figure 75L. Dynamic-basis weight diagnostics: active basis count, entropy, and relation to FC behaviour.}
+\end{figure}
+
+\section{Paired subject/regime statistics}
+These tables summarize paired subject/regime tests. They are intentionally not voxel-pair tests.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Metric & Mean delta vs Direct & paired p & FDR q\\
+\midrule
+FSL refmean & short\_minus\_long\_FC & -0.0411 & 0.0012 & 0.0022 \\
+Adaptive Hybrid & short\_minus\_long\_FC & 0.0387 & 0.0121 & 0.0212 \\
+Corrupted & short\_minus\_long\_FC & 0.0033 & 0.0172 & 0.0281 \\
+Oracle & short\_minus\_long\_FC & -0.0312 & 0.0172 & 0.0281 \\
+DRB-MCICA-2pass & short\_minus\_long\_FC & -0.0219 & 0.0296 & 0.0463 \\
+Direct Refine V2 MI & short\_minus\_long\_FC & -0.0001 & 0.0796 & 0.1194 \\
+DRB activation-aware diagnostic, not deployable & short\_minus\_long\_FC & -0.0095 & 0.2455 & 0.3101 \\
+DRB-MCICA & short\_minus\_long\_FC & -0.0073 & 0.2774 & 0.3443 \\
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons against Adaptive Direct Refine for short--long FC. Negative deltas mean the method has lower short--long FC inflation than Adaptive Direct Refine.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Metric & Mean delta vs Corrupted & paired p & FDR q\\
+\midrule
+Oracle & wasserstein\_to\_clean & -0.0448 & 0.0000 & 0.0000 \\
+Adaptive Hybrid & wasserstein\_to\_clean & -0.0148 & 0.0136 & 0.0209 \\
+Direct Refine V2 MI & wasserstein\_to\_clean & -0.0004 & 0.3488 & 0.4117 \\
+Adaptive Direct Refine & wasserstein\_to\_clean & -0.0004 & 0.4304 & 0.4919 \\
+DRB activation-aware diagnostic, not deployable & wasserstein\_to\_clean & 0.0037 & 0.4749 & 0.5260 \\
+FSL refmean & wasserstein\_to\_clean & 0.0047 & 0.5217 & 0.5691 \\
+DRB-MCICA & wasserstein\_to\_clean & 0.0026 & 0.7285 & 0.7493 \\
+DRB-MCICA-2pass & wasserstein\_to\_clean & -0.0007 & 0.9563 & 0.9698 \\
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons against corrupted input for Wasserstein distance to clean FC distribution. Negative deltas mean closer-to-clean FC distribution than corrupted input.}
+\end{table}
+
+\section{Interpretation and limitations}
+\begin{itemize}
+\item The FC distribution figures now directly show the high-motion and regime-specific distribution shapes requested for Figure~75.
+\item Dynamic recomputed-basis methods can improve anatomy-like metrics relative to corrupted input, but they must be judged jointly with $\rho_C$, Atten$_C$, FN$_m$, and runtime.
+\item The activation-aware diagnostic is useful only as a synthetic upper diagnostic; it is not deployable on real data.
+\item If the pending resume job adds the remaining subject/regime pair, rerun the report stage to refresh every table and figure without recomputing completed corrections.
+\end{itemize}
+\end{document}

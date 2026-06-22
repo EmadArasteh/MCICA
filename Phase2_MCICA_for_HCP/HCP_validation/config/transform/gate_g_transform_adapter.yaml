@@ -1,0 +1,40 @@
+schema_version: 1
+gate: G
+status_target: PASS — IMPLEMENTATION AND SYNTHETIC VALIDATION
+common_transform:
+  direction: source_frame_to_run_specific_sbref
+  equation: x_reference_world = W_t × x_source_world
+  coordinates: NIfTI RAS+ world millimetres
+  representation: active 4x4 homogeneous affine
+  rigid_only: true
+fsl_input:
+  equation: x_sbref_FSL = MAT_t × x_frame_FSL
+  coordinates: FSL scaled-mm, fixed-handedness
+  direct_nifti_voxel_or_world_affine: false
+dynamic_input:
+  parameter_order: [tx_vox, ty_vox, tz_vox, rx_deg, ry_deg, rz_deg]
+  euler_composition: Rz @ Ry @ Rx
+  rotation_center: (spatial_shape - 1) / 2 in voxel coordinates
+  matrix_direction: source_voxel_to_reference_voxel
+  requires_matching_source_reference_grid: true
+  requires_isotropic_orthogonal_grid: true
+nifti_affine_policy:
+  prefer: sform
+  require_qform_sform_agreement_when_both_coded: true
+  qform_sform_absolute_tolerance: 0.0001
+tolerances:
+  source_reference_geometry_absolute: 0.00001
+  rigid_matrix_absolute: 0.00001
+  isotropic_voxel_size_relative: 0.00001
+output:
+  matrix_format: ASCII 4x4 with 17 significant digits
+  matrix_names: MAT_0000, MAT_0001, ...
+  preserve_original_dynamic_parameters: true
+  converted_parameter_diagnostics:
+    translation: millimetres in NIfTI RAS+ axes
+    rotation: radians using Rz @ Ry @ Rx in NIfTI RAS+ axes
+  matrices_are_authoritative_over_euler_diagnostics: true
+resampling:
+  performed_by_gate_g: false
+  owner: Gate I
+

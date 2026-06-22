@@ -1,0 +1,8 @@
+source_results_root: /scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906
+build_time: 2026-05-26T15:31:39
+page_count: 249
+archived_previous_report_files: /scratch/earasteh/MCICA/Step3/Results/archive/reports_previous_20260526_152718
+final_tex: /scratch/earasteh/MCICA/Step3/Report/MCICA_Step3_Liao_Final_OneSubject_20260526_152721.tex
+final_pdf: /scratch/earasteh/MCICA/Step3/Report/MCICA_Step3_Liao_Final_OneSubject_20260526_152721.pdf
+latest_tex: /scratch/earasteh/MCICA/Step3/Report/latest_step3_liao_final_report.tex
+latest_pdf: /scratch/earasteh/MCICA/Step3/Report/latest_step3_liao_final_report.pdf

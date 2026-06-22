@@ -1,0 +1,170 @@
+{
+  "created_at": "2026-06-19T11:27:52.406120-07:00",
+  "errors": [],
+  "processing_started": false,
+  "real_data_smoke": "NOT YET AUTHORIZED",
+  "records": [
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST1_LR",
+        "status": "PASS",
+        "subject_id": "151526"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST1_LR",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+      "run": "rfMRI_REST1_LR",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST1_RL",
+        "status": "PASS",
+        "subject_id": "151526"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST1_RL",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL_SBRef.nii.gz",
+      "run": "rfMRI_REST1_RL",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST2_LR",
+        "status": "PASS",
+        "subject_id": "151526"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST2_LR",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR_SBRef.nii.gz",
+      "run": "rfMRI_REST2_LR",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST2_RL",
+        "status": "PASS",
+        "subject_id": "151526"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-151526/rfMRI_REST2_RL",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL_SBRef.nii.gz",
+      "run": "rfMRI_REST2_RL",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL.nii.gz",
+      "subject_id": "151526"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST1_LR",
+        "status": "PASS",
+        "subject_id": "792564"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST1_LR",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR_SBRef.nii.gz",
+      "run": "rfMRI_REST1_LR",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST1_RL",
+        "status": "PASS",
+        "subject_id": "792564"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST1_RL",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL_SBRef.nii.gz",
+      "run": "rfMRI_REST1_RL",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST2_LR",
+        "status": "PASS",
+        "subject_id": "792564"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST2_LR",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR_SBRef.nii.gz",
+      "run": "rfMRI_REST2_LR",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR.nii.gz",
+      "subject_id": "792564"
+    },
+    {
+      "expected_frames": 1200,
+      "gdc_mode": "no-gdc-sensitivity",
+      "hcp_parity": false,
+      "input_validation": {
+        "errors": [],
+        "processing_started": false,
+        "run": "rfMRI_REST2_RL",
+        "status": "PASS",
+        "subject_id": "792564"
+      },
+      "method_id": "phase1_principal_axes_to_run_specific_sbref_physical_initializer",
+      "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/dynamic_adaptive_mcica_no_gdc_nonparity/initializers/phase1_principal_axes_to_run_specific_sbref_physical_initializer/sub-792564/rfMRI_REST2_RL",
+      "processing_started": false,
+      "real_data_smoke": "NOT YET AUTHORIZED",
+      "reference": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL_SBRef.nii.gz",
+      "run": "rfMRI_REST2_RL",
+      "source": "/scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL.nii.gz",
+      "subject_id": "792564"
+    }
+  ],
+  "run_count": 8,
+  "status": "PASS"
+}

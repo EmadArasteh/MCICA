@@ -1,0 +1,3 @@
+cd /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP
+# Check registrations to low-res standard space
+fslview HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/work/t1.nii.gz.2.2 HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/work/brainmask.2.2 HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/work/bias.nii.gz.2.2 HCP_validation/tmp/gate_i_synthetic_smoke/D0/result/output/resampled

@@ -1,0 +1,32 @@
+[
+  {
+    "figure": "Figure02",
+    "path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Figures/step6_all_adaptives/Figure02_real_metrics_with_all_adaptives.png",
+    "description": "Real subject metric bars with all adaptive methods"
+  },
+  {
+    "figure": "Figure17",
+    "path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Figures/step6_all_adaptives/Figure17_real_residual_montage_all_adaptives.png",
+    "description": "Real subject residual montage with all adaptive methods"
+  },
+  {
+    "figure": "Figure03",
+    "path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Figures/step6_all_adaptives/Figure03_synthetic_metrics_with_all_adaptives.png",
+    "description": "Synthetic subject metric bars with all adaptive methods"
+  },
+  {
+    "figure": "Figure18",
+    "path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Figures/step6_all_adaptives/Figure18_synthetic_residual_montage_all_adaptives.png",
+    "description": "Synthetic subject residual montage with all adaptive methods"
+  },
+  {
+    "figure": "Figure10",
+    "path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Figures/step6_all_adaptives/Figure10_motion_activation_tradeoff_all_adaptives.png",
+    "description": "Motion-error versus activation-preservation tradeoff"
+  },
+  {
+    "figure": "Figure15",
+    "path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Figures/step6_all_adaptives/Figure15_fc_distribution_all_adaptives.png",
+    "description": "FC distribution with true and all method outputs"
+  }
+]

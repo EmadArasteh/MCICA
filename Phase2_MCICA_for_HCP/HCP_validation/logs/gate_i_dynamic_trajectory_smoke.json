@@ -1,0 +1,16 @@
+{
+  "frame_count": 6,
+  "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke",
+  "production_settings_unchanged": true,
+  "real_data_processing_started": false,
+  "safe_resume": "SKIPPED_VALID_IDENTICAL_OUTPUT",
+  "scientific_resampling_performed": false,
+  "status": "PASS",
+  "validation": {
+    "errors": [],
+    "frame_count": 6,
+    "output_dir": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_i_dynamic_trajectory_smoke",
+    "status": "PASS",
+    "validated_at": "2026-06-19T12:01:14.708412-07:00"
+  }
+}

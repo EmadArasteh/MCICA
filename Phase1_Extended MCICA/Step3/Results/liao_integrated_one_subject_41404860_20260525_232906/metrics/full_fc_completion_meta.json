@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "subject": "sub-xp101",
+  "source": "run_step3_one_subject_benchmark.py",
+  "n_timepoints_requested": "0",
+  "fc_voxel_sample": "2500",
+  "fc_pair_sample": "100000",
+  "fc_hist_bins": "120",
+  "figure": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/M6_fc_distribution_exploratory.png",
+  "ecdf_figure": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/figures/M6_fc_distribution_full_ecdf.png",
+  "summary": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/metrics/fc_distribution_summary.csv",
+  "metadata": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/metrics/fc_distribution_metadata.json"
+}

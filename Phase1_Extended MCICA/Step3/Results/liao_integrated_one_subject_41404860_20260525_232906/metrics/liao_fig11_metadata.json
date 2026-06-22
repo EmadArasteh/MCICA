@@ -1,0 +1,39 @@
+{
+  "boundary_definition": "boundary = mask edge after one binary erosion union voxels with gradient magnitude squared >= 85th percentile inside mask",
+  "sample_stride": 200,
+  "selected_frames": [
+    [
+      "manual_frame_003",
+      3
+    ],
+    [
+      "manual_frame_004",
+      4
+    ],
+    [
+      "manual_frame_005",
+      5
+    ],
+    [
+      "reference_rank_01",
+      73
+    ],
+    [
+      "reference_rank_02",
+      75
+    ],
+    [
+      "reference_rank_03",
+      74
+    ]
+  ],
+  "motion_cases": [
+    "paper_like_012vox_1deg",
+    "moderate_025vox_2deg",
+    "strong_050vox_3deg",
+    "harsh_075vox_4deg",
+    "x_only_075vox",
+    "zrot_only_4deg",
+    "mixed_x_zrot"
+  ]
+}

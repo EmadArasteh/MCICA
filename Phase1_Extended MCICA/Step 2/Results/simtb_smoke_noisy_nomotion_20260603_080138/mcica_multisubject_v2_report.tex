@@ -1,0 +1,1125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\title{Extended MCICA Step 2 v2 Benchmark Report\\Motion Correction vs. Activation Preservation}
+\date{\today}
+\begin{document}
+\maketitle
+\section{Scope and Executive Summary}
+This report restores the extended Version 1 reporting style while adding the Step 2 v2 experiments requested in \texttt{Improvementv2.md}, then strengthens dataset, mask, reference, activation, motion, interpolation, basis, and oracle-ablation methodology prose per \texttt{Improvementv3.md}. The Version 1 benchmark compared Baseline MCICA, Amortized MCICA, Flow MCICA, and Adaptive Basis MCICA on synthetic rigid motion without synthetic task activation. Step 2 keeps that historical baseline, then adds brain-mask-restricted evaluation, synthetic activation ground truth, activation-preservation metrics, variance scatter, regression-leakage analysis, expanded amortized features, adaptive iterative/direct/hybrid variants, and FSL MCFLIRT when available.
+
+\paragraph{Central question.}
+The benchmark is no longer only ``which method makes the corrupted frame resemble the supervised reference anatomically?'' It now insists on evaluating \textbf{paired questions}: (i) fidelity to simulator truth $v^{truth}_t$ capturing motion artefacts, \textbf{and} (ii) whether $\hat{v}_t - v^\mathrm{clean}_t$ still reproduces the injected task profile under noise. A method can improve image similarity while washing out the activation pattern, or it can preserve average activation amplitude inside the true cluster while creating false task-like activation elsewhere.
+
+\paragraph{Result root.} \texttt{/scratch/earasteh/MCICA/Step 2/Results/simtb\_smoke\_noisy\_nomotion\_20260603\_080138}
+
+\paragraph{Run status.} Fresh runner output; all listed subjects completed in this invocation.
+
+\paragraph{Rebuild note.} This report was written from the runner's in-memory results.
+
+\paragraph{Subjects.} 1: sub-xp101
+
+\paragraph{Methods.} corrupted, oracle\_motion, amortized\_current, amortized\_expanded, adaptive\_iterative
+
+\section{Historical Version 1 Anchor}
+The following table is retained from the Version 1 extended report so that Step 2 is read as an extension rather than a replacement. Those values are the original no-activation, no-brain-mask aggregate benchmark numbers from \texttt{Version 1/Results/full\_multisub\_20260423\_193103}.
+
+\begin{longtable}{lrrrr}
+\toprule
+Method & SSIM & PSNR & Param L2 & Runtime (s)\\
+\midrule
+\endhead
+Baseline MCICA & 0.822 & 27.041 & 2.042 & 174.818 \\
+Amortized MCICA & 0.809 & 26.960 & 2.207 & 0.155 \\
+Flow MCICA & 0.777 & 25.490 & 2.504 & 0.490 \\
+Adaptive Basis MCICA & 0.918 & 31.700 & 0.638 & 55.046 \\
+\bottomrule
+\end{longtable}
+
+\section{Data and Step 2 v2 Pipeline}
+\begin{enumerate}
+\item Load the clean ds002336 motor localizer BOLD run from \texttt{/scratch/earasteh/MCICA/Data}.
+\item Select low-motion reference frames using the same medoid-neighbour logic as Version 1, then form a subject-specific brain mask $\Omega$.
+\item Build a known activation field $A_t(x)$ inside $\Omega$ from the real motor-task timing and a compact motor-like spatial cluster.
+\item Construct the synthetic 4D benchmark in the scientifically relevant order: $v^{true}_t=v^{clean}_t+A_t$, then $v^{corr}_t=T(\delta_t)v^{true}_t$.
+\item Run the retained Version 1 method families plus the new Step 2 variants: Baseline MCICA, Amortized current/expanded, Flow MCICA, Adaptive static/iterative/direct/hybrid, corrupted/oracle controls, and FSL MCFLIRT when enabled.
+\item Evaluate motion fidelity and activation preservation separately. The report deliberately avoids collapsing these into one number.
+\end{enumerate}
+
+\subsection{Dataset and preprocessing level of clean BOLD data}
+The benchmark uses the dataset rooted at \texttt{/scratch/earasteh/MCICA/Data/simtb-master/generated/noisy\_nomotion\_pseudo3d\_motorloc\_allsubs} and identified by local metadata as \textit{Controlled synthetic voxelwise BOLD benchmark: pseudo-3D SimTB embedding (noisy\_nomotion)}. The Step~2 runner reads BOLD NIfTI volumes plus BIDS JSON/TSV sidecars only; it does not read T1/anatomical images, surface models, or atlas labels. In this report, $v^{clean}_t$ means pre-motion SimTB-derived pseudo-3D BOLD loaded from the dataset root before Step 2 injects synthetic activation or synthetic rigid motion. For noisy\_nomotion datasets it already contains SimTB observation noise; for clean\_noiseless datasets it does not. This is a controlled synthetic voxelwise BOLD benchmark, not a fully realistic real-motion fMRI benchmark.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Dataset property & Value \\
+\midrule
+Data source & Local pseudo-3D SimTB embedding used as a controlled synthetic voxelwise BOLD benchmark \\
+Subjects & sub-xp101 \\
+Representative full-run shape & (106, 106, 32, 166) \\
+All configured full-run shapes & sub-xp101: (106, 106, 32, 166) \\
+TR (s) & 2.0000 \\
+Voxel size & (1.981, 1.981, 4.000) mm \\
+Preprocessing status & Local files confirm that this Step 2 benchmark reads pseudo-3D SimTB BOLD NIfTI volumes and BIDS JSON/TSV sidecars only. The runner itself adds no extra smoothing, normalization, skull stripping, or detrending. These inputs are controlled synthetic pseudo-3D embeddings, not fully realistic real-motion fMRI acquisitions. \\
+T1 used? & No \\
+Clean BOLD definition & pre-motion SimTB-derived pseudo-3D BOLD loaded from the dataset root before Step 2 injects synthetic activation or synthetic rigid motion. For noisy\_nomotion datasets it already contains SimTB observation noise; for clean\_noiseless datasets it does not. \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Subject & Full-run BOLD shape & TR (s) \\
+\midrule
+sub-xp101 & (106, 106, 32, 166) & 2.000 \\\bottomrule\end{tabular}\end{center}
+
+\paragraph{Preprocessing caveat.} Local files confirm that this Step 2 benchmark reads pseudo-3D SimTB BOLD NIfTI volumes and BIDS JSON/TSV sidecars only. The runner itself adds no extra smoothing, normalization, skull stripping, or detrending. These inputs are controlled synthetic pseudo-3D embeddings, not fully realistic real-motion fMRI acquisitions.
+
+\subsection{Analysis mask and display mask construction}
+The analysis mask is constructed before synthetic activation or synthetic motion are applied. Let $\bar v_R(x)$ be the mean of the selected clean reference frames and let $v^{clean}_{t_0}(x)$ be the first clean benchmark frame. The code thresholds both volumes with the configured Otsu rule and forms their union:
+\[
+\bar v_R(x)=\frac{1}{|R|}\sum_{t\in R} v^{clean}_t(x), \qquad
+\Omega_0 = \big(\bar v_R(x)>\tau_{\mathrm{Otsu}}\big) \cup \big(v^{clean}_{t_0}(x)>\tau_{\mathrm{Otsu}}\big).
+\]
+It then applies the morphology used in \texttt{mcica/brain\_mask.py}: keep the largest connected component, fill holes, and optionally erode/dilate (both zero iterations in the current resolved config). The stricter display mask is a visualization-only erosion/cleanup of the saved analysis mask:
+\[
+\Omega = \mathrm{MorphClean}(\Omega_0), \qquad \Omega_{disp}=\mathrm{DisplayErode}(\Omega).
+\]
+\begin{quote}\textbf{Metrics are computed on the analysis mask $\Omega$; figures are rendered with a stricter visualization-only display mask to suppress skull/extracranial halo.}\end{quote}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subject & $|\Omega|$ & Display voxels & Display/$|\Omega|$ \\
+\midrule
+sub-xp101 & 274249 & 247738 & 0.903 \\\bottomrule\end{tabular}\end{center}
+
+\subsection{Low-motion reference selection with Version~1 medoid-neighbour logic}
+Reference frames are selected on each subject's original clean BOLD run before synthetic activation or synthetic motion are applied. The selection is subject-specific. Using the downsampled run (stride $s=4$ voxels), the code computes weighted principal-axis features $(c_i,U_i)$ for every timepoint inside a coarse intensity mask. For every pair of timepoints $(i,j)$ it searches right-handed axis sign flips, estimates the rigid map implied by the principal axes, and records mean masked coordinate displacement:
+\[
+ d(i,j)=\frac{1}{|\mathcal{S}|}\sum_{x\in\mathcal{S}}\left\|R_{ij}x+t_{ij}-x\right\|_2.
+\]
+The medoid index is
+\[
+ m=\arg\min_i \sum_j d(i,j),
+\]
+and the final reference set keeps the $K=10$ nearest neighbours to that medoid:
+\[
+R=\{v^{clean}_{j}: j\in \mathrm{nearestK}(m; d(m,\cdot))\}.
+\]
+Because Step~2 later contaminates those references with the same synthetic activation field and full-run task timing, reference contamination by task-like signal is possible by construction.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.10\linewidth}p{0.46\linewidth}p{0.20\linewidth}@{}}
+\toprule
+Subject & Medoid & Selected reference indices & Mean selected discrepancy \\
+\midrule
+sub-xp101 & 153 & 153,54,122,33,143,119,118,24,123,132 & -- \\\bottomrule\end{tabular}\end{center}
+
+\subsection{Synthetic activation field construction}
+For the default \texttt{motor\_like} setting, the simulator builds $A(x)$ as a bilateral Gaussian mixture inside the functional mask, with center locations saved in the activation sidecar. The evaluation cluster $C$ is the half-maximum support of that smooth field, so $A(x)$ is generally nonzero outside $C$ within the brain mask because of Gaussian tails. With $h(t)$ the normalized task regressor, the synthetic benchmark is
+\[
+A_t(x)=h(t)A(x), \qquad v^{true}_t(x)=v^{clean}_t(x)+A_t(x), \qquad v^{corr}_t=T(\delta_t)v^{true}_t.
+\]
+\begin{quote}The activation is controlled and BOLD-like, not a full physiological simulation. It is designed to create known ground truth for testing whether correction methods preserve task-like signal.\end{quote}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Activation property & Value \\
+\midrule
+Cluster center voxel(s) & (32.0, 58.0, 21.0); (74.0, 58.0, 21.0) \\
+Cluster center world coord(s) & (34.39, -24.55, 54.73); (-48.76, -27.49, 53.47) \\
+Hemisphere & bilateral \\
+Approximate anatomy & bilateral motor-like peri-Rolandic cortex (synthetic placement) \\
+Radius / shape & Gaussian mixture with $\sigma=[4.0, 4.0, 3.0]$ voxels; evaluation cluster is half-max support $C$ \\
+Cluster voxel count & 678 \\
+Peak amplitude & 30.003 \\
+Mean amplitude in $C$ & 21.631 \\
+Percent signal change in $C$ & 4.03\,\% \\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Activation amplitude and realism}
+For representative subject \texttt{sub-xp101}, the saved synthetic field yields cluster-level percent signal change $PSC_C=4.03\,\%$ and an effect-to-noise ratio $SNR_A=0.56$ when compared with natural clean-BOLD variation inside $C$. These magnitudes are intentionally BOLD-like rather than biologically exact. They should be interpreted as an activation-preservation stress test, not as a full physiological motor-cortex simulator.
+
+\subsection{Task regressor and HRF construction}
+Task timing comes from \texttt{task-motorloc\_events.tsv}. Frames are mapped to seconds with the run TR (2.0000 s). The implementation first builds a binary boxcar $s(t)$ from events whose \texttt{trial\_type} contains the configured label substring, then convolves it with the canonical difference-of-gamma HRF from \texttt{synthetic\_activation.py}:
+\[
+s(t)=\sum_k \mathbf{1}_{[on_k,\,off_k]}(t), \qquad h(t)=\frac{(s * \mathrm{HRF})(t)-\min_t (s * \mathrm{HRF})(t)}{\max_t (s * \mathrm{HRF})(t)-\min_t (s * \mathrm{HRF})(t)+\epsilon}.
+\]
+The simulator uses this non-centred normalized $h(t)$ directly for activation injection; centering is only applied later inside GLM diagnostics. Representative visualization frames in the current saved run were the subsampled benchmark indices 0, 82, 165.
+
+\subsection{Synthetic motion generation}
+Translations are sampled uniformly in $[-0.25,0.25]$ voxels per axis and rotations are sampled from $\{-2^\circ,-1^\circ,0,1^\circ,2^\circ\}$ per Euler axis. A coupling level of \texttt{low} adds a directed component proportional to $h(t)$ before clipping. Forward motion parameters are stored in voxel / degree units, and exact inverse parameters are saved framewise for oracle evaluation. Across the current saved benchmark frames, translation L2 ranged from 0.210--0.316 voxels and rotation L2 ranged from 2.000--2.914 degrees.
+
+\subsection{Interpolation and resampling choices}
+\begin{center}\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.18\linewidth}p{0.44\linewidth}@{}}
+\toprule
+Operation & Order / tool & Notes \\
+\midrule
+Synthetic forward motion & cubic (3) & \texttt{apply\_transform\_from\_array}(\ldots, order=3) \\
+Oracle inverse & 1 / 3 / 5 in ablation & Same routine as simulator; interpolation order is an explicit oracle-ablation factor \\
+Baseline / amortized / flow reconstruction & cubic (3) & Candidate corrected images come from transformed copies of the corrupted frame \\
+Adaptive direct refine & Powell + masked MSE & Continuous rigid warp optimized on cubic-resampled images \\
+FSL MCFLIRT & \texttt{mcflirt} & Actual command: \texttt{mcflirt -in <input> -out <output> -cost normcorr -plots -mats} with no explicit \texttt{-refvol} in the current wrapper \\
+\bottomrule\end{tabular}\end{center}
+Differences in interpolation can alter partial-volume mixing and therefore shift SSIM, $\rho_C$, and outside-cluster leakage even when motion parameters are otherwise favourable.
+
+\subsection{Candidate transform basis construction}
+The shared helper \texttt{build\_basis\_from\_corrupted} first computes a gross principal-axes prealignment of the corrupted frame to the mean reference, then builds a transform pool from a paper-style rotation grid plus small random translations around that prealignment. Identity is retained, duplicate candidates are removed, and the pool is clipped to the configured motion bounds. In the current run the nominal target size was $M=12$ candidates.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.20\linewidth}p{0.48\linewidth}@{}}
+\toprule
+Method family & Candidate basis & Notes \\
+\midrule
+Baseline MCICA & Fixed transformed-copy pool & Uses principal-axes prealignment plus paper-style transform pool; current baseline config {'no\_basis': 8, 'no\_comps': 6, 'joint\_steps': 4, 'joint\_batch\_voxels': 4096, 'joint\_eval\_every': 2} \\
+Amortized current / expanded & Same transformed-copy pool & Different feature encoders; reconstruction uses weighted transform-space estimate \\
+Flow MCICA & Same transformed-copy pool & Optimizes a flow-based objective over the same corrected-volume basis \\
+Adaptive static & Coarse + local refined pool & Current config {'n\_coarse': 8, 'top\_k': 3, 'local\_per\_center': 2} \\
+Adaptive iterative & Roundwise candidate populations & Current config {'rounds': 2, 'candidates\_per\_round': 8, 'n\_elite': 3} \\
+Adaptive direct refine & No discrete basis after seeding & Starts from adaptive-static seed, then optimizes a continuous transform \\
+Adaptive hybrid & Iterative seed + direct refine & Reuses iterative seed before continuous refinement \\
+FSL MCFLIRT & None & Conventional registration baseline rather than MCICA basis mixing \\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Data dimensions and tensors}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Meaning & Typical shape \\
+\midrule
+$v_t$ & Full 3D BOLD frame & $N_x\times N_y\times N_z$ \\
+$v_\Omega$ & Masked vector used by metrics/objectives & $|\Omega|$ \\
+$R$ & Reference stack & $K\times |\Omega|$ \\
+$B$ & Candidate corrected-volume basis & $M\times |\Omega|$ \\
+$p$ & Basis weights & $M$ \\
+$X(p)$ & Target-plus-reference stack for baseline MCICA & $(K+1)\times |\Omega|$ \\
+Current amortized feature & Downsampled corrupted + mean/std of references & $17496$ dims in representative case \\
+Expanded amortized feature & Current feature + robust stats + spatial filters + PCA + histograms & $134237$ dims; reference/corrupted ratio 22.017 \\
+Benchmark sampled clean stack & Report-time subset used for simulation/evaluation & (106, 106, 32, 3) \\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Baseline, adaptive, amortized, flow, and FSL implementation details}
+Baseline MCICA uses the manual Eq.~11--13 style joint updates implemented in \texttt{baseline\_mcica.py}: it alternates explicit updates of the square unmixing matrix $W$, basis weights $p$, and Lagrange multiplier $\lambda$ under the norm constraint on $p$. The current resolved baseline config is {'no\_basis': 8, 'no\_comps': 6, 'joint\_steps': 4, 'joint\_batch\_voxels': 4096, 'joint\_eval\_every': 2}.
+Amortized MCICA replaces per-case optimization of $p$ with a learned one-pass predictor. The current feature encoder uses downsampled corrupted intensities plus reference mean/std; the expanded encoder adds robust statistics, PCA summaries, spatial filters, and histograms.
+Flow MCICA keeps the transformed-copy basis but swaps the linear Infomax-style scoring family for a small invertible-flow objective.
+Adaptive static uses a coarse candidate scan followed by local refinement; adaptive iterative repeats candidate-generation rounds; adaptive direct refine runs Powell search on masked MSE between the transformed corrupted frame and the mean reference, with no correlation term in the current implementation; adaptive hybrid applies that same direct refinement after iterative seeding.
+FSL MCFLIRT is invoked through the exact command shown above and evaluated on the same saved corrupted 4D series, with no explicit \texttt{-refvol} passed by the current wrapper.
+
+\subsection{Oracle ablation and residual diagnostics}
+Controlled ablations on representative subject \texttt{sub-xp101} are recomputed directly from saved activation/motion payloads during report generation. They isolate how much of the remaining oracle discrepancy arises from interpolation, real BOLD background structure, and sparse whole-mask correlation effects rather than from bookkeeping errors.
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.22\linewidth}cccccrrrrr@{}}
+\toprule
+Ablation & Real BOLD? & Motion? & Oracle? & Interp. & $\rho_\beta$ & $\rho_C$ & $\rho_{C\oplus}$ & $\mathrm{Atten}_C$ & FN$_m$ \\
+\midrule
+activation only (zero BOLD) & no & yes & yes & cubic (3) & 1.0000 & 1.0000 & 1.0000 & 1.000 & 0.006 \\
+BOLD + activation, no motion & yes & no & n/a & n/a & 1.0000 & 1.0000 & 1.0000 & 1.000 & 0.006 \\
+BOLD + motion + oracle inverse & yes & yes & yes & cubic (3) & 0.0255 & 0.9705 & 0.9844 & 1.000 & 0.923 \\
+oracle inverse, order 1 & yes & yes & yes & linear (1) & 0.0260 & 0.9313 & 0.9627 & 0.986 & 0.862 \\
+oracle inverse, order 5 & yes & yes & yes & quintic (5) & 0.0253 & 0.9744 & 0.9852 & 1.000 & 0.965 \\\bottomrule\end{tabular}\end{center}
+The zero-BOLD oracle ablation removes anatomical clutter, while the order-1/order-5 rows expose interpolation sensitivity. The dedicated oracle residual figure in the methodology section should be read together with this table.
+
+\subsection{Variance-scatter methodology and readable case study}
+Variance scatter computes voxelwise temporal variance on the corrupted 4D series and on each corrected 4D series, then compares those values inside and outside the known activation cluster. The main per-subject figure is a broad method-by-method diagnostic, while the new readable case-study panel zooms one representative method and adds reduction distributions by method so inside-cluster collapse and outside-cluster cleanup are easier to see.
+
+\subsection{Limitations, fairness, and uncertainty}
+This benchmark is activation-aware and scientifically useful, but it is still a controlled synthetic study. Same-run references can contain task-like signal, transformed-volume methods and MCFLIRT do not share identical implicit reference choices or interpolation behaviour, and whole-mask activation metrics remain sensitive to sparse off-cluster leakage. Bootstrap confidence intervals, matched-runtime parity studies, and a deeper FSL interpolation/orientation audit remain future work.
+
+\section{Notation}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}}
+\toprule
+Symbol & Meaning & Shape / Units\\
+\midrule
+\endhead
+$v^{clean}_t$ & Clean observed BOLD frame before synthetic activation/motion & $N_x\times N_y\times N_z$\\
+$A_t$ & Known synthetic task activation field inside the brain mask & $N_x\times N_y\times N_z$\\
+$v^{true}_t$ & Activation-containing ground truth, $v^{clean}_t + A_t$ & $N_x\times N_y\times N_z$\\
+$v^{corr}_t$ & Motion-corrupted activation-containing input, $T(\delta_t)v^{true}_t$ & $N_x\times N_y\times N_z$\\
+$\Omega$ & Subject-specific brain mask & voxel set\\
+$R$ & Reference ensemble, optionally activation-contaminated like the real run & $K\times N_v$\\
+$B$ & MCICA basis of transformed copies of $v^{corr}_t$ & $M\times N_v$\\
+$p$ & Basis weights & $M$\\
+$\hat{v}_t$ & Corrected output volume & $N_x\times N_y\times N_z$\\
+$h(t)$ & Task regressor from real events and HRF/block model & time series\\
+$\delta_t,\delta_t^{-1}$ & Forward synthetic motion and true inverse correction parameters & 6 DoF\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Methodology}
+This section mirrors the mathematics-first style of the Version 1 extended report, but updates the notation for the Version 2 activation-aware benchmark. The key change is that every method is now judged against two truths: the corrected anatomy should match $v^{true}_t$, and the recovered activation component should match the known $A_t$.
+
+\subsection{Common Version 2 data model}
+For a selected target time point $t$, the clean observed BOLD frame is $v^{clean}_t$. Step 2 injects a known task field $A_t=h(t)A(x)$ inside the brain mask $\Omega$:
+\[
+v^{true}_t(x)=v^{clean}_t(x)+A_t(x), \qquad x\in\Omega.
+\]
+The synthetic corrupted input is produced after activation injection:
+\[
+v^{corr}_t = T(\delta_t)v^{true}_t,
+\]
+where $\delta_t=[t_x,t_y,t_z,r_x,r_y,r_z]$ is the sampled 6-DoF rigid transform. This ordering matters: methods must recover alignment without deleting $A_t$.
+
+All Version 2 image metrics use the mask-restricted voxel set $\Omega$:
+\[
+\mathrm{MSE}_{\Omega}(\hat{v},v^{true}) =
+\frac{1}{|\Omega|}\sum_{x\in\Omega}\left(\hat{v}(x)-v^{true}(x)\right)^2.
+\]
+The same mask is used for SSIM, PSNR, objective voxel selection, variance scatter, and activation summaries.
+
+\paragraph{Display mask for figures.}
+For visualization clarity, report image panels are rendered using a brain-only display mask so that extracranial voxels, skull-like bright rims, and interpolation boundary halos do not distract from motion-correction and activation-preservation comparisons. Metrics remain defined on the benchmark analysis mask $\Omega$. In the current implementation the display mask is a slightly stricter, visualization-only refinement of the saved subject brain mask.
+
+\subsection{Oracle inverse motion (upper-bound control)}
+The synthetic corrupted series is built with a known forward rigid transform:
+\[
+v^{corr}_t=T(\delta_t)\,v^{true}_t .
+\]
+Because motion is generated inside the benchmark, the simulator also stores the ground-truth inverse parameters $\delta_t^{-1}$ needed to undo that transform on the voxel grid. The \emph{Oracle inverse motion} control applies $T(\delta_t^{-1})$ to each corrupted frame $v^{corr}_t$ (after activation injection and corruption). Oracle is therefore the best kinematically attainable correction given perfect knowledge of the synthetic motion trajectory.
+
+\textbf{Interpretation.}
+Oracle is \emph{not} a competitor algorithm deployable on real resting-state or task data, where voxelwise motion is latent and heterogeneous. Readers should treat it as a sanity check and qualitative upper bound: other methods contextualize relative to oracle and corrupted input controls. Oracle achieves parameter L2 $=0$ in the benchmark tables whenever saved estimated parameters are compared against the injected inverse transforms (see Motion Metrics paragraph below).
+
+\textbf{Difference vs.\ fidelity metrics.}
+High SSIM/PSNR for oracle validates that resampling/interpolation dominates residual error versus $v^{true}$. Activation metrics for oracle nonetheless need careful reading: whole-brain beta-map correlation near one is desirable but not guaranteed unless interpolation is perfectly invertible on this grid and estimation noise is negligible; see Interpretation caveat after the Activation tables.
+
+\subsection{Reference ensemble and basis construction}
+The reference matrix $R\in\mathbb{R}^{K\times |\Omega|}$ is selected by the same medoid-neighbour low-discrepancy logic used in Version 1. For a target $v^{corr}_t$, candidate inverse rigid transforms $\{\theta_m\}_{m=1}^{M}$ produce the basis
+\[
+B=
+\begin{bmatrix}
+T(\theta_1)v^{corr}_t\\
+T(\theta_2)v^{corr}_t\\
+\vdots\\
+T(\theta_M)v^{corr}_t
+\end{bmatrix}_{\Omega}
+\in\mathbb{R}^{M\times |\Omega|}.
+\]
+Thus every MCICA-family method is still constrained to synthesize or select from corrected copies of the input itself. The Version 2 report visualizes this idea with residual grids and activation-cluster overlays rather than only scalar metrics.
+
+\subsection{Baseline MCICA retained}
+Baseline MCICA remains the classical reference method. For each corrupted target frame, a fixed basis $B$ is built from candidate inverse rigid transforms of that same corrupted frame. The method then jointly optimizes the ICA unmixing matrix $W$, the basis weights $p$, and the Lagrange multiplier $\lambda$ under the norm constraint on $p$. Its reconstruction is the direct basis mixture
+\[
+\hat{v}=p^\top B.
+\]
+The stacked ICA data matrix is
+\[
+X(p)=
+\begin{bmatrix}
+(p^\top B)\\
+R
+\end{bmatrix}
+\in\mathbb{R}^{(K+1)\times |\Omega|}.
+\]
+With $Y=\sigma(WX)$, the Infomax-style score is
+\[
+J_{\mathrm{MCICA}}(W,p)=
+\log|\det W|+
+\frac{1}{|\Omega|}\sum_{x\in\Omega}\sum_{i=1}^{K+1}
+\log\left(Y_i(x)(1-Y_i(x))+\epsilon\right).
+\]
+The constrained optimization is written as
+\[
+\mathcal{L}(W,p,\lambda)
+=J_{\mathrm{MCICA}}(W,p)-\lambda\left(\|p\|_2^2-1\right).
+\]
+In Step 2 the important change is not deletion of the baseline. The baseline is rerun under the new activation-aware benchmark, and its objective/metrics are restricted to the brain mask rather than background-dominated voxels.
+
+\subsection{Amortized MCICA: current vs. expanded features}
+The amortized method predicts per-case basis weights using a shared MLP:
+\[
+p_\phi(t)=\mathrm{softmax}\left(f_{\phi}(x_t)/\tau\right).
+\]
+Step 2 reports two variants. \textit{Amortized current} keeps the compact Version 1 feature vector
+\[
+x_t=[\mathrm{down}(v^{corr}_t),\mu_R,\sigma_R].
+\]
+\textit{Amortized expanded} adds reference quantiles, robust statistics, PCA-like reference summaries, multiscale corrupted-volume features, and mask-aware similarity descriptors. The expanded feature design is reported because one hypothesis in \texttt{Improvementv2.md} is that amortized MCICA was limited by poor reference representation rather than by the basis idea itself. At inference, the method forms a transform-space estimate from the top weighted candidates rather than directly hallucinating an image.
+
+\subsection{Flow MCICA}
+Flow MCICA keeps the basis-of-corrected-volumes idea but replaces the linear Infomax scoring family with a per-case invertible flow over voxel-channel vectors. For each voxel sample
+\[
+d_x=[\hat{v}(x), r_1(x), \ldots, r_K(x)]^\top,
+\]
+the flow maps $z=f_\psi(d_x)$ and uses a change-of-variables term:
+\[
+J_{\mathrm{flow}}(p,\psi)
+\approx H(z)+\mathbb{E}_{x\in\Omega}\left[\log\left|\det \frac{\partial f_\psi}{\partial d_x}\right|\right].
+\]
+Objective magnitudes are still not numerically comparable to Baseline MCICA because the Jacobian families differ. The meaningful comparison is therefore image fidelity, transform recovery when saved, activation preservation, variance scatter, and regression leakage.
+
+\subsection{Adaptive Basis MCICA variants}
+The Version 1 adaptive method is retained as \textit{adaptive static}: coarse candidates are scored once, local candidates are sampled around the best centers, and MCICA is optimized on that refined basis. In notation:
+\[
+\Theta_{\mathrm{coarse}}\rightarrow
+\Theta_{\mathrm{top}k}\rightarrow
+\Theta_{\mathrm{refined}}\rightarrow
+B_{\mathrm{refined}}\rightarrow p.
+\]
+Step 2 adds \textit{adaptive iterative}, a closed-loop population search inspired by the cross-entropy method:
+\[
+\mu_{s+1},\Sigma_{s+1}
+\leftarrow
+\mathrm{weighted\_elite}\left(\Theta_s,p_s,J_s\right),\qquad
+\Theta_{s+1}\sim\mathcal{N}(\mu_{s+1},\Sigma_{s+1}).
+\]
+It also adds \textit{adaptive direct refine}, which starts from a basis-derived $\hat{\theta}$ and then applies Powell search to a masked mean-squared-error objective against the mean reference:
+\[
+\mathcal{L}(\theta)=
+\mathrm{MSE}_{\Omega}\!\left(T(\theta)v^{corr}_t,\bar{R}\right).
+\]
+The current implementation does \emph{not} include a separate correlation term or an $\alpha/\beta$ trade-off. \textit{Adaptive hybrid} applies that same direct refinement after iterative adaptive search.
+
+\subsection{FSL MCFLIRT comparator}
+When FSL is enabled, \texttt{mcflirt} receives the \emph{same} activation-containing motion-corrupted series that seeds the MCICA-family methods (saved as a temporary NIfTI for the command line). The implementation does not hand MCFLIRT a ``clean'' phantom: it runs on the corrupted 4D benchmark in the same RAS grid and affine as the synthetic truth pipeline, and loads the corrected volume back with \texttt{nibabel} for identical evaluation code paths. The current wrapper calls
+\[
+\texttt{mcflirt -in <input> -out <output> -cost normcorr -plots -mats}
+\]
+with no explicit \texttt{-refvol}, so MCFLIRT uses its own default reference behaviour.
+
+\paragraph{Interpretation caution.}
+FSL is included as an honest conventional comparator, not a deliberately handicapped foil. Nonetheless, weaker masked SSIM/PSNR versus MCICA-derived outputs does \emph{not} by itself certify that FSL is globally inferior---this benchmark aligns every method against the simulator's $v^{truth}$ trajectory, interpolates aggressively, chooses same-run references for MCICA, and may penalize interpolators tuned for different regimes. Readers should prioritize the diagnostic bundle (motion fidelity versus activation-preservation plots, leakage table, residuals) alongside absolute SSIM deltas.
+
+\subsubsection{Fairness diagnostics (what we checked)}
+\textbf{Spatial alignment.}
+Corrected arrays are stored and loaded in the identical XYZT ordering produced by synthetic construction; masking uses the saved subject brain mask in the simulator space.
+
+\textbf{Reference choice.}
+Unlike MCICA variants that draw from explicit reference ensembles, MCFLIRT defaults to aligning each frame to its middle volume internally; mismatches between that implicit registration target and the benchmark's supervised reference stack can mechanically affect residuals even when rotations are benign.
+
+\textbf{Interpolation.}
+Affine resampling mixes signal between voxels differently than discrete basis mixtures; atlas-free SSIM discrepancies partly reflect spline interpolation choices rather than only motion compensation quality.
+
+\textbf{Recommendation.}
+Treat FSL summaries as directional and pair them with leakage and activation panels; a dedicated orientation-/reference-/interpolation audit belongs on the backlog (see Narrative recommendations).
+
+\subsection{How to read activation-preservation metrics}
+\textbf{Notation.} Let $\Omega$ be the full brain mask, $C\subseteq\Omega$ the true imposed activation cluster, $h(t)$ the known task/HRF regressor, $A(x)$ the true imposed activation spatial map, $\hat{v}_t$ a corrected output frame, and $v^{clean}_t$ the clean BOLD frame before activation injection.
+
+Define the recovered activation component by subtraction:
+\[
+\hat{a}_t(x)=\hat{v}_t(x)-v^{clean}_t(x).
+\]
+The voxelwise GLM is fit to this recovered activation component rather than to the full anatomy:
+\[
+\hat{a}_t(x)=\hat{\beta}_A(x)h(t)+\epsilon_t(x),\qquad
+\beta_A^{true}(x)=A(x).
+\]
+The implementation uses the same saved voxel grid, the same brain mask, and the same cluster mask for true and recovered beta maps; the regressor is centered consistently before fitting the intercept-plus-task design.
+
+\textbf{Whole-brain beta-map correlation.}
+\[
+\rho_\beta \equiv \rho_\Omega=
+\mathrm{corr}_{x\in\Omega}\left(\hat{\beta}_A(x),\beta_A^{true}(x)\right).
+\]
+Beta-map correlation asks whether the \emph{whole-brain spatial pattern} of recovered activation matches the true imposed activation map. It is sensitive not only to recovery inside $C$, but also to noisy or false beta outside the cluster.
+
+\textbf{Cluster mean beta attenuation.}
+\[
+\mathrm{Atten}_C=
+\frac{
+\frac{1}{|C|}\sum_{x\in C}\hat{\beta}_A(x)
+}{
+\frac{1}{|C|}\sum_{x\in C}\beta_A^{true}(x)+\epsilon
+}.
+\]
+Beta attenuation asks whether the \emph{mean activation amplitude inside the true imposed cluster} was preserved. It is intentionally blind to whether the same activation was also spread elsewhere.
+
+\textbf{Supplementary local correlations.}
+\[
+\rho_C=\mathrm{corr}_{x\in C}\big(\hat{\beta}_A,\beta_A^{true}\big),\qquad
+\rho_{C^{\oplus}}=\mathrm{corr}_{x\in(\mathrm{dilate}_2(C)\cap\Omega)}\big(\hat{\beta}_A,\beta_A^{true}\big).
+\]
+These supplementary columns help distinguish a genuinely local recovery problem from the whole-mask sparsity problem that can suppress $\rho_\beta$.
+
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}p{0.15\linewidth}p{0.28\linewidth}cp{0.23\linewidth}@{}}
+\toprule
+Metric & Region used & What it measures & Ideal value & Possible problem\\
+\midrule
+Beta-map correlation $\rho_\beta$ & Whole brain mask $\Omega$ & Spatial agreement between recovered and true activation maps & $1$ & Can be low if false or noisy beta appears outside the cluster\\
+Beta attenuation $\mathrm{Atten}_C$ & True cluster $C$ & Mean amplitude preservation inside the true cluster & $1$ & Can look good even if activation is falsely spread elsewhere\\
+False outside mass & Outside $C$ & Task-like activation outside the true cluster & $0$ or low & Large values suggest motion masquerading as activation\\
+Mean false outside FN$_m$ & Outside $C$ & Mean-normalized outside-cluster absolute beta & $0$ or low & Easier to interpret than summed outside mass when $|\Omega\setminus C| \gg |C|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Why $\mathrm{Atten}_C$ can exceed 1.}
+Values greater than 1 are possible. They mean the recovered mean beta inside the true cluster is larger than the imposed ground-truth beta. This can happen because of over-amplification, task-correlated motion residuals, reference contamination, interpolation or basis-mixing effects, or noise divided by a small true beta amplitude. If $\mathrm{Atten}_C>1$ occurs together with high false activation outside the true cluster, it should \emph{not} be interpreted as superior activation preservation; it is more consistent with amplification of task-like artifact.
+
+\textbf{Dice caveat.}
+Binary Dice still appears in the tables, but it uses asymmetric thresholds and is therefore much cruder than $\rho_\beta$, $\rho_C$, or $\mathrm{Atten}_C$. Treat Dice as a supplementary overlay diagnostic rather than as the primary activation-preservation metric.
+
+\subsection{Activation preservation vs.\ regression leakage}
+\subsubsection{Activation preservation layer}
+For each method we summarize how much injected activation survives after correction: whole/cluster/dilated $\rho$ metrics, Dice (with caveat above), centroid error, fractional mass retained inside $C$, $\mathrm{Atten}_C$, and false-outside mass plus mean-normalized variant. Together they discriminate \emph{activation washing} (low $\mathrm{Atten}_C$), \emph{false task-like leakage} off-cluster (elevated ``false outside''), and \emph{pattern distortion} visible in $\rho$.
+
+\subsubsection{Regression leakage layer}
+Residual motion traces can covary with the known task waveform: a voxel outside the physiological cluster might still appear ``task-explained'' if motion energy follows stimulus timing.
+
+The leakage diagnostics fit voxelwise regressors for task amplitude and motion regressors sampled from simulator metadata, partitioning explained variance into task-, motion-, shared-, task$\mid$motion-, and motion$\mid$task-variance fractions (see Regression Leakage table). Rough guide:
+\textit{(i)} high task-explained variance inside $C$ is expected;
+\textit{(ii)} spike in task-explained variance outside $C$ flags possible false positives;
+\textit{(iii)} large motion-explained residuals after correction point to incomplete motion suppression;
+\textit{(iv)} high shared fractions warn that nuisance and regressors coincide temporally even when amplitude metrics look middling.
+
+\subsection{Oracle beta-map correlation caveat}
+\textbf{Observation.} In an idealized noiseless synthetic benchmark, oracle inverse motion would be expected to deliver beta-map correlation close to 1 together with attenuation near 1. In the current multisubject report, oracle inverse motion has excellent SSIM and beta attenuation near unity, but its whole-mask beta-map correlation remains much lower than expected.
+
+\textbf{Honest hypotheses.}
+\begin{itemize}
+\item \textbf{Interpolation / resampling residue.} Repeated forward and backward warping mixes partial volumes so $\hat{v}-v^\mathrm{clean}$ is not exactly the analytic $A_th(t)$ convolution on the voxel lattice.
+\item \textbf{Whole-brain sparsity.} Most mask voxels have near-zero true $\beta$, so even small structured residuals outside $C$ can strongly deflate whole-mask correlation.
+\item \textbf{Residual real BOLD background structure.} True underlying anatomy and physiological fluctuations survive inside $\hat{v}-v^{clean}$ and may compete with the sparse imposed activation pattern.
+\item \textbf{Task-like residuals outside the activation cluster.} Off-cluster beta leakage can lower $\rho_\beta$ even when in-cluster amplitude is close to correct.
+\item \textbf{Mask / affine / alignment issues.} A small mismatch between the recovered beta map, the true beta map, the brain mask, or the saved cluster mask can disproportionately affect a sparse whole-brain metric.
+\item \textbf{GLM beta-estimation implementation.} Regressor centering, interpolation side effects, or other implementation details can depress $\rho_\beta$ even when motion recovery itself is strong.
+\end{itemize}
+
+\textbf{Caveat.}
+We therefore do \emph{not} claim perfect oracle activation recovery from this report. Oracle inverse confirms the upper bound for motion-parameter recovery and average cluster-amplitude preservation, but the low oracle beta-map correlation indicates that the activation-map metrics still require further sanity checking.
+
+\textbf{Interpretation.}
+If $\rho_\beta$ contradicts benign intuition even for oracle, readers should be cautious about over-interpreting small rank-order differences between weaker practical methods using the whole-mask correlation column alone. Cluster-restricted correlations ($\rho_C$, $\rho_{C^{\oplus}}$), mean-normalized false outside activation, and the standalone sanity suite are the intended audit tools for this discrepancy.
+
+Variance scatter complements GLM overlays by inspecting temporal variance redistribution inside/outside clusters; see per-subject figures at the report end.
+
+\subsection{Activation metric sanity test and implementation diagnostics}
+\textbf{Sanity-suite status.} The lightweight activation-metric sanity suite in \texttt{Code/tests/test\_activation\_metrics\_sanity.py} was run during report regeneration; current status: \textbf{passed}. The detailed machine-readable outputs are written to \texttt{metrics/activation\_metric\_sanity\_summary.json} and \texttt{metrics/activation\_metric\_sanity.log}.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\linewidth}lp{0.10\linewidth}p{0.10\linewidth}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}}
+\toprule
+Case & Status & $\rho_\beta$ & $\mathrm{Atten}_C$ & FN$_m$ & Diagnostic note\\
+\midrule
+\endhead
+no\_motion\_activation\_only & PASS & 1.0000 & 1.000 & 0.000 & passed \\
+known\_motion\_plus\_oracle\_inverse & PASS & 0.9998 & 0.992 & 0.001 & passed \\
+artificial\_washing\_x0.5 & PASS & 1.0000 & 0.500 & 0.000 & passed \\
+artificial\_amplification\_x1.3 & PASS & 1.0000 & 1.300 & 0.000 & passed \\
+artificial\_false\_outside\_activation & PASS & 0.3748 & 1.000 & 0.109 & passed \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Implementation checks.}
+Subjects checked: 1. Same voxel space across checked subjects: True. Cluster within brain mask for all checked subjects: True. NaN beta counts (hat/true): 0/0. GLM input: recovered\_activation\_component. Maximum absolute centered-regressor mean across checks: 0.0000.
+
+\paragraph{Interpretation.}
+If the lightweight sanity suite passes while oracle remains low in the full benchmark, the discrepancy is more likely to reflect benchmark-specific interpolation, sparsity, residual background structure, or masking/alignment sensitivity than a trivial algebraic bug in the metric formulas themselves. If the sanity suite fails, the report should be read diagnostically rather than as a settled activation-preservation ranking.
+
+\section{Main Results}
+\subsection{Visual explanation of synthetic activation and motion benchmark}
+The next figures are deliberately simple and presentation-oriented. Their job is to make the synthetic benchmark visually understandable before the report transitions into denser method tables and scatter plots. They answer four basic questions: what the activation time course looks like in seconds, how that time course changes a small brain region over time, how the clean image becomes activation-containing truth, and how motion corruption further changes that truth.
+
+\paragraph{Synthetic activation definition.}
+This figure defines the known synthetic activation field used in the benchmark for one representative subject. The left panel shows a local HRF-convolved task-block window in seconds rather than frame index; internally the benchmark still uses frame indices, which are converted to seconds by multiplying by the run TR. The marked points $t_0$--$t_4$ are the exact timepoints used for the slice columns on the right. Here $h(t)$ is the scalar activation amplitude over time, while $A_t(x)=h(t)A(x)$ is the spatial activation field at time $t$. Because the regressor is normalized, labels such as $h(t)=0$, $0.4$, and $1.0$ simply mean no activation, partial relative activation amplitude, and peak relative activation amplitude for the imposed field.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/presentation/figureA_synthetic_activation_story.png}}
+\caption{\textbf{Simple visual explanation of the imposed activation.} Left: a local view of the canonical HRF-convolved task regressor $h(t)$ for one representative task block, shown in seconds with selected timepoints $t_0$--$t_4$ marked; grey shading shows the underlying task block. Right: the activation-only field $A_t(x)=h(t)A(x)$ overlaid on the same three axial slices of one representative subject at those timepoints. The yellow contour marks the true activation cluster. The figure shows how the imposed activation starts at baseline, rises, peaks, and then falls.}\label{fig:presentation_activation_story}
+\end{figure}
+
+\paragraph{Activation induction vs motion corruption.}
+This figure visually separates activation induction from motion corruption at one representative peak-activation timepoint. The activation-containing truth differs from the clean image only because of the known synthetic activation, while the corrupted image further differs because of the applied rigid motion. This ordering is deliberate: correction methods should remove motion while preserving the imposed activation.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/presentation/figureB_clean_true_corrupted_story.png}}
+\caption{\textbf{Clean anatomy, activation-only field, activation-containing truth, and motion-corrupted image at one representative peak-activation timepoint.} The same three slices are shown for the clean baseline image $v^{clean}_t$, the activation-only field $A_t(x)$, the activation-containing truth $v^{true}_t=v^{clean}_t+A_t$, and the motion-corrupted image $v^{corr}_t$. This figure separates activation induction from the additional effect of rigid motion corruption.}\label{fig:presentation_clean_true_corrupted_story}
+\end{figure}
+
+\subsection{What the Version 2 Figures Plot}
+\textbf{Reminder.} Figure~\ref{fig:motion_activation_tradeoff} shows the trade-off between motion/anatomical fidelity and spatial activation-map recovery, while Figure~\ref{fig:activation_washing_scatter} shows the trade-off between preserving in-cluster activation amplitude and avoiding false task-like signal outside the true cluster.
+\textbf{Display convention.} All anatomy-, activation-, residual-, and beta-map image panels use the brain-only display mask described above: outside-mask voxels are shown in black and overlays are suppressed outside the brain.
+\begin{itemize}
+\item \textbf{Simple activation-over-time story} (Figure~\ref{fig:presentation_activation_story}): shows one local HRF-convolved task-block window in seconds and the corresponding activation-only field on the same three axial slices over time.
+\item \textbf{Clean / activation / truth / corrupted comparison} (Figure~\ref{fig:presentation_clean_true_corrupted_story}): separates clean anatomy, activation-only effect, activation-containing truth, and motion-corrupted image at one representative peak-activation timepoint using the same subject and slices.
+\item \textbf{Synthetic motion intuition:} translation, rotation, and combined rigid demos before any correction.
+\item \textbf{Residual grid:} $| \hat{v} - v^{true}|$ overlays for low/med/high synthetic motion frames across selected methods.
+\item \textbf{Representative slices:} axial slices with contour of the injected cluster for ocular inspection of activation topography.
+\item \textbf{Activation-overlay panels:} grayscale anatomy with imposed or recovered activation overlays for low-, medium-, and high-motion representative cases.
+\item \textbf{Beta-map panels:} true beta map and recovered beta maps on the same slices and color scale across methods.
+\item \textbf{SSIM / PSNR heatmaps:} masked subject-by-method motion fidelity.
+\item \textbf{Beta-map correlation heatmap:} spatial pattern agreement ($\rho_\beta$).
+\item \textbf{Beta attenuation heatmap:} $\mathrm{Atten}_C$ cluster amplitude ratio (not interchangeable with correlation).
+\item \textbf{Motion fidelity vs activation preservation} (Figure~\ref{fig:motion_activation_tradeoff}): $x$-axis SSIM vs activation-bearing truth; $y$-axis $\rho_\beta$; right is better motion correction, up is better recovered $\hat{\beta}$ morphology; top-right is best trade space; right+low warns of activation-map failure; high+left warns of poor motion correction.
+\item \textbf{Activation washing vs leakage} (Figure~\ref{fig:activation_washing_scatter}): $x$ false-outside mass ratio; $y$ $\mathrm{Atten}_C$ with unity reference line; upper-left is ideal; attenuation $<1$ implies washing, $>1$ amplification; elevated $x$ warns of task-like signal outside $C$.
+\item \textbf{Historical Version~1 vs Step~2 SSIM:} anchor without activation vs current activation-aware stresses.
+\item \textbf{Bar summaries:} global motion SSIM and beta attenuation for quick inspection.
+\item \textbf{Supplementary per-subject variance scatter:} voxelwise temporal-variance trade diagnostic inside vs outside cluster columns by method.
+\end{itemize}
+
+\paragraph{How to read Figure~\ref{fig:motion_activation_tradeoff}.}
+The $x$-axis is masked SSIM versus the activation-containing truth, so moving right means better motion/anatomical fidelity. The $y$-axis is whole-mask beta-map correlation, so moving up means better spatial recovery of the imposed activation map. The top-right corner is the best trade-off region. In the current run, oracle inverse motion is the upper-bound control, and adaptive direct refine plus adaptive hybrid sit closest to the desirable top-right region among practical methods. Baseline MCICA, both amortized variants, flow MCICA, and the corrupted input remain low on beta-map correlation, while FSL should be interpreted cautiously because its SSIM is also relatively low in this benchmark.
+
+\paragraph{How to read Figure~\ref{fig:activation_washing_scatter}.}
+The $x$-axis is false activation outside the true cluster and the $y$-axis is beta attenuation inside the true cluster. The ideal location is upper-left: preserve in-cluster amplitude while minimizing outside-cluster task-like signal. In the current run, oracle is closest to ideal, adaptive direct refine and adaptive hybrid are the strongest practical methods, baseline retains reasonable attenuation but with high false outside activation, amortized current shows attenuation above 1 together with high false outside activation and therefore should be read as amplification/artifact rather than clean preservation, and adaptive iterative looks unstable with both low attenuation and high false outside activation.
+
+\subsection{Motion Metrics}
+\paragraph{Parameter-error note.} Parameter L2 is computed from estimated transforms when each method returns estimated\_params during the run.
+
+\paragraph{Oracle parameter recovery.} Rows labelled \textit{Oracle inverse motion} ingest the simulator's stored inverse rigid parameters and therefore register zero error vs.\ the ground-truth $\delta^{-1}_t$ used to build corrupted frames. Seeing Param L2 $=0$ for oracle while other methods exhibit finite errors corroborates the bookkeeping of synthetic motion quantities; oracle should \emph{not} be inferred to represent achievable clinical accuracies.
+
+\begin{longtable}{lrrrrrr}
+\toprule
+Method & SSIM & $\Delta$SSIM vs Base & PSNR & $\Delta$PSNR vs Base & Param L2 & Runtime (s)\\
+\midrule
+\endhead
+Corrupted input & 0.8482\,$\pm$\,0.0104 & -- & 20.876\,$\pm$\,0.313 & -- & 2.405\,$\pm$\,0.398 & 0.000\,$\pm$\,0.000 \\
+Oracle inverse motion & 0.8105\,$\pm$\,0.0029 & -- & 18.593\,$\pm$\,0.294 & -- & 0.000\,$\pm$\,0.000 & 0.067\,$\pm$\,0.004 \\
+Amortized MCICA (current features) & 0.7992\,$\pm$\,0.0075 & -- & 19.646\,$\pm$\,0.258 & -- & 2.988\,$\pm$\,1.010 & 0.078\,$\pm$\,0.003 \\
+Amortized MCICA (expanded features) & 0.8019\,$\pm$\,0.0210 & -- & 19.984\,$\pm$\,0.636 & -- & 2.662\,$\pm$\,0.472 & 0.219\,$\pm$\,0.008 \\
+Adaptive Basis MCICA (iterative) & 0.7840\,$\pm$\,0.0059 & -- & 18.891\,$\pm$\,0.519 & -- & 3.790\,$\pm$\,0.381 & 1.559\,$\pm$\,0.037 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Activation Preservation Metrics}
+\small
+\textbf{Primary interpretation.} The main activation-preservation claims should be based on $\rho_C$, $\rho_{C^{\oplus}}$, $\mathrm{Atten}_C$, and FN$_m$. Whole-mask $\rho_\beta$ and Dice are retained as supplementary global diagnostics because they are more sensitive to sparse off-cluster effects.
+
+\textbf{Legend.} Columns are:
+$\rho_\beta$ whole-mask correlation over $\Omega$;
+$\rho_C$ correlation restricted to injected cluster $C$;
+$\rho_\oplus$ correlation on the two-neighbourhood dilation of $C$ inside $\Omega$;
+Dice (binary Dice with asymmetric thresholds documented in methodology);
+fractional mass retained;
+$\mathrm{Atten}_C$ attenuation versus injected cluster amplitude;
+delta vs baseline attenuation when baseline row exists;
+false-outside \emph{mass} ratio sums $|\hat\beta|$ outside $C$ vs.\ injected mass;
+FN$_m$ mean-normalizes by voxel counts outside cluster for interpretability.
+
+\noindent\fbox{\begin{minipage}{0.97\linewidth}\textbf{How to read activation panels.}
+Beta-map correlation asks whether the recovered \emph{spatial pattern across the whole brain mask} matches the true imposed activation map. Beta attenuation asks whether the \emph{mean amplitude inside the true cluster} was preserved. These can disagree: a method can keep mean in-cluster amplitude near 1 while still spreading false beta outside the cluster and therefore losing $\rho_\beta$.
+
+High masked SSIM/PSNR denotes image fidelity versus $v^{truth}$.
+$\mathrm{Atten}_C\approx 1$ indicates cluster amplitude fidelity; $<1$ indicates washing or suppression; $>1$ indicates amplification/over-mixing.
+Low false-outside metrics are better; FN$_m$ is often easier to interpret than the summed outside-cluster mass when the outside region contains many more voxels than the cluster.
+\textbf{Strongest narratives} cite agreement across fidelity, spatial beta-map correlation, attenuation near unity, and low false-outsides simultaneously.
+\textbf{Contrast} motion-only leaderboard winners that sacrifice $\rho$ metrics or inflate false-outsides versus balanced methods approaching oracle in Figures~\ref{fig:motion_activation_tradeoff}--\ref{fig:activation_washing_scatter}.
+
+\end{minipage}}
+
+\vspace{0.6em}
+\begin{longtable}{p{2.05cm}rrrrrrrrr}
+\toprule
+Method & $\rho_\beta$ & $\rho_C$ & $\rho_{\oplus}$ & Dice & Ret. & $\mathrm{Atten}_C$ & $\Delta$A & FalseOut & FN$_m$\\
+\midrule
+\endhead
+Corrupted input & 0.0150\,$\pm$\,0.0000 & 0.1369\,$\pm$\,0.0000 & 0.1930\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.773\,$\pm$\,0.000 & 0.773\,$\pm$\,0.000 & -- & 770.102\,$\pm$\,0.000 & 1.909\,$\pm$\,0.000 \\
+Oracle inverse motion & 0.0255\,$\pm$\,0.0000 & 0.9705\,$\pm$\,0.0000 & 0.9844\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 1.000\,$\pm$\,0.000 & 1.000\,$\pm$\,0.000 & -- & 372.601\,$\pm$\,0.000 & 0.923\,$\pm$\,0.000 \\
+Amortized MCICA (current features) & 0.0192\,$\pm$\,0.0000 & 0.1803\,$\pm$\,0.0000 & 0.2583\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.953\,$\pm$\,0.000 & 0.953\,$\pm$\,0.000 & -- & 851.584\,$\pm$\,0.000 & 2.111\,$\pm$\,0.000 \\
+Amortized MCICA (expanded features) & 0.0223\,$\pm$\,0.0000 & 0.1235\,$\pm$\,0.0000 & 0.1918\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 1.332\,$\pm$\,0.000 & 1.332\,$\pm$\,0.000 & -- & 1084.655\,$\pm$\,0.000 & 2.688\,$\pm$\,0.000 \\
+Adaptive Basis MCICA (iterative) & 0.0084\,$\pm$\,0.0000 & 0.0735\,$\pm$\,0.0000 & 0.1077\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.604\,$\pm$\,0.000 & 0.604\,$\pm$\,0.000 & -- & 1133.040\,$\pm$\,0.000 & 2.808\,$\pm$\,0.000 \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\paragraph{Qualitative synthesis (current multisubject run snapshot).}
+\textit{(i)} Oracle inverse motion tracks the kinematic sanity ceiling with strong SSIM/PSNR and cluster attenuation near unity, but its lower-than-expected $\rho_\beta$ is an explicit warning that activation-map metrics still need validation.
+\textit{(ii)} Adaptive direct refine and adaptive hybrid are currently the strongest practical methods because they approach oracle-level SSIM/PSNR while keeping relatively low false outside activation with attenuation near 1.
+\textit{(iii)} Adaptive static improves motion fidelity but remains weaker than the direct/hybrid refinements on the activation-aware benchmark.
+\textit{(iv)} Baseline MCICA is retained as the classical comparator but performs modestly once activation preservation is added to the evaluation.
+\textit{(v)} Amortized expanded improves motion fidelity over the current-feature variant, but activation-map recovery remains limited and both amortized variants stay far below the adaptive refinements in $\rho_\beta$.
+\textit{(vi)} Flow MCICA delivers modest improvements over corrupted input without becoming competitive with adaptive direct/hybrid refinement.
+\textit{(vii)} Adaptive iterative appears unstable or poorly tuned in this run, with low attenuation, poor SSIM, and elevated false outside activation.
+\textit{(viii)} FSL MCFLIRT requires careful fairness and orientation/reference interpretation rather than a verdict based on SSIM alone.
+
+\paragraph{Caveat.}
+This narrative is heuristic and \textbf{does not} replace paired statistical modelling or bootstrap error bars (still deferred work).
+
+\subsection{Main Figures}
+\subsection{Methodology clarification figures}
+These large panels were added for \texttt{Improvementv3.md}: they restate the activation time course in seconds, separate activation induction from motion corruption on the same slices, and visualize oracle residuals next to the known activation field.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/methodology_v3/figure_v3_activation_timecourse_and_slices.png}}
+\caption{\textbf{Improvement v3 activation story (large format).} Full-run normalized task regressor $h(t)$ in seconds with vertical markers for subsampled benchmark frames used as columns. Rows show three axial slices through the cluster with $|A_t|$ overlaid; yellow contour is $C$.}\label{fig:v3_activation_story}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/methodology_v3/figure_v3_clean_true_corrupt_grid.png}}
+\caption{\textbf{Clean, activation-only, true, corrupted, and difference panels.} Peak-$h$ frame; columns are $v^{clean}$, $A_t$, $v^{true}$, $v^{corr}$, $v^{true}-v^{clean}$, and $v^{corr}-v^{true}$.}\label{fig:v3_clean_corrupt_grid}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/methodology_v3/figure_v3_oracle_residual_diagnostic.png}}
+\caption{\textbf{Oracle inverse residual diagnostic.} Clean, $A_t$, truth, corruption, oracle, residuals, recovered activation, and reference $A_t$ on a mid-axial slice; suptitle lists SSIM/MSE and aggregate oracle activation metrics.}\label{fig:v3_oracle_diagnostic}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/figure03_v2_synthetic_motion_intuition.png}}
+\caption{\textbf{Rigid-motion intuition figure.} Each row contrasts clean anatomy, corrupted anatomy, absolute mismatch $|T(v^{clean})-v^{clean}|$, and signed overlay before any MCICA/FSL correction. For visual clarity these panels use the brain-only display mask, so extracranial voxels are rendered black while the geometry remains unchanged.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/figure07_v2_residual_grid.png}}
+\caption{\textbf{Residual diagnostic grid.} True activation-bearing volume is grayscale underlay; colour encodes $| \hat{v} - v^{truth}| $ after correction for curated motion categories (columns are algorithms). All panels are rendered with the brain-only display mask, so residuals are shown only inside brain tissue.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/figure20_v2_representative_slice_comparison.png}}
+\caption{\textbf{Axial anatomical carousel.} Yellow contour marks the implanted cluster; grayscale anatomy is shown brain-only using the display mask so extracranial halo does not distract from motion-correction and activation-preservation comparisons.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/subject_method_ssim_heatmap_v2.png}}
+\caption{\textbf{Subject--method masked SSIM.} Rows index participants, columns index algorithms; brighter cells imply higher similarity to simulator truth inside brain mask $\Omega$. Use to detect outliers rather than microscopic ordering.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/subject_method_psnr_heatmap_v2.png}}
+\caption{\textbf{Subject--method masked PSNR.} Highlights decibel-scale reconstruction energy; orthogonal to leakage diagnostics but complementary for assessing gross fidelity.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/subject_method_activation_corr_heatmap_v2.png}}
+\caption{\textbf{Whole-mask $\rho_\Omega$ correlation of regression betas.} Higher cells indicate voxelwise $\hat{\beta}_A(x)$ morphology closer to implanted $\beta^{true}(x)$; compare with $\rho_C$ columns in Activation table.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/subject_method_beta_attenuation_heatmap_v2.png}}
+\caption{\textbf{Cluster beta attenuation $\mathrm{Atten}_C$.} Values $\approx 1$ preserve mean cluster amplitude; $>1$ amplification; $<1$ washing. May disagree with $\rho_\Omega$ when false $\hat{\beta}$ appears outside cluster.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/motion_activation_tradeoff_scatter.png}}
+\caption{\textbf{Motion fidelity vs activation-map recovery scatter.} $x$ is masked SSIM versus the activation-containing truth $v^{true}$, so moving right means better motion/anatomical fidelity. $y$ is whole-brain beta-map correlation $\rho_\beta$, so moving up means the recovered activation map better matches the true imposed spatial pattern. The desirable region is top-right. High-$x$/low-$y$ methods correct motion but distort the activation map; low-$x$/high-$y$ methods partly preserve activation structure while leaving anatomy poorly corrected; bottom-left is poor on both axes.}\label{fig:motion_activation_tradeoff}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/activation_washing_scatter.png}}
+\caption{\textbf{Activation amplitude preservation vs false outside-cluster activation.} $x$ is false activation outside the true cluster (lower is better) and $y$ is cluster beta attenuation $\mathrm{Atten}_C$ (values near 1 preserve amplitude, below 1 indicate washing, above 1 indicate amplification). The ideal region is upper-left: preserve the true cluster while minimizing task-like activation outside it.}\label{fig:activation_washing_scatter}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/v1_v2_ssim_comparison.png}}
+\caption{\textbf{Version~1 vs Step~2 SSIM juxtaposition.} Grey bars recount historical inactive-benchmark scores; teal bars denote current activation-bearing simulation--not intended for apples-to-pears superiority claims absent matched noise models.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/motion_ssim_summary.png}}
+\caption{\textbf{Mean masked SSIM by method.} Higher SSIM indicates better agreement with the activation-containing ground truth inside the brain mask.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/report_summary/activation_beta_attenuation_summary.png}}
+\caption{\textbf{Mean beta attenuation inside the true activation cluster by method.} Values near 1 indicate preserved activation amplitude; values below 1 indicate washing; values above 1 indicate amplification.}
+\end{figure}
+
+\subsection{Imposed activation and recovered activation maps across methods}
+These subject-case panels answer the most direct visual question in the benchmark: where was activation imposed, and how much of it does each correction method keep? Representative cases were chosen from high-activation time points and span low-, medium-, and high-motion settings. Current panels: sub-xp101 tp082 (low motion, h=0.92, L2=2.95); sub-xp101 tp082 (medium motion, h=0.92, L2=2.95); sub-xp101 tp082 (high motion, h=0.92, L2=2.95). Within each panel the yellow contour is the true cluster $C$; color intensity inside the contour should resemble the imposed activation, fading indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/activation_visualization/imposed_vs_recovered_subject_sub-xp101_tp082_high_motion.png}}
+\caption{\textbf{Imposed activation and recovered activation maps across methods.} Grayscale shows anatomy; the color overlay shows the imposed activation $A_t$ or recovered activation component $\hat a_t=\hat v_t-v^{clean}_t$ using a shared color scale across methods; all panels are rendered with the brain-only display mask and the yellow contour is the true imposed activation cluster $C$. Good preservation appears as strong overlap and similar intensity inside the contour. Reduced color inside the contour indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation. (imposed vs recovered subject sub-xp101 tp082 high motion)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/activation_visualization/imposed_vs_recovered_subject_sub-xp101_tp082_low_motion.png}}
+\caption{\textbf{Imposed activation and recovered activation maps across methods.} Grayscale shows anatomy; the color overlay shows the imposed activation $A_t$ or recovered activation component $\hat a_t=\hat v_t-v^{clean}_t$ using a shared color scale across methods; all panels are rendered with the brain-only display mask and the yellow contour is the true imposed activation cluster $C$. Good preservation appears as strong overlap and similar intensity inside the contour. Reduced color inside the contour indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation. (imposed vs recovered subject sub-xp101 tp082 low motion)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/activation_visualization/imposed_vs_recovered_subject_sub-xp101_tp082_medium_motion.png}}
+\caption{\textbf{Imposed activation and recovered activation maps across methods.} Grayscale shows anatomy; the color overlay shows the imposed activation $A_t$ or recovered activation component $\hat a_t=\hat v_t-v^{clean}_t$ using a shared color scale across methods; all panels are rendered with the brain-only display mask and the yellow contour is the true imposed activation cluster $C$. Good preservation appears as strong overlap and similar intensity inside the contour. Reduced color inside the contour indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation. (imposed vs recovered subject sub-xp101 tp082 medium motion)}
+\end{figure}
+
+\subsection{True beta map vs. recovered beta maps}
+These panels visualize the beta maps used for the activation-preservation metrics. They make the distinction between whole-mask beta-map correlation and cluster-only attenuation concrete: a method can preserve average amplitude inside $C$ yet still lose $\rho_\beta$ if it spreads task-like beta elsewhere in the mask.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/beta_map_visualization/beta_maps_subject_sub-xp101_tp082_high_motion.png}}
+\caption{\textbf{True and recovered beta maps across methods.} These panels visualize the voxelwise beta maps used for the activation-preservation metrics. The grayscale underlay is brain-only using the display mask. A good method should recover beta inside the true cluster while minimizing beta outside the cluster. Whole-mask beta-map correlation is therefore sensitive both to in-cluster recovery and to false outside-cluster beta. (beta maps subject sub-xp101 tp082 high motion)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/beta_map_visualization/beta_maps_subject_sub-xp101_tp082_low_motion.png}}
+\caption{\textbf{True and recovered beta maps across methods.} These panels visualize the voxelwise beta maps used for the activation-preservation metrics. The grayscale underlay is brain-only using the display mask. A good method should recover beta inside the true cluster while minimizing beta outside the cluster. Whole-mask beta-map correlation is therefore sensitive both to in-cluster recovery and to false outside-cluster beta. (beta maps subject sub-xp101 tp082 low motion)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/beta_map_visualization/beta_maps_subject_sub-xp101_tp082_medium_motion.png}}
+\caption{\textbf{True and recovered beta maps across methods.} These panels visualize the voxelwise beta maps used for the activation-preservation metrics. The grayscale underlay is brain-only using the display mask. A good method should recover beta inside the true cluster while minimizing beta outside the cluster. Whole-mask beta-map correlation is therefore sensitive both to in-cluster recovery and to false outside-cluster beta. (beta maps subject sub-xp101 tp082 medium motion)}
+\end{figure}
+
+\subsection{Current interpretation of results}
+\begin{itemize}
+\item Oracle inverse confirms the expected upper bound for motion recovery and average cluster-amplitude preservation, but its low beta-map correlation means the activation-map metrics still need further validation.
+\item Adaptive direct refine and adaptive hybrid are currently the strongest practical methods because they approach oracle-level SSIM/PSNR and maintain relatively low false outside activation with beta attenuation near 1.
+\item Adaptive static improves motion fidelity but is weaker than direct/hybrid refinement under the activation-aware benchmark.
+\item Baseline MCICA is retained as the classical comparator but performs modestly once activation preservation is evaluated explicitly.
+\item Amortized expanded improves motion fidelity over amortized current features, but activation-map recovery remains limited.
+\item Flow MCICA gives modest improvements but is not yet competitive with adaptive direct/hybrid refinement.
+\item Adaptive iterative appears unstable or poorly tuned in this run.
+\item FSL MCFLIRT requires careful interpretation together with fairness, orientation, reference, and interpolation caveats.
+\end{itemize}
+
+\subsection{Limitations and backlog}
+\textbf{Interpretation.}
+The Step~2 sandbox is scientifically informative but deliberately \textit{pre-publication-grade}.
+Oracle inconsistencies in $\rho_\Omega$ are treated as actionable measurement-debt prompting regression sanity suites and dilated correlations.
+\textbf{Recommendation checklist (next milestones).}
+\textit{(1)} Lightweight synthetic activation harness (automatically exercised in \texttt{Code/tests/test\_activation\_metrics\_sanity.py}).
+\textit{(2)} Alternate reference sweep (clean vs contaminated references).
+\textit{(3)} Activation amplitude ROC curves for threshold-free sensitivity analyses.
+\textit{(4)} Subject-level bootstrap / paired testing for leaderboard claims.
+\textit{(5)} Alternative Dice formulations (quantile Dice, constrained thresholds).
+\textit{(6)} Runtime parity studies for adaptive families.
+\textit{(7)} FSL orientation \& interpolation audit as outlined above.
+\textbf{Operational promise.}
+\textbf{Deliverable tracking:} regenerate metrics CSV by running \texttt{rebuild\_v2\_report.py} whenever activation columns evolve; rerun \texttt{latexmk}/\_write\_report for PDF artefacts.
+
+\section{Supplementary Diagnostics}
+\subsection{Regression Leakage}
+\begin{longtable}{llrrrrr}
+\toprule
+Method & Region & $R^2_{task}$ & $R^2_{motion}$ & Task given motion & Motion given task & Leakage GLM beta ratio\\
+\midrule
+\endhead
+Adaptive Basis MCICA (iterative) & brain & 0.7044\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.2956\,$\pm$\,0.0000 & 0.174\,$\pm$\,0.000 \\
+Adaptive Basis MCICA (iterative) & cluster & 0.7172\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.2828\,$\pm$\,0.0000 & 1.091\,$\pm$\,0.000 \\
+Amortized MCICA (current features) & brain & 0.3578\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.6422\,$\pm$\,0.0000 & 0.217\,$\pm$\,0.000 \\
+Amortized MCICA (current features) & cluster & 0.5132\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.4868\,$\pm$\,0.0000 & 1.440\,$\pm$\,0.000 \\
+Amortized MCICA (expanded features) & brain & 0.6779\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.3221\,$\pm$\,0.0000 & 0.182\,$\pm$\,0.000 \\
+Amortized MCICA (expanded features) & cluster & 0.5928\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.4072\,$\pm$\,0.0000 & 1.819\,$\pm$\,0.000 \\
+Corrupted input & brain & 0.7141\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.2859\,$\pm$\,0.0000 & 0.118\,$\pm$\,0.000 \\
+Corrupted input & cluster & 0.6693\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.3307\,$\pm$\,0.0000 & 1.260\,$\pm$\,0.000 \\
+Oracle inverse motion & brain & 0.7785\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.2215\,$\pm$\,0.0000 & 0.153\,$\pm$\,0.000 \\
+Oracle inverse motion & cluster & 0.9892\,$\pm$\,0.0000 & 1.0000\,$\pm$\,0.0000 & 0.0000\,$\pm$\,0.0000 & 0.0108\,$\pm$\,0.0000 & 1.487\,$\pm$\,0.000 \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Column note.}
+The ``Leakage GLM beta ratio'' column is a regression-based ratio from the leakage diagnostic and is \textbf{not} the same quantity as $\mathrm{Atten}_C$ from the activation-preservation table.
+
+\subsection{Variance Scatter}
+\begin{longtable}{lrrrr}
+\toprule
+Method & Median reduction & Inside-cluster reduction & Outside-cluster reduction & Pct below identity\\
+\midrule
+\endhead
+Adaptive Basis MCICA (iterative) & -1.191\,$\pm$\,0.000 & -0.725\,$\pm$\,0.000 & -1.192\,$\pm$\,0.000 & 0.172\,$\pm$\,0.000 \\
+Amortized MCICA (current features) & -2.313\,$\pm$\,0.000 & -0.470\,$\pm$\,0.000 & -2.319\,$\pm$\,0.000 & 0.237\,$\pm$\,0.000 \\
+Amortized MCICA (expanded features) & -1.018\,$\pm$\,0.000 & -1.110\,$\pm$\,0.000 & -1.018\,$\pm$\,0.000 & 0.257\,$\pm$\,0.000 \\
+Corrupted input & 0.000\,$\pm$\,0.000 & 0.000\,$\pm$\,0.000 & 0.000\,$\pm$\,0.000 & 0.000\,$\pm$\,0.000 \\
+Oracle inverse motion & 0.787\,$\pm$\,0.000 & -0.153\,$\pm$\,0.000 & 0.788\,$\pm$\,0.000 & 0.776\,$\pm$\,0.000 \\
+\bottomrule
+\end{longtable}
+
+\paragraph{What these plots show.}
+The variance-scatter summaries complement the GLM-based activation metrics by asking where temporal variance is being removed. A good method should reduce variance outside the activation cluster without aggressively collapsing the cluster itself. In the current run, oracle and adaptive direct/hybrid methods move most voxels below the identity line while preserving a more plausible inside-cluster cloud, whereas adaptive iterative often leaves voxels near or above identity and therefore looks unstable.
+
+\subsection{Supplementary Figures}
+\subsection{Supplementary activation overlays for additional methods}
+These panels retain the same representative subject-cases and brain-only display mask as the main report, but show the additional amortized, flow, and adaptive-iterative variants on larger cropped slices for easier side-by-side comparison.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/activation_visualization/imposed_vs_recovered_subject_sub-xp101_tp082_high_motion_supplementary.png}}
+\caption{\textbf{Supplementary imposed and recovered activation maps across additional methods.} Grayscale shows anatomy; the color overlay shows the imposed activation $A_t$ or recovered activation component $\hat a_t=\hat v_t-v^{clean}_t$ using a shared color scale across methods; all panels are rendered with the brain-only display mask and the yellow contour is the true imposed activation cluster $C$. Good preservation appears as strong overlap and similar intensity inside the contour. Reduced color inside the contour indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation. (imposed vs recovered subject sub-xp101 tp082 high motion supplementary)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/activation_visualization/imposed_vs_recovered_subject_sub-xp101_tp082_low_motion_supplementary.png}}
+\caption{\textbf{Supplementary imposed and recovered activation maps across additional methods.} Grayscale shows anatomy; the color overlay shows the imposed activation $A_t$ or recovered activation component $\hat a_t=\hat v_t-v^{clean}_t$ using a shared color scale across methods; all panels are rendered with the brain-only display mask and the yellow contour is the true imposed activation cluster $C$. Good preservation appears as strong overlap and similar intensity inside the contour. Reduced color inside the contour indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation. (imposed vs recovered subject sub-xp101 tp082 low motion supplementary)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/activation_visualization/imposed_vs_recovered_subject_sub-xp101_tp082_medium_motion_supplementary.png}}
+\caption{\textbf{Supplementary imposed and recovered activation maps across additional methods.} Grayscale shows anatomy; the color overlay shows the imposed activation $A_t$ or recovered activation component $\hat a_t=\hat v_t-v^{clean}_t$ using a shared color scale across methods; all panels are rendered with the brain-only display mask and the yellow contour is the true imposed activation cluster $C$. Good preservation appears as strong overlap and similar intensity inside the contour. Reduced color inside the contour indicates washing, displaced peaks indicate shifting, and colored signal outside the contour indicates motion masquerading as activation. (imposed vs recovered subject sub-xp101 tp082 medium motion supplementary)}
+\end{figure}
+
+\subsection{Supplementary beta-map panels for additional methods}
+These supplementary beta-map panels show the same slices as the main report for the additional amortized, flow, and adaptive-iterative methods, again using the stricter brain-only display mask for visualization.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/beta_map_visualization/beta_maps_subject_sub-xp101_tp082_high_motion_supplementary.png}}
+\caption{\textbf{Supplementary true and recovered beta maps across additional methods.} These panels visualize the voxelwise beta maps used for the activation-preservation metrics. The grayscale underlay is brain-only using the display mask. A good method should recover beta inside the true cluster while minimizing beta outside the cluster. Whole-mask beta-map correlation is therefore sensitive both to in-cluster recovery and to false outside-cluster beta. (beta maps subject sub-xp101 tp082 high motion supplementary)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/beta_map_visualization/beta_maps_subject_sub-xp101_tp082_low_motion_supplementary.png}}
+\caption{\textbf{Supplementary true and recovered beta maps across additional methods.} These panels visualize the voxelwise beta maps used for the activation-preservation metrics. The grayscale underlay is brain-only using the display mask. A good method should recover beta inside the true cluster while minimizing beta outside the cluster. Whole-mask beta-map correlation is therefore sensitive both to in-cluster recovery and to false outside-cluster beta. (beta maps subject sub-xp101 tp082 low motion supplementary)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/beta_map_visualization/beta_maps_subject_sub-xp101_tp082_medium_motion_supplementary.png}}
+\caption{\textbf{Supplementary true and recovered beta maps across additional methods.} These panels visualize the voxelwise beta maps used for the activation-preservation metrics. The grayscale underlay is brain-only using the display mask. A good method should recover beta inside the true cluster while minimizing beta outside the cluster. Whole-mask beta-map correlation is therefore sensitive both to in-cluster recovery and to false outside-cluster beta. (beta maps subject sub-xp101 tp082 medium motion supplementary)}
+\end{figure}
+
+\subsection{Per-subject variance scatter inside vs.\ outside activation}
+Each plot is \emph{subject-specific}: voxelwise temporal variance of the corrupted versus corrected volumes (stratified sample of masked voxels). Colors distinguish voxels inside versus outside the known synthetic activation cluster (see legend); panels correspond to correction methods in a larger multi-row layout. The identity line marks unchanged temporal variance. In the current run, oracle and the adaptive direct/hybrid refinements push most points below identity, whereas adaptive iterative remains visibly unstable with many voxels at or above the identity line.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/variance_scatter/sub-xp101_variance_case_study.png}}
+\caption{Readable variance case study for sub-xp101. The top row shows the full variance scatter and an inside-cluster zoom for a representative method; the bottom row summarizes variance-reduction distributions and median inside/outside reductions by method.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/variance_scatter/sub-xp101_variance_scatter.png}}
+\caption{Per-subject temporal-variance scatter for sub-xp101. Each panel compares corrupted versus corrected voxelwise temporal variance inside and outside the true activation cluster. Points below the identity line indicate variance reduction. The larger multi-row layout is intended for direct method-by-method inspection rather than thumbnail viewing.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/variance_scatter/sub-xp101_variance_scatter_outside_cluster.png}}
+\caption{Outside-cluster temporal variance for sub-xp101: corrupted ($x$) versus corrected ($y$) across methods Voxel subset matches highest corrupted-variance selections outside true cluster $C$; identity line denotes equal variance.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/variance_scatter/sub-xp101_variance_scatter_outside_corrected_vs_clean.png}}
+\caption{Outside-cluster temporal variance for sub-xp101: clean baseline ($x$) fixed to 0--5000 versus corrected ($y$, auto-scale). Voxels beyond the clamp are hidden; plotted points omit marginal outliers (percentile trims before and inside the clamp). Corrected-axis span uses the bulk of retained $y$-values rather than extremes.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/variance_scatter/sub-xp101_variance_scatter_outside_corrupted_vs_clean.png}}
+\caption{Outside-cluster temporal variance for sub-xp101: clean baseline ($x$) versus corrupted ($y$). Points above the identity line highlight voxels whose temporal variability increases under rigid motion corruption outside $C$.}
+\end{figure}
+
+\subsection{Mask diagnostics}
+These QC figures compare the benchmark analysis mask with the stricter visualization-only display mask used for the report image panels. They are included so readers can verify that brain-only rendering removes extracranial halo without changing the metric mask.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/mask_diagnostics/sub-xp101_mask.png}}
+\caption{\textbf{Mask diagnostic and display-mask preview.} The left panel shows the analysis brain mask contour on a brain-only reference view; the right panel shows the stricter visualization-only display mask used for report image panels to suppress extracranial boundary voxels. (sub-xp101 mask)}
+\end{figure}
+
+\subsection{Adaptive iterative ancestry diagnostics}
+These QC panels summarize how the adaptive-iterative search evolves across candidate generations. They are supplementary diagnostics rather than primary benchmark figures and are used to judge whether the search stabilizes or drifts.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/adaptive_iterative_diagnostics/sub-xp101_case000_ancestry.png}}
+\caption{Adaptive iterative ancestry diagnostic for sub-xp101 (case000). The panel shows candidate evolution across search iterations and is used to assess whether the adaptive search converges smoothly or becomes unstable.}
+\end{figure}
+
+
+\section{Expanded Comparisons}
+These additional diagnostics are post hoc analyses on the already-saved Step~2 outputs and keep the original method-comparison results intact. They follow the thesis-grounded evaluation chain requested in \texttt{ImprovementV4}: mutual-information stability, interpolation-floor MAE, voxel-to-voxel FC cleaning, distance-dependent FC, subject-level QC, runtime--quality trade-offs, bootstrap uncertainty, and a combined ranking table. The most important new visual is the FC distribution overlay in Figure~\ref{fig:expanded_fc_overlay}, which directly tests whether a method removes motion-inflated short-distance correlations without inventing broad FC structure.
+
+\paragraph{Run status.} Completed sections: 11. Skipped: 7. Convergence properties	SKIPPED	0.000s	Convergence logs not found — re-run with save\_obj\_log=True.. Errors: 8. Subject-level QC	ERROR	0.034s	ValueError: `dataset` input should have multiple elements.; 11. Signed residual maps	ERROR	0.023s	IndexError: index 1 is out of bounds for axis 0 with size 1. 
+
+\paragraph{Reading guide.} For activation-aware interpretation, prioritize cluster-local quantities such as $\rho_C$, Atten$_C$, and FN$_m$; for residual motion and interpolation behaviour, compare the MAE floor figure, FC overlays, and the signed residual maps. Runtime-quality Pareto plots and the bootstrap ellipses are intended to preserve the existing headline comparison while making trade-offs and uncertainty explicit.
+
+\begin{longtable}{lrrrrrrr}
+\toprule
+Method & SSIM & $\rho_C$ & Atten$_C$ & FN$_m$ & |FC mean| & Runtime (s) & Mean rank\\
+\midrule
+\endhead
+Oracle inverse motion & 0.810 & 0.971 & 1.000 & 0.923 & 0.492 & 0.067 & 2.00 \\
+Corrupted input & 0.848 & 0.137 & 0.773 & 1.909 & 0.065 & 0.000 & 2.60 \\
+Amortized MCICA (current features) & 0.799 & 0.180 & 0.953 & 2.111 & 0.036 & 0.078 & 2.80 \\
+Amortized MCICA (expanded features) & 0.802 & 0.123 & 1.332 & 2.688 & 0.036 & 0.219 & 3.40 \\
+Adaptive Basis MCICA (iterative) & 0.784 & 0.074 & 0.604 & 2.808 & 0.032 & 1.559 & 4.20 \\
+Baseline MCICA & -- & -- & -- & -- & -- & -- & -- \\
+Flow MCICA & -- & -- & -- & -- & -- & -- & -- \\
+Adaptive Basis MCICA (static) & -- & -- & -- & -- & -- & -- & -- \\
+Adaptive Basis MCICA (direct refine) & -- & -- & -- & -- & -- & -- & -- \\
+Adaptive Basis MCICA (hybrid) & -- & -- & -- & -- & -- & -- & -- \\
+FSL MCFLIRT & -- & -- & -- & -- & -- & -- & -- \\
+FSL MCFLIRT refmean & -- & -- & -- & -- & -- & -- & -- \\
+FSL MCFLIRT refmean+sinc & -- & -- & -- & -- & -- & -- & -- \\
+Adaptive Direct Refine V2 NCC & -- & -- & -- & -- & -- & -- & -- \\
+Adaptive Direct Refine V2 MI & -- & -- & -- & -- & -- & -- & -- \\
+Adaptive Direct Refine V2 activation-aware diagnostic & -- & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/expanded/fig_fc_all_methods_overlay.png}}
+\caption{\textbf{Primary thesis-style FC comparison figure.} Each panel compares the corrupted voxel-pair waterfall cloud and FC-density curve with one corrected method on the same representative subject. Good cleaning narrows the FC distribution and suppresses inflated short-distance correlations toward $r=0$ without inventing long-distance structure.}\label{fig:expanded_fc_overlay}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig_fc_group_level.png}}
+\caption{\textbf{Group-level FC distribution.} KDE curves pool sampled voxel-pair correlations across subjects for each method. Narrower distributions with means closer to zero indicate less motion-inflated functional connectivity.}\label{fig:expanded_fc_group}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig_mae_aggregate_bar.png}}
+\caption{\textbf{MAE vs interpolation floor.} Bars summarize per-method masked MAE against the activation-bearing truth, while dashed references show the corrupted-input mean and the oracle interpolation floor.}\label{fig:expanded_mae_bar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{\detokenize{figures/expanded/fig_motion_stratified.png}}
+\caption{\textbf{Motion-severity stratified benchmark metrics.} Each panel groups frames into low, medium, and high motion bins and reports how motion fidelity and activation preservation evolve with severity.}\label{fig:expanded_motion_bins}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig_pareto_ssim_runtime.png}}
+\caption{\textbf{Runtime--SSIM Pareto scatter.} Points on the Pareto frontier offer the best observed trade-off between post hoc runtime and masked SSIM.}\label{fig:expanded_pareto_ssim}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig_pareto_rhoC_runtime.png}}
+\caption{\textbf{Runtime--$\rho_C$ Pareto scatter.} This view emphasizes activation preservation in the true cluster rather than whole-image fidelity.}\label{fig:expanded_pareto_rhoC}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig13b_ssim_vs_rhoC_bootstrap.png}}
+\caption{\textbf{Bootstrap SSIM vs $\rho_C$ scatter.} Subject-bootstrap confidence ellipses replace the earlier whole-mask-$\rho_\beta$ emphasis and show uncertainty in the motion-vs-activation trade-off.}\label{fig:expanded_bootstrap_ssim_rhoC}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig14b_washing_leakage_bootstrap.png}}
+\caption{\textbf{Bootstrap washing vs leakage scatter.} Subject-bootstrap ellipses compare attenuation inside the true cluster with false outside-cluster activation.}\label{fig:expanded_bootstrap_washing}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\detokenize{figures/expanded/fig_multicriteria_ranking.png}}
+\caption{\textbf{Multi-criteria ranking heatmap.} Lower ranks are better; the final column averages the rank positions across fidelity, activation preservation, and FC-cleaning criteria.}\label{fig:expanded_ranking}
+\end{figure}
+
+\paragraph{Supplementary expanded outputs.} Per-subject MI traces, MAE traces, FC panels, distance-binned FC curves, and cross-correlation traces are written to \texttt{figures/expanded/*} and their matching CSVs are written to \texttt{metrics/expanded/*}. They are generated for all completed subjects even when only the highest-signal aggregate figures are inlined here.
+
+
+\section{Thesis-Grounded Feasibility and Stability Evaluation}
+ImprovementV6 outputs were not found when this report was rebuilt. Run \texttt{Code/improvement\_v6.py} and rebuild the report to populate this section.
+
+\subsection{Supplementary Methodology and Liao-Style Feasibility Checks}
+\paragraph{Brain mask restriction.}
+All primary image metrics are computed inside $\Omega$. This prevents background padding and interpolation halos from dominating the comparison. The mask diagnostics included in the figure manifest show the temporal/reference mean slice, mask overlay, and voxel count for each completed subject.
+
+\paragraph{Motion correction vs. signal preservation.}
+The Step 2 design follows the feasibility logic of the original MCICA work but adapts it to modern fMRI concerns. A correction method should reduce motion-related variability and increase registration quality, but it should not erase the known activation component. The scatter plots therefore show both a motion-fidelity axis and an activation-preservation axis.
+
+\paragraph{Reference contamination and honest limitations.}
+The current core run uses same-run references, so references may contain task-locked activation. That is intentional for the first stress test, because real fMRI references are rarely perfectly activation-free. A clean-baseline reference sweep, activation-amplitude ROC, bootstrap confidence intervals, APP/two-stream MCICA, and consensus/fixed-budget ablations remain listed as deferred extensions in the audit table.
+
+\subsection{Implementation Audit Against Improvementv2.md}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}}
+\toprule
+Area & Status & Evidence\\
+\midrule
+\endhead
+Copy v1 code and reference artifacts & done & Step 2/Code and Step 2/reference\_v1 are populated. \\
+Brain-mask restriction & done & brain\_mask.py creates masks; metrics/objective calls consume mask indices; masks saved as NIfTI with diagnostics. \\
+Full-brain objective mode & done & Default config uses objective\_voxel\_mode=full\_brain\_mask; debug intentionally uses a bounded subset for smoke testing. \\
+Synthetic activation ground truth & done & synthetic\_activation.py builds A\_spatial, h(t), A\_4d, true\_4d, corrupted\_4d, motion/inverse params and saves them. \\
+Activation preservation metrics & done & activation\_metrics.py and activation\_mass\_metrics.py report map correlation, Dice, centroid, beta attenuation, false outside-cluster activation, mass/centroid trajectory. \\
+Frequency-domain task-power preservation & partial & Not yet a separate PSD CSV/figure; activation GLM and temporal correlation are implemented. \\
+Activation-amplitude ROC & deferred & Listed in Improvementv2 as a sweep; not part of current debug/full core run. \\
+Variance scatter inside/outside activation & done & variance\_scatter\_analysis.py writes inside/outside-cluster variance reduction CSVs and figures. \\
+FSL MCFLIRT comparison & available & fsl\_integration.py runs mcflirt when enabled; launcher loads fsl/6.0.7.20 and fails early if missing. \\
+Regression leakage / GLM variance partitioning & done & regression\_leakage\_analysis.py implements NumPy GLM R2/task-motion partitioning without statsmodels. \\
+Compositional nuisance regression (CNR) & deferred & Creative extension in Improvementv2; not implemented in this core v2 pass. \\
+Basis/source interpretability & partial & Top-k weights, transforms, distance to true inverse, effective basis count, and adaptive ancestry are saved; decomposition images/trust maps are not yet generated. \\
+Adaptive static/iterative/direct/hybrid & done & adaptive\_static, adaptive\_iterative, adaptive\_direct\_refine, and adaptive\_hybrid methods are runnable. \\
+Expanded amortized features & done & amortized\_feature\_extraction.py builds expanded reference features; current and expanded amortized variants are reported. \\
+Held-out activation generalisation & partial & Current/expanded amortized variants are separated; explicit held-out no-activation vs activation KL test is not yet implemented. \\
+Reference-contamination test & deferred & Same-run activated references are used; clean-baseline reference mode sweep is not yet implemented. \\
+Bootstrap CIs & deferred & Mean/std summaries are generated; bootstrap confidence intervals are not yet implemented. \\
+Consensus and fixed-budget runtime parity & deferred & Improvementv2 marks these as creative ablations; not implemented in core v2. \\
+Quality-control tests & done & Code/tests/test\_step2\_v2\_core.py covers masks, activation, transforms, objectives, features, adaptive/refine, GLM, and FSL detection; Code/tests/test\_activation\_metrics\_sanity.py exercises activation metric identities on synthetic volumes. \\
+Dedicated Step 2/Report LaTeX/PDF & done & Each run writes latest and timestamped LaTeX/PDF files into Step 2/Report. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Outputs Written}
+\begin{itemize}
+\item \texttt{configs/config\_resolved.json}
+\item \texttt{masks/*.nii.gz}
+\item \texttt{activation\_ground\_truth/*.nii.gz} and JSON sidecars
+\item \texttt{corrected\_outputs/*.nii.gz}
+\item \texttt{metrics/case\_metrics.csv}, \texttt{global\_summary.csv}, \texttt{activation\_preservation\_summary.csv}
+\item \texttt{metrics/activation\_metric\_diagnostics.csv}, \texttt{activation\_metric\_sanity\_summary.json}, \texttt{activation\_metric\_sanity.log}
+\item \texttt{metrics/fsl\_regression\_leakage\_summary.csv}, \texttt{variance\_scatter\_summary.csv}, \texttt{basis\_interpretability\_summary.csv}
+\item \texttt{metrics/expanded/*.csv}, \texttt{metrics/expanded/multicriteria\_ranking\_table.tex}, \texttt{metrics/expanded/expanded\_comparisons\_log.txt}
+\item \texttt{metrics/expanded/*\_v6.csv}, \texttt{metrics/expanded/improvement\_v6\_summary.md}, and \texttt{IMPROVEMENTV6\_AUDIT.md}
+\item \texttt{figures/presentation}, \texttt{mask\_diagnostics}, \texttt{variance\_scatter}, \texttt{activation\_visualization}, \texttt{beta\_map\_visualization}, \texttt{adaptive\_iterative\_diagnostics}, and \texttt{basis\_interpretability}
+\item \texttt{figures/expanded/*\_v6.png} plus Adaptive Direct Refine V2 and FSL fairness figures
+\item \texttt{figures/expanded} including FC overlays, MAE/floor summaries, motion-stratified plots, bootstrap scatters, Pareto plots, and ranking heatmap
+\end{itemize}
+
+\section{Limitations and Honest Caveats}
+The core v2 implementation covers the main brain-mask, activation-aware, adaptive, FSL, leakage, and reporting requirements. Some creative extensions in \texttt{Improvementv2.md} are recorded as deferred or partial in the audit table: activation-amplitude ROC, CNR, trust maps, APP, two-stream decomposition, clean-baseline reference sweeps, bootstrap CIs, consensus voting, and fixed-runtime parity.
+
+\paragraph{Risk register.}
+\textbf{(R1)} Metrics such as Dice and sparse whole-brain $\rho_\Omega$ inflate false alarms without companion diagnostics (\texttt{FN}$_m$, cluster-local correlations).\textbf{(R2)} Same-run references contain plausible task residuals that leak into regressors.\textbf{(R3)} Summaries quoting mean$\pm$std across subjects summarise dispersion but conceal subject-level crossings without inferential modelling.\textbf{(R4)} Oracle regression anomalies remain an explicit warning flare until reproducible high-rho behaviour is asserted on minimalist synthetic canvases.
+
+
+\section{Conclusions}
+\begin{itemize}
+\item Baseline MCICA is now explicitly retained as the non-resampling/classical comparator in the Step 2 report.
+\item The new methods are reported as additions to the Version 1 benchmark, not replacements for it.
+\item Motion fidelity, activation preservation, variance scatter, and regression leakage are shown as separate axes so that activation washing and motion masquerading are visible.
+\item Any incomplete or rebuilt run is labelled in the run-status note rather than silently mixed with stale debug aggregates.
+\end{itemize}
+
+\end{document}

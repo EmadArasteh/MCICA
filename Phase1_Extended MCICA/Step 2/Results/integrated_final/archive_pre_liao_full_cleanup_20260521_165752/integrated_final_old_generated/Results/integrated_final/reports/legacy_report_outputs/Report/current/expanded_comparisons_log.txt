@@ -1,0 +1,16 @@
+1. MI over time	DONE	41.636s
+2. Mean pairwise MI	DONE	93.045s
+3. Mean absolute displacement warnings	DONE	0.000s	sub-xp101: estimated params missing for adaptive_direct_refine_v2_activation_aware; sub-xp101: estimated params missing for adaptive_direct_refine_v2_mi; sub-xp101: estimated params missing for adaptive_direct_refine_v2_ncc; sub-xp101: estimated params missing for fsl_mcflirt_refmean; sub-xp101: estimated params missing for fsl_mcflirt_refmean_sinc; sub-xp102: estimated params missing for adaptive_direct_refine_v2_activation_aware; sub-xp102: estimated params missing for adaptive_direct_refine_v2_mi; sub-xp102: estimated params missing for adaptive_direct_refine_v2_ncc; sub-xp102: estimated params missing for fsl_mcflirt_refmean; sub-xp102: estimated params missing for fsl_mcflirt_refmean_sinc
+3. Mean absolute displacement	DONE	0.614s
+4. MAE vs interpolation floor	DONE	4.222s
+5. FC distribution pair budget	DONE	0.000s	Reduced voxel-pair sample from 30000 to 10000
+5. FC distribution	DONE	35.203s
+6. Distance-dependent FC	DONE	2.782s
+7. Convergence properties	SKIPPED	0.000s	Convergence logs not found — re-run with save_obj_log=True.
+8. Subject-level QC	DONE	3.440s
+9. Cross-correlation with reference	DONE	2.361s
+10. Motion-stratified metrics	DONE	0.920s
+11. Signed residual maps	DONE	0.409s
+12. Pareto scatter	DONE	0.534s
+13. Bootstrap CI scatter	DONE	2.230s
+14. Multi-criteria ranking	DONE	0.209s

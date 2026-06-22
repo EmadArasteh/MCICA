@@ -1,0 +1,163 @@
+{
+  "audited_at": "2026-06-19T11:10:39.630038-07:00",
+  "errors": [],
+  "manifest": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/manifests/hcp_selected_runs.tsv",
+  "processing_started": false,
+  "records": [
+    {
+      "reference_affine_determinant": -7.999997295020166,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST1_LR",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -7.999997295020166,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "151526",
+      "voxel_sizes_mm": [
+        1.9999999267095252,
+        2.0000000563307596,
+        1.9999993407147543
+      ]
+    },
+    {
+      "reference_affine_determinant": -7.999997295020166,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST1_RL",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -7.999997295020166,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "151526",
+      "voxel_sizes_mm": [
+        1.9999999267095252,
+        2.0000000563307596,
+        1.9999993407147543
+      ]
+    },
+    {
+      "reference_affine_determinant": -8.000001401663265,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST2_LR",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -8.000001401663265,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "151526",
+      "voxel_sizes_mm": [
+        2.0000000530189332,
+        2.0000000025903475,
+        2.000000294806528
+      ]
+    },
+    {
+      "reference_affine_determinant": -8.000001401663265,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST2_RL",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -8.000001401663265,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "151526",
+      "voxel_sizes_mm": [
+        2.0000000530189332,
+        2.0000000025903475,
+        2.000000294806528
+      ]
+    },
+    {
+      "reference_affine_determinant": -7.999998142504837,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST1_LR",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -7.999998142504837,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "792564",
+      "voxel_sizes_mm": [
+        1.9999999201296517,
+        1.9999999739371164,
+        1.9999996415594208
+      ]
+    },
+    {
+      "reference_affine_determinant": -7.999998142504837,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST1_RL",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -7.999998142504837,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "792564",
+      "voxel_sizes_mm": [
+        1.9999999201296517,
+        1.9999999739371164,
+        1.9999996415594208
+      ]
+    },
+    {
+      "reference_affine_determinant": -8.000002282248136,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST2_LR",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -8.000002282248136,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "792564",
+      "voxel_sizes_mm": [
+        2.000000019854015,
+        1.9999999857600694,
+        2.0000005649479493
+      ]
+    },
+    {
+      "reference_affine_determinant": -8.000002282248136,
+      "reference_affine_policy": "sform_agrees_with_qform",
+      "run": "rfMRI_REST2_RL",
+      "shape": [
+        90,
+        104,
+        72
+      ],
+      "source_affine_determinant": -8.000002282248136,
+      "source_affine_policy": "sform_agrees_with_qform",
+      "status": "PASS",
+      "subject_id": "792564",
+      "voxel_sizes_mm": [
+        2.000000019854015,
+        1.9999999857600694,
+        2.0000005649479493
+      ]
+    }
+  ],
+  "resampling_performed": false,
+  "run_count": 8,
+  "status": "PASS"
+}

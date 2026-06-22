@@ -1,0 +1,55 @@
+{
+  "dataset": "real",
+  "subject": "sub-xp101",
+  "source_full_subject_dir": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Results/full/real/sub-xp101",
+  "selected_time_indices": [
+    0,
+    32,
+    65,
+    97,
+    130,
+    162
+  ],
+  "existing_methods_loaded_from_step5_copy": [
+    "corrupted_input",
+    "baseline_mcica_liao_pca",
+    "flow_mcica_liao_pca",
+    "adaptive_direct_refine_liao_seed",
+    "oracle_inverse_motion"
+  ],
+  "computed_baseline_methods": [],
+  "adaptive_methods_requested": [
+    "adaptive_basis_liao_pca",
+    "adaptive_iterative_liao_seed"
+  ],
+  "adaptive_methods_available": [
+    "adaptive_basis_liao_pca",
+    "adaptive_iterative_liao_seed",
+    "adaptive_hybrid_liao_seed"
+  ],
+  "config_path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Codes/config/step5_config.yaml",
+  "adaptive_settings": {
+    "objective_voxels": 0,
+    "cem_steps": 3,
+    "cem_pop_size": 8,
+    "basis_coarse": 64,
+    "basis_top_k": 4,
+    "basis_local_per_center": 4,
+    "basis_mode": "liao_dense_pca",
+    "basis_reconstruction_mode": "full_pca_eigenimage_reconstruction",
+    "iter_rounds": 1,
+    "iter_candidates": 14,
+    "iter_seed": "nearest_pool_match_to_saved_baseline_mcica_liao_pca",
+    "adaptive_pca_optimizer": "full_liao_pca_infomax_weights",
+    "adaptive_pca_steps": 60,
+    "adaptive_pca_max_components": 160,
+    "adaptive_pca_min_components": 20,
+    "adaptive_pca_voxels": 25000,
+    "adaptive_joint_batch_voxels": 12000,
+    "seed_match_voxels": 25000,
+    "hybrid_direct_maxiter": 12,
+    "legacy_basis_count": 24,
+    "legacy_no_comps": 10,
+    "legacy_baseline_steps": 60
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "n_timepoints": 163,
+  "n_mask_voxels": 94768,
+  "n_voxels_sampled": 2500,
+  "n_pairs_requested": 100000,
+  "n_pairs_used": 99958,
+  "hist_bins": 120,
+  "plot_note": "M6 overlays a lightly transparent histogram and Gaussian KDE when available; ECDF supplement avoids binning artifacts."
+}

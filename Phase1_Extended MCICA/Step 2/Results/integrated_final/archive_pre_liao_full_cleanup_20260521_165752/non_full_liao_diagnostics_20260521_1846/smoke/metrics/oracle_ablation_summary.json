@@ -1,0 +1,62 @@
+[
+  {
+    "ablation": "activation only (zero BOLD)",
+    "real_bold": "no",
+    "motion": "yes",
+    "oracle": "yes",
+    "interpolation": "cubic (3)",
+    "rho_beta": 0.9996798351752022,
+    "rho_C": 0.9964578677592615,
+    "rho_Cd": 0.9977518153994839,
+    "atten": 0.9994521141052246,
+    "fnm": 0.0137424018261321
+  },
+  {
+    "ablation": "BOLD + activation, no motion",
+    "real_bold": "yes",
+    "motion": "no",
+    "oracle": "n/a",
+    "interpolation": "n/a",
+    "rho_beta": 0.9999999981678593,
+    "rho_C": 0.9999999980149463,
+    "rho_Cd": 0.9999999989892432,
+    "atten": 0.9999997019767761,
+    "fnm": 0.013820003298834552
+  },
+  {
+    "ablation": "BOLD + motion + oracle inverse",
+    "real_bold": "yes",
+    "motion": "yes",
+    "oracle": "yes",
+    "interpolation": "cubic (3)",
+    "rho_beta": -0.0027828997243630805,
+    "rho_C": 0.045531930837316825,
+    "rho_Cd": 0.027469478691382408,
+    "atten": 0.8290814161300659,
+    "fnm": 15.838306268044136
+  },
+  {
+    "ablation": "oracle inverse, order 1",
+    "real_bold": "yes",
+    "motion": "yes",
+    "oracle": "yes",
+    "interpolation": "linear (1)",
+    "rho_beta": -0.0059084595485255865,
+    "rho_C": 0.0683372381638711,
+    "rho_Cd": 0.00844694922945903,
+    "atten": -0.5891472697257996,
+    "fnm": 23.411811586327783
+  },
+  {
+    "ablation": "oracle inverse, order 5",
+    "real_bold": "yes",
+    "motion": "yes",
+    "oracle": "yes",
+    "interpolation": "quintic (5)",
+    "rho_beta": -0.002391644781538446,
+    "rho_C": 0.04329272230639673,
+    "rho_Cd": 0.028455536473756968,
+    "atten": 0.8780556321144104,
+    "fnm": 14.52609488379015
+  }
+]

@@ -1,0 +1,1550 @@
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+29
+
+An Information-Theoretic Criterion for Intrasubject
+Alignment of FMRI Time Series: Motion Corrected
+Independent Component Analysis
+Rui Liao*, Jeffrey L. Krolik, and Martin J. McKeown
+
+Abstract—A three-dimensional image registration method for
+motion correction of functional magnetic resonance imaging
+(fMRI) time-series, based on independent component analysis
+(ICA), is described. We argue that movement during fMRI data
+acquisition results in a simultaneous increase in the joint entropy
+of the observed time-series and a decrease in the joint entropy
+of a nonlinear function of the derived spatially independent
+components calculated by ICA. We propose this entropy difference as a reliable criterion for motion correction and refer to a
+method that maximizes this as motion-corrected ICA (MCICA).
+Specifically, a given motion-corrupted volume may be corrected
+by determining the linear combination of spatial transformations
+of the motion-corrupted volume that maximizes the proposed
+criterion. In essence, MCICA consists of designing an adaptive
+spatial resampling filter which maintains maximum temporal
+independence among the recovered components. In contrast with
+conventional registration methods, MCICA does not require
+registration of motion-corrupted volumes to a single reference
+volume which can introduce artifacts because corrections are
+applied without accounting for variability due to the task-related
+activation. Simulations demonstrate that MCICA is robust to
+activation level, additive noise, random motion in the reference
+volumes and the exact number of independent components extracted. When the method was applied to real data with minimal
+estimated motion, the method had little effect and, hence, did not
+introduce spurious changes in the data. However, in a data series
+from a motor fMRI experiment with larger motion, preprocessing
+the data with the proposed method resulted in the emergence of
+activation in primary motor and supplementary motor cortices.
+Although mutual information (MI) was not explicitly optimized,
+the MI between all subsequent volumes and the first one was
+consistently increased for all volumes after preprocessing the
+data with MCICA. We suggest MCICA represents a robust and
+reliable method for preprocessing of fMRI time-series corrupted
+with motion.
+Index Terms—Functional magnetic resonance imaging, independent component analysis, Infomax ICA, motion-corrected independent component analysis (MCICA), 3-D image registration.
+Manuscript received April 13, 2004; revised September 18, 2004. This work
+was supported in part by the Center for Neuroengineering, Duke University.
+The work of M. J. McKeown was supported in part by the National Institutes
+of Health under the National Institute of Neurological Disorders and Stroke
+(NINDS) Grant P01NS41328-01A1 (core c). The Associate Editor responsible
+for coordinating the review of this paper and recommending its publication was
+J. P. W. Pluim. Asterisk indicates corresponding author.
+*R. Liao was with Duke University, Durham, NC 27708 USA. She is
+now with Siemens Corporate Research, Princeton, NJ 08540 USA (e-mail:
+rui.liao@scr.siemens.com).
+J. L. Krolik is with the Electrical and Computer Engineering Department,
+Duke University, Durham, NC 27710 USA (e-mail: jk@ee.duke.edu).
+M. J. McKeown was with Duke University, Durham, NC 27708 USA. He is
+now with the University Hospital, University of British Columbia, Vancouver,
+BC V6T 2B5 Canada (e-mail: mmckeown@interchange.ubc.ca).
+Digital Object Identifier 10.1109/TMI.2004.837791
+
+I. INTRODUCTION
+
+C
+
+HANGES in the blood oxygen level dependent (BOLD)
+signal intensity during functional magnetic resonance
+imaging (fMRI) experiments are used to infer localized changes
+in blood flow and indirectly, neuronal activity. While the ability
+to noninvasively monitor brain activity has been a significant
+advance for neuroscientists, many technical issues remain
+that mitigate the technology’s effectiveness, especially for
+clinical applications. In particular, head motions on the order
+of millimeters occurring during the acquisition time of the
+fMRI data (which is typically tens of minutes) can result in
+large signal changes. In fact, changes in signal intensity due to
+motion artifacts can be far greater than that due to the stimulus
+itself, especially at tissue boundaries, at the brain edge or near
+major vessels. Hajnal [1] observed that motion correlated with
+the stimulus can lead to misinterpretation of motion artifacts
+as regions of activation, representing one of the most serious
+confounding factors in fMRI studies [2].
+Motion-induced signal artifacts in an fMRI time-series can be
+divided into three parts: 1) signal changes coming from variation
+of magnetic field homogeneity; 2) errors caused by disturbing
+the spin history due to through-plane motion when the repetition time, TR, is comparable to the spin-lattice relaxation time
+T1; and 3) intensity variation for a given voxel resulting from the
+displacement of the brain relative to the image coordinate origin.
+It has been demonstrated that magnetic filed maps can be produced rapidly and anatomic distortions caused by magnetic field
+variation are readily corrected using these maps [3]. For the data
+presented the slices with odd and even numbers are acquired alalong the axial diternatively
+rection. The neighboring slices are, hence, acquired at half of TR
+seconds (e.g., 1.5 s) apart. When the through-plane motion along
+the axial direction is smaller than one voxel ( 4 mm), which is
+often the case when head motion is minimized by optimizing
+the subject’s comfort prior to scanning, bracing the head with
+cushioning material, or possibly using a bite bar, the effect of
+disturbed spin history is in general not observed to be problematic. This paper, thus, focuses on correction of motion effects
+caused by displacement of the brain which can, in principle,
+be corrected by image registration. An attempt is also made at
+correction of between-slice head motion, where subject motion
+varies during the acquisition of different slices in one volume,
+but is minimal during the acquisition of a single slice.
+To date, attempts at registration of fMRI time-series have
+largely followed a particular paradigm: each presumed motion-
+
+0278-0062/$20.00 © 2005 IEEE
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+30
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+corrupted image is spatially transformed to align with a “reference image,” which is taken to be either the first image in a series, or the sample mean image; a cost function quantifying the
+(mis)match between the image to be registered and the reference
+image, such as image difference [2], image ratio uniformity [4],
+correlation [5], and mutual information (MI) [6], is evaluated
+and iteratively (max)minimized with respect to the spatial transformation parameters; the final registered image is then generated by resampling (interpolating) the motion-corrupted image
+using the estimated transformation parameters.
+There are several limitations with this conventional registration approach. First, the reference volume is arbitrarily chosen
+and may, in fact, also be corrupted with between-slice motion
+and other artifacts. This image may, therefore, not be the optimal
+volume for subsequent registration of all other fMRI volumes.
+In addition, typically tens or even hundreds of fMRI volumes
+are acquired during an fMRI experiment; a single fixed volume
+may not be sufficiently representative to allow for registration
+of all other images in the time-series. Second, the (often implicit) assumption in conventional approaches that a perfectly
+aligned subsequent volume is equal to the reference volume up
+to a multiplicative factor plus white Gaussian noise is often violated in fMRI data sets that contain dynamically changing brain
+signals. Thus, standard square-of-difference cost functions used
+by common realignment packages (SPM [2] and AIR [4]) may
+be “fooled” into inferring motion, even if none exists, when
+changes in voxels are NOT due to motion, but by other sources
+of variability, such as brain activations [7]. Although some metrics, e.g., MI, are relatively robust to such errors induced by nonmovement related signal changes in voxels [7], these methods
+fail to explicitly account for the activation present in fMRI data.
+Third, the large spatial gradients of voxel values at the brain
+edge and other tissue interfaces represents a challenge for all interpolation methods which are designed to fit underlying smooth
+functions with relative small gradients, so that even with perfect motion parameter estimation, the resampling procedure itself introduces significant artifacts in the final registered image
+[3], [8].
+In this paper, we propose a motion correction method based
+on an objective function which is statistically consistent with the
+criterion used for separating task-related activation from other
+brain activity. In later sections, we argue that when motion corrupts some time points within an fMRI time-series, the joint entropy of the fMRI data increases, while the entropy of a nonlinear function of the independent components calculated on
+the motion-corrupted data decreases. We, therefore, propose an
+extension of independent component analysis (ICA) for fMRI
+data analysis [9] whereby movement correction and independent component extraction is performed in combined fashion.
+Since motion correction is performed with the goal of minimizing the MI between the decomposed signal components,
+consistent with the statistical model used by ICA for source separation, the proposed method does not introduce temporal artifacts correlated with task-related activity. In addition, fine-scale
+alignment is achieved by taking data-adaptive linear combinations of basis images, instead of using a nonadaptive generalpurpose resampling kernel, which minimizes interpolation artifacts and provides potentially nonrigid-body motion correction.
+
+This paper is outlined as follows: in the next section we
+discuss the statistical effects of patient motion on the acquired
+fMRI data, and describe how these can be used to develop
+an information-theoretic approach to motion correction.
+In Section III, an objective function to be optimized for motion
+correction, based on ICA, is proposed and its properties are
+evaluated. A motion-corrected ICA (MCICA) algorithm which
+maximizes the proposed criterion is derived. In Section IV,
+we imbed the optimization criterion in a complete registration
+algorithm specifically tailored for three-dimensional (3-D)
+image registration of fMRI time-series, that includes motion
+estimation, preprocessing, and fine-scale ICA registration.
+After description of the methods and materials in Section V,
+experimental results on both simulated data and real fMRI
+time-series are demonstrated in Section VI, and discussions
+and conclusions are made in Section VII and Section VIII.
+II. A STATISTICAL MODEL FOR MOTION-CORRUPTED
+fMRI SIGNALS
+A. ICA Modeling and Analysis for fMRI
+When ICA is typically applied to fMRI data, it is assumed that
+the observed fMRI signal is the linear sum of the contributions
+from several spatially independent processes [9]. If the fMRI
+data are expressed as a time-by-voxel matrix , i.e., the measurements of all voxels within a volume at a single time point
+are concatenated as a row vector, the data can be modeled as
+(1)
+is the observed fMRI signal at the th time point for
+where
+the th voxel,
+is the contribution of the th component to
+is the
+the measured fMRI signal at the th time point, and
+map value of the th component for the th voxel. Alternatively
+(2)
+is the temporal variation of the
+Therefore
+th source . Each column of and can be viewed as independent realizations of the random vectors
+and
+, respectively. The objective of ICA is to
+to achieve the independent
+determine the unmixing matrix
+component map estimation
+. Note that
+may be interpreted as a temporal linear time-variant filter operating on the
+time-course of each voxel.
+Many contrast functions for independence estimation of the
+estimated sources have been proposed [10], such as the measures based on entropy [11], MI [12], and high-order decorrelations [13]. The methods in this paper are based on the so-called
+is
+Infomax principle [11], wherein the contrast function
+suggested to be maximized for independent component extracdenotes the Shannon (joint) entropy of a random
+tion. Here,
+vector, and
+(3)
+. The function,
+, approximates the cumulative distriis
+bution function (CDF) of the th source , so that
+nominally uniformly distributed on [0, 1]. Since the uniform
+Here,
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+31
+
+distribution has the highest entropy among all distributions on
+[0, 1], the joint entropy of is maximized when the MI among
+its elements is minimized, that is, when the elements of ,
+or equivalently, the elements of the estimated sources , are
+mutually independent.
+It can be shown [11] that for
+(4)
+where
+denotes statistical expectation,
+is the absolute
+value of the determinant of the Jacobian matrix of transformation from to , and the nonlinear function
+for sources with super-Gaussian distributions is chosen to be
+. The
+the logistic function:
+high density parts of the probability density function (pdf) of
+needs to be aligned with highly sloping parts of the function
+through appropriate scaling in the unmixing matrix
+and
+offset possibly by removing the mean from each element (row)
+. In the following section, we argue that motion effects
+of
+and a decrease
+in an fMRI data will result in an increase in
+in (4). The entropy difference
+can, therefore,
+in
+be used as an objective function to be maximized for movement
+correction within the framework of ICA.
+
+Fig. 1. Schematic of spatial displacement of exactly one voxel at the first row.
+The neighboring columns are assumed to be independent, which is illustrated by
+the alternation of columns in dark and gray colors. It can be seen that by shifting
+the first row of exactly one voxel, the voxels in dark (gray) are shifted into gray
+(dark) columns for the first row, meaning that the first row become independent
+of all other nondisplaced rows.
+
+To understand why
+tends to decrease with motion, suppose the unmixing matrix
+obtained with no motion is applied to the time-courses of voxels in the data where motion has
+occurred during the first time point. In this case, the observed
+due to the
+signal at the first time point, , becomes
+movement, where is a random variable with independent realizations across voxels. In the case of motion corruption, therefore, the new source estimation becomes
+
+B. A Model for Motion-Corrupted fMRI Data
+We argue that motion between volume acquisitions tends to
+increase the joint entropy of the ensemble of images. When
+there is motion at some time point of an fMRI time-series, each
+column of data matrix in (1) no longer represents the fMRI
+signals at a spatially stationary region, i.e., a voxel, but also includes transient contributions from neighboring voxels. Given
+the broad temporal autocorrelation normally seen in fMRI data
+will become
+[2], the rows of a motion-affected data matrix
+less dependent, which decreases the MI among the rows of .
+For example, consider the case of a spatial displacement of exactly one voxel at the first time-point, i.e., the first row of , as
+shown in Fig. 1. If we temporarily ignore any spatial autocorrelation in the data, this displacement will result in a new row that
+is independent of all other nondisplaced rows of . The joint
+entropy of the nominal random vector is given by
+(5)
+where
+is the marginal entropy of the th element of the
+random vector (i.e., the entropy calculated along the th row
+of ), and
+is the higher order MI among all the elements
+is nonnegative and equal to zero
+of (i.e., rows of ).
+only if the elements of (rows of ) are independent. Since the
+time courses of each voxel are not temporally white, the joint entends to increase with motion as the higher order MI,
+tropy
+, tends to decrease. While the spatial correlation known to
+be present in fMRI data [14] will tend to ameliorate the magnitude of the entropy increase (MI decrease) somewhat, we posit
+that it will not significantly influence the overall effect. We note
+reduces to the
+that when considering only two time points,
+well-known MI-based objective function proposed separately in
+[15] and [16] to be maximized for image alignment.
+
+(6)
+where
+is the entry of unmixing matrix
+. Thus, the
+degrades the source estimation through
+movement effect
+, the first column of
+, which affects all
+channels of the output and makes the elements of the recovered
+source dependent. Since
+is a deterministic function of , the elements of also become
+greater
+dependent after motion, which makes the MI
+than zero. Typically, the marginal entropy of each element in
+remains unchanged, hence, the joint entropy,
+, decreases
+for motion-corrupted data. In the case that
+compared to
+, is tailored to exactly match the
+the transfer function,
+is generally less flat than
+,
+CDF of the source ,
+meaning that the marginal entropy
+decreases compared to
+, which further decreases the joint
+.
+entropy
+The above argument for the dependence between the eleis based on the assumption that the unmixing maments of
+trix, , is the same for the data with and without motion. This
+to
+is not necessarily the case because ICA tends to adjust
+make the recovered sources as independent as possible, even
+for motion-corrupted data. More extensive arguments for the inability of ICA to determine the independent sources for the data
+modeled in (1) when it is corrupted with motion follows Darmois’ theorem [17] and are given in the Appendix A. The key
+assumption is that the effect of motion at a given time point is
+equivalent to adding one more source to the observation due
+to the fact that motion effects could not be easily described as
+a linear combination of the original sources of brain activations
+modeled in . The task of source estimation becomes more difficult with increasing number of sources and the solution does
+not admit a simple linear inverse, i.e., the unmixing matrix ,
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+32
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+when there are more sources than observations (under-determined mixtures). The performance of source estimation for motion-corrupted data, thus, is in general degraded as compared to
+that for the data free of motion.
+increases and
+Based on the previous discussions, since
+decreases with motion, and
+in (4) is related to
+will be
+the respective entropies with opposite sign,
+strongly affected by motion and, therefore, represents a desirable objective function for motion correction when it is maximized with respect to spatial transformations of the motion-corrupted time points.
+
+it is difficult to further extend the concept of MI to even higher
+dimensions due to the need to reliably approximate the underlying multidimensional probability density functions (PDFs).
+At higher dimensions, adequate estimation of the multidimensional PDF requires sample sizes that increase exponentially
+requires a substan[15]. In contrast, maximizing
+tially smaller sample size due to the fact that there is no explicit
+PDF or histogram estimation. Empirically, we have observed
+that several thousand samples (voxels) are sufficient for extraction of as many as 50 independent components.
+, allows
+Third, the proposed objective function,
+for intensity variability among the fMRI time-series arising
+from stimuli or other unknown brain processes to be implicitly
+modeled by some calculated ICA component(s), whose time
+(the inverse of the estimated
+course(s) (column) in matrix
+unmixing matrix ) vary accordingly throughout the time-sedifferentiates the signal changes
+ries. In essence,
+coming from true brain activations that are present across the
+whole time-series from that due to motion that is “unique”
+to a given time-point and, hence, is equivalent to an “extra”
+source added to the observation. The implicit yet flexible
+modeling of nonmotion related signal changes in the proposed
+minimizes the poobjective function through the term
+tential interference of brain activation present in fMRI data on
+motion estimation. Most conventional registration approaches,
+however, assume the registered image and the reference image
+to be identical up to a multiplicative factor plus white Gaussian
+noise and, hence, tend to be “fooled” by voxels whose main
+variability is not due to motion, e.g., due to brain activations [7].
+
+III. MOTION-CORRECTED ICA (MCICA) FOR fMRI
+A. An Objective Function for Motion-Corrected ICA
+, possesses
+The proposed objective function,
+several favorable properties for motion correction. First, it is
+. In the case that the
+straightforward to approximate
+nonlinear function is the logistic function defined above, the
+entropy difference between the two high-dimensional data sets,
+and , can be easily estimated using
+
+where
+(7)
+is
+Moreover, it will be shown in the next section that
+a well-behaved, continuous function allowing exact analytical
+evaluation of its gradient. The gradient information can, thus,
+be incorporated into the maximization process to speed up the
+iterative optimization. In contrast, implementation of the MI criterion, which similarly incorporates full-order statistics of images for registration purpose, suffers from discontinuities due to
+the histogram calculations typically used (e.g., [18] and [19]).
+To avoid discontinuities in MI estimates, more computationally
+expensive methods, such as Parzen windowing [15] or an interpolation scheme based on partial volumes (PV), need to be
+used [20].
+, is deSecond, the proposed objective function,
+fined on an ensemble of volumes, which allows for multiple
+representative images, instead of a single reference image, for
+registration purposes. In an fMRI experiment, typically tens or
+even hundreds of volumes are acquired. These fMRI images
+are highly correlated in global variance, differing only by relatively small brain activations, environmental noise and possibly motion effects, suggesting that registering to a single reference volume may be suboptimal. Therefore, it is possible with
+the proposed criterion to utilize an “optimal” subseries of images with minimal motion effects, instead of a single reference
+image, to register those images corrupted with significant head
+motion. Previous studies have demonstrated [21] that registering
+an image to a pair of co-registered images through an extension
+of the usual MI metric achieved higher accuracy and faster convergence than registering the image to either one of the co-registered images alone. However, a limitation of this approach is that
+
+B. The MCICA Algorithm
+In this section, we describe the MCICA algorithm, which
+maximizes the proposed objective function,
+, with
+and the transformation parespect to the unmixing matrix
+rameters of the motion-corrupted image(s) simultaneously. In
+most intrasubject image registration algorithms, the objective
+function is typically optimized with respect to six parameters
+(three translations and three rotations) to achieve a rigid-body
+transformation. However, as will be shown in the Section VI,
+even with perfect motion estimation, the interpolation (i.e., resampling) procedure itself introduces significant spurious errors. In addition, a simple rigid-body model may not be sufficient in some cases, e.g., when head movement varies during the
+acquisition of one volume. Therefore, we do not explicitly maxwith respect to rigid-body motion parameters
+imize
+and then resample the data using a general-purpose interpolation
+kernel with the estimated parameters. Instead, we assume that
+the correctly registered image can be well approximated by a
+is then maxlinear sum of a set of basis images, and
+imized with respect to the weights for each of the basis images.
+By doing so, the final registered image is obtained directly as the
+linear summation of the basis images weighted by the estimated
+weights. In essence, MCICA consists of designing an adaptive
+spatial resampling filter which maintains maximum temporal independence among the recovered components. In addition, potentially nonrigid-body motion correction could be achieved if
+the basis images are appropriately constructed. A procedure for
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+33
+
+constructing the basis images for motion correction of 3-D fMRI
+images is outlined in the next section.
+For simplicity, consider the case that the first time point in
+an fMRI data, , is corrupted with motion. To align the first
+basis images are constructed, each image detime point,
+column vector
+, and a
+noted by a
+matrix
+is formed to collect all
+the basis images. Similarly as with and , each column of
+can be viewed as an independent realization of a random vector
+. The objective of MCICA algorithm is to
+motion-compensation vector containing
+determine the
+weights for each of the
+basis images in , together with the
+unmixing matrix , which maximizes the objective function
+
+but descent on the Lagrange multiplier . The convergence results of this iterative optimization were demonstrated in [23]. In
+summary, the basic form of the MCICA algorithm is as follows:
+1) Construct an appropriate number of basis images (e.g.,
+100) to form matrix , whose linear combination is expected to well approximate the registered image.
+, motion-compen2) Choose an initial unmixing matrix
+sation vector and Lagrange multiplier .
+3) Update estimates as follows:
+
+(8)
+
+where is the learning rate.
+4) If not converged, go back to 3).
+In practice, the expectations in MCICA must be replaced by
+their estimates, such as the corresponding sample means. For
+maximum accuracy, all voxels available could be used, but a
+randomly chosen subset sample of voxels, separately chosen
+at every iteration, may be used to increase computational efficiency. The learning rate or step size, , controls the speed of
+convergence. Reducing the learning rate during learning process
+may help the iterative program converge to good solutions. Different step sizes can be used simultaneously for updating , ,
+and for appropriate convergence. The final registered image
+then can be obtained as the linear combination of the basis images weighted by the estimated motion-compensation weights,
+subject to rescaling and baseline offset to the same standard deviation and mean of the original image.
+
+where
+
+and
+is the nominal random vector for
+
+the registered data matrix
+(9)
+Here,
+represents the subset of volumes that act
+as the “reference volumes” (defined later) for the fMRI time-se, a linear
+ries, and the first time point is now replaced by
+basis images in weighted by the motion-comsum of the
+pensation vector .
+Note that due to the inherent indetermination of the component variance in the ICA model, the magnitude of the motion-compensation vector is constrained to be one, i.e.,
+. The optimization problem is to maximize
+with respect to the unmixing matrix, , and the motion-com. The Lapensation vector, , under the constraint
+grange multiplier method [22] is used to convert the constrained
+maximization into an unconstrained maximization
+(10)
+and gradient-ascent techniques [23] are used to iteratively update the unmixing matrix , the motion-compensation vector
+and the Lagrange multiplier
+
+(11)
+
+(12)
+
+(13)
+is the first column of the unwhere
+, is the identity matrix, and is a vector
+mixing matrix
+of ones. The
+term in (11) rescales the gradient, simplifies the learning rule and speeds convergence considerably [11].
+and
+Note that the above dynamics performs energy ascent on
+
+IV. PRACTICAL ISSUES FOR USING MCICA ON
+REAL fMRI TIME-SERIES
+In this section, practical issues concerning the application
+of the MCICA algorithm for motion correction of a real fMRI
+time-series are discussed. First, the MCICA algorithm requires
+specification of the number of underlying independent components to extract, which is not always easily determined a priori
+in real fMRI data. However, we note that if the sole purpose of
+using MCICA is motion correction, and not the simultaneous
+extraction of the optimal independent components, the only re,
+quirement is that the proposed objective function,
+decreases with motion. In the Section VI, we demonstrate with
+is a robust criterion, even when the
+simulations that
+number of the extracted ICA components is purposely mis-specified. After each time point in an fMRI time-series has been
+registered one by one by MCICA, the preprocessed data set
+then can be analyzed using any desired techniques, including
+simple correlation method, principal component analysis (PCA)
+or classic independent component analysis. A larger number of
+independent components than that extracted in MCICA motion
+correction can be extracted from the preprocessed data for analysis purpose. Readers are referred to the paper by McKewon
+[24] for a detailed discussion of methods for estimating the
+number of underlying independent components in real fMRI
+data.
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+34
+
+Fig. 2. Comparison of CDFs of nonmotion-related and motion-related ICA
+components (solid line) with the logistic function (dotted line) for a real fMRI
+time-series. It is clear that the CDF of motion-related ICA components could
+not be well approximated by the logistic function. (a) CDF of nonmotion-related
+ICA component; (b) CDF of motion-related ICA component.
+
+For real fMRI data, we have observed that performing ICA
+on motion-corrupted data results in motion-related ICA component(s) with a “ring-like” spatial distribution [9], whose CDF
+was not well approximated by the logistic function (Fig. 2). The
+marginal distribution of corresponding to the ring-like motion-related component was, thus, less flat in [0 1] with a decreased marginal entropy, compared to that corresponding to the
+nonmotion-related components, and reduced the joint entropy of
+.
+the nonlinear function of the extracted ICA components
+In addition, if we limit the number of the extracted ICA components to be reasonably small, i.e., fewer than the true independent sources, it is demonstrated in the Appendix A that for
+motion-corrupted data, the extracted ICA components potentially become more dependent with an increased MI, and proband, hence,
+. Deriving a
+ably further reduces
+smaller number of ICA components also speeds up the iterative
+optimization in MCICA. Nevertheless, a reasonable number of
+ICA components needs to be extracted to ensure that nonmotion
+related signal changes are adequately modeled. Empirically, we
+have observed that extracting approximately ten components is
+a reasonable trade-off between registration accuracy and computational efficiency for real fMRI data.
+In our experiments, an ensemble of assumed ten “relatively
+motionless” time points was selected and used to align all other
+images relative to this ensemble. These time points were selected by determining the ten points that had the least discrepancy between their centroids and principal axes of intensity [25]
+(For details, see Appendix B). The time points in the initial
+ensemble were then corrected to each other using MCICA by
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+using the other nine time points in the subseries. The registration process was iterated a couple of times throughout the subseries until the variance of the change in the registration result
+for every time point became less than a certain percentage (e.g.,
+1%) of the variance of the original image. Note that since interpolation is not repeatedly used, this iterative process does not
+accumulate errors. Once the ensemble of images was corrected
+with respect to each other, the assumed motionless ensemble of
+volumes was then used to correct all subsequent time points in
+the fMRI time-series, one at a time.
+To generate the basis images for each time point, we first
+estimated any large motion by aligning the centroid and principal axes of intensity to that of the mean image of the optimal
+ensemble (Appendix B). The preprocessed image was then rotated and shifted about its centroid by different amplitudes that
+were assumed to be sufficient to cover the possible transformation needed for registration. In order to avoid accumulation of
+interpolation error in the rotated/shifted images, the gross alignment and rotation/shift for a given image was performed in one
+step by concatenating (multiplying) the corresponding transformation matrices. We note that if we view these rotated/shifted
+images as differently sampled versions of the grossly aligned
+image achieved by the principal axes transformation method, the
+motion-compensation vector can be view as a data-adaptive
+linear filter operating on this grossly aligned image. This filter
+can realize subsample rotation and translation. For example, if
+the correct image happens to be one of the basis images, then the
+estimated vector contains one for that basis image, and zeros
+for all other samplings. It will be shown in the Section VI that
+images generated by any combination of rotations and translations within a certain range of the space sampled by the rotated/shifted images can be interpolated using a linear combination of the rotated/shifted images. Moreover, the accuracy
+of this approach is significantly higher than that achieved by
+piecewise Hermite cubic interpolation [26], [27]. More importantly, besides geometrical transformation, the motion-compensation vector is also able to perform data-adaptive filtering,
+which helps minimize the interpolation artifacts and achieve between-slice motion correction, as will be shown in Section VI.
+In order to construct a set of orthogonal basis images to speed
+up the convergence of the optimization process, an appropriate
+number of eigenimages (e.g., 100) with the largest eigenvalues
+obtained from PCA that sufficiently captured the variance of
+these shifted and/or rotated images (e.g., 99.9%) was used as
+the orthogonal basis images.
+V. METHODS AND MATERIALS
+Parameters Common to All Simulations With Surrogate
+Data: A simulated data set was formed by left-multiplying
+a component map matrix mimicking
+brain activations,
+with a time course matrix consisting of sinusoids corrupted
+with noise (Fig. 3). Each component in contained
+voxels and was formed by adding a spatial signal of mean
+volume of 2000 voxels to super-Gaussian (i.e., having a high
+kurtosis) random noise spatially smoothed with a Gaussian
+kernel of full-width at half-maximum 3 voxels. All spatial
+signals were within the conceived ‘brain’ area that was at the
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+Fig. 4.
+
+S
+
+Fig. 3. Visual representation of a simulated activation in , the simulated brain
+image and three simulated time courses in . (a) One simulated activation in
+superimposed on the simulated brain image for two representative slices.
+for 20 time
+(b) Three representative simulated time courses (columns) in
+points.
+
+S
+
+A
+
+A
+
+center of the 64 64 32 volume and occupied about 16 000
+voxels. The SNR of these components, defined as 20 times
+the logarithm of the ratio of the mean amplitude of the spatial
+signal to the standard deviation of the background noise, was
+on equal to 30 dB, which was close to the SNR estimated
+from some task-related ICA components of real fMRI data.
+The frequencies and phases of the sinusoids in time course
+and
+,
+matrix were randomly chosen between
+respectively. A simulated brain image with high contrast at
+the artificial “brain” edge was then added to each row of to
+mimic the global variance of real fMRI brain images. By doing
+so, actually there were ten underlying independent sources:
+nine simulated brain activations plus one simulated brain image
+whose activation course was the same, i.e., one, for all images.
+In the following experiments with the simulated data , unless
+otherwise specified, ten observations, that is, nine reference
+volumes plus the image to be registered, will be used in MCICA
+to extract as many ICA components as the underlying sources.
+Parameters Associated With Processing Real fMRI Data:
+Real fMRI time-series were obtained from 1.5 T GE Signa MRI
+system during a simple motor task consisting of 15-s blocks of
+left hand movement alternating with rest. Each time-series consisted of 32 axially acquired 64 64 slices at each time point,
+and totaled 65 time points. The TR interval (sampling period)
+
+35
+
+E flog jJ jg versus voxel displacement for a simulated data set.
+
+was 3 s. This sequence comprised six alternating control and
+experimental blocks, and had in-plane resolution of 3.75 mm
+and slice thickness of 5 mm. Reslicing was performed before
+registration to make the voxels isotropic (3.75 mm cubic). The
+brain area was extracted automatically through thresholding
+and only voxels within brain were evaluated for registration
+purpose. Ten time points were selected to form the optimal
+subseries (reference ensemble) by the procedures articulated in
+Section IV.
+rotated
+To construct the basis images in matrix ,
+images were generated by using all combinations of the rotation (Euler) angles of [ 2 , 1 , 0 , 1 , 2 ] in three dimensions. Two translated versions were then generated for each of
+the rotated images by random 3-D translations within [ 0.25
+0.25] voxels. Piecewise cubic Hermite interpolation was used
+to generate the 375 images (125 rotated images and 250 shifted
+versions) and 100 eigenimages were produced to form matrix
+. Registration of one time point in Matlab 6.1 took approximately 5 min for the generation of 100 basis images and approximately 2 min for fine-scale MCICA registration on a 550-MHz
+Pentium III computer. To save computational time, for images
+corrupted with very small motion, i.e., less than 0.1 voxel of
+rotated images
+mean discrepancy over the brain area,
+with Euler angles of [ 0.5 , 0 , 0.5 ] and one translated version
+within [ 0.1 0.1] voxels for each of the rotated images were
+found to be sufficient, and 20 eigenimages were generated from
+the 54 rotated and/or translated images to form the basis images.
+In this case, registration of one time point took approximately
+1 min for generating the 20 basis images and approximately
+1 min for fine-scale MCICA registration.
+VI. EXPERIMENTS AND RESULTS
+A. Changes in the Proposed Criterion With Respect to Known
+Motion
+The first experiment was to examine the behavior of the pro, with simulated motion.
+posed objective function,
+One row of the simulated data containing ten time points was
+shifted by different random distances as measured in voxel units
+was calculated for the motion-corrupted data.
+and
+versus voxel displacement. The objecFig. 4 plots
+tive function achieved its maximum when the displacement was
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+36
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+Fig. 5. Estimated motion-compensation vectors for two shifted rows.
+
+zero, that is, when the motion-corrupted image was perfectly
+aligned with the rest of the ensemble of images, and smoothly
+changed as a function of displacement.
+B. Validation of the Learning Rule for Maximization of the
+Proposed Criterion
+The second experiment was to examine the performance of
+the MCICA learning rules in obtaining the correct motion-compensation parameters. Two rows of the simulated data set
+were shifted by exactly plus and minus one voxel, respectively,
+and the two motion-compensation vectors to be estimated, one
+for each row, contained weights for each of the 27 adjacent
+voxels in the 3 3 cubic. By doing so, the ideal motion-compensation vector should simply contain one corresponding to
+the correct voxel and zeros for all other voxels. Fig. 5 plots the
+two estimated motion-compensation vectors versus voxel index.
+The order of the weights for the 27 adjacent voxels in the 3 3
+cubic was from
+to
+, from
+to
+, and then from
+to
+. Hence, after the movement of one voxel along
+direction, the center voxel originally at position 14 was moved to
+position 13 (position 15). The two estimated motion-compensation vectors are shown to approach 1 for the 13th and 15th
+voxel, respectively, and approach 0 for all other voxels.
+C. Robustness of MCICA to Exact Number of ICA Components
+Extracted
+Since the exact number of underlying independent sources
+is not easily determined for real fMRI data, the robustness of
+MCICA to mis-specification of the number of ICA components
+extracted was explored. One row of the simulated data set
+was moved by a random 3-D motion to produce a mean discrepancy of 0.14 voxels when integrated over the whole brain
+(typical for real fMRI data). Different numbers of observations
+in were then used in MCICA to register the artificially moved
+time point. To satisfy the full-rank condition in ICA, at most ten
+observations in were used in MCICA for the data containing
+ten underlying independent sources. In order to give a broader
+
+Fig. 6. Registration results of MCICA with different numbers of extracted ICA
+components for simulated data corrupted with simulated motion. (a) Noiseless
+case; (b) noisy case.
+
+demonstration, similar experiments were also done on the data
+sets containing 2, 20, or 30 underlying sources. In addition, to
+further mimic the real fMRI data, super-Gaussian noise with
+kurtosis around 40 and standard deviation around 15 (typical
+in fMRI data) was added to each of the observations in , producing a 30-dB SNR defined as the 20 times the logarithm of the
+ratio of the standard deviation of the original observation to the
+standard deviation of the added noise. In this case, the noisy observation was always full-rank and more ICA components than
+the underlying independent sources could be extracted.
+Fig. 6 demonstrates the registration errors versus the number
+of the extracted ICA components for both noisy and noiseless
+cases. Here, registration error is defined as the mean of the
+absolute differences in voxel intensity between the original
+motionless image and the registered image over the brain area
+(MAE). For all four data sets that contained 2, 10, 20, and 30
+underlying independent sources, respectively, the registration
+error in the noiseless case increased almost linearly with decreasing number of extracted ICA components. In the case
+with associated noise, the registration error tended to increase
+when the number of the extracted ICA components was only a
+few or became much larger than the number of the underlying
+sources. Note that for both cases, the registration error was
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+37
+
+Fig. 8. Registration results of MCICA with different activation levels for
+simulated data corrupted with simulated motion.
+Fig. 7. Registration results of MCICA with different numbers of reference
+volumes corrupted with simulated random motion.
+
+consistently lower than the cubic interpolation error (CIE),
+which was obtained by moving back the artificially moved
+image using the exact known transformation parameters and
+piecewise cubic Hermite interpolation.
+D. Robustness of MCICA to Random Motion in the Reference
+Volumes
+Since the reference volumes chosen for a real fMRI time-series may not be perfectly aligned with each other, the robustness of MCICA to mis-registration of some volumes in the reference ensemble was explored. The nine reference volumes in
+the previous experiment for the noiseless data containing ten
+underlying sources were randomly moved incrementally [from
+to
+in (9)] by 3-D motions within the range of [0.03
+0.21] voxels of discrepancy over the brain, which was believed
+to be much larger than the possible misregistration of the reference ensemble for real fMRI data that were optimally selected,
+grossly aligned and then registered by MCICA. This partially
+motion-corrupted ensemble was then used to register the artificially moved image in the previous experiment and the MAE
+was plotted as a function of the number of reference volumes
+randomly moved in the reference ensemble in Fig. 7. Note that
+the performance of MCICA was relatively stable until 4 out of
+the nine reference volumes were corrupted with motion and still
+produced lower registration error than piecewise cubic interpolation even when seven volumes in the reference ensemble were
+randomly moved (meaning that only two volumes in the reference ensemble were accurately aligned).
+E. Robustness of MCICA to Level of Activation
+As demonstrated in [7], the typical square-of-difference cost
+function can be “fooled” into believing that movement has occurred, even in the case of no movement, when varying brain activations are present. A similar experiment was designed to evaluate the robustness of 3-D image registration by MCICA in the
+presence of simulated activations. A time-series was generated
+
+Fig. 9. H[x] and H[y] versus voxel displacement for a real fMRI data set
+consisting of three time points. (a) H[x]; (b) H[y].
+
+by duplicating the simulated brain image 40 times and then superimposing each time point in the series with a selected component in multiplied by an activation weight varying throughout
+the time-series according to the time course given in Fig. 8 (sinusoids corrupted with random noise and then smoothed with a
+Gaussian). Each time point in the time-series was then moved
+by the same motion parameter as that in the previous experiment
+and registered by MCICA one by one to be into alignment with
+the data set (the first nine time points in were used as the
+reference volumes). Fig. 8 demonstrates the activation level and
+mean absolute error (MAE) versus time point for the simulated
+time-series. The correlation between the course of MAE and the
+activation course (CMAE) is shown to be 0.231, suggesting that
+the performance of MCICA was relatively robust (uncorrelated)
+with respect to the simulated activation level.
+F. Changes in
+
+and
+
+for Real fMRI Data
+
+and
+change with motion for real
+To illustrate how
+fMRI data, three time points with minimum motion effects were
+chosen from a real fMRI time-series and one of the three selected time points was shifted by different random distances as
+measured in voxel units. ICA was then performed on the data set
+and
+consisting of three time points, and the estimated
+were plotted as functions of voxel displacement in Fig. 9. Only
+three time points were used in this experiment because estimaand
+via histogram approximation required the
+tion of
+sample size to increase exponentially with the number of time
+points used and, therefore, was constrained by the number of
+voxels available in the real fMRI image. In particular, the voxel
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+38
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+intensities of each time point were quantized into ten intensity
+bins and the entropy of the data set or was estimated as
+(14)
+
+where
+was the probability estimated as the ratio of the
+number of voxels whose intensities in the three time points fell
+and the total number
+into the range of the histogram bin
+and
+of voxels. Fig. 9 demonstrates that the minimum of
+were achieved when the displacement
+the maximum of
+was zero, supporting our argument that
+tends to increase
+tends to decrease with motion for real fMRI data
+and
+even though a real fMRI time-series may not ideally fit the ICA
+model, e.g., real fMRI data is typically not noise-free, and the
+number of the underlying ICA components may not be accurately estimated (in this case only three ICA components were
+extracted).
+G. Evaluation of the Range of Spatial Transformation That
+Can be Covered by the Linear Combination of Basis Images
+for Real fMRI Data
+In order to demonstrate the geometrical meaning of the
+motion-compensation vector , it is important to evaluate
+the range of rigid-body spatial transformation that can be
+approximated using a linear combination of the rotated/shifted
+images. A real fMRI volume was moved by the 3-D motion
+of translations of [0.12, 0.12, 0.12] voxels and rotations of
+[1 , 1 , 1 ] in three dimensions. 375 rotated/shifted images
+centered around this moved volume were then generated and
+were used to approximate the original motionless volume. The
+weighting vector containing weights for each of the basis
+images for the rotated/shifted images were estimated using the
+least-mean-square (LMS) method. Specifically
+(15)
+where again is the basis image matrix collecting the eigenimis the column vector
+ages for the rotated/shifted images and
+representing the original motionless image to be approximated
+(with mean removed). The approximation error is defined as
+the mean of the absolute difference in voxel intensity between
+and the linear combination of
+the original motionless image
+the basis images weighted by the estimated vector . We then
+changed the motion parameters in generating the moved volume
+that was the center of the subsequently generated rotated/shifted
+images, in order to evaluate the range of rigid-body transformation that can be well approximated using the basis images.
+For a simple yet informative illustration, we changed the motion parameters for the moved volume only in one dimension,
+that is, either the shift along axis or the rotation around axis,
+while motion parameters in the other five dimensions were kept
+to be about half of the maximum rotation or translation of the
+rotated/shifted images (0.12 voxels in translation and 1 in rotation). Fig. 10 demonstrates the approximation error versus shift
+along axis or rotation around axis of the moved volume
+
+Fig. 10. Approximation error using a linear combination of rotated/shifted
+images versus the displacement of the image to be approximated (upper: shift
+along x axis; lower: rotation around z axis). (a) Displacement by translation;
+(b) displacement by rotation.
+
+and compares it with the error obtained by cubic interpolation
+using the known inverse transformation to transform the moved
+volume back. The mean of the absolute difference in voxel intensity between the original motionless image and the moved
+volume was also plotted (dotted line) to quantitatively demonstrate the intensity change caused by pure movement. It can be
+seen that the approximation error kept smaller than CIE even
+when the moved volume, the center of the rotated/shifted images, was displaced approximately 0.75 voxels or 4 away from
+the original motionless image, suggesting that images generated by any combination of rotations and translations within a
+relatively large range (much larger than the assumed possible
+displacement between the correct image and the image grossly
+aligned by the principal axes transformation method for real
+fMRI data) can be well interpolated or extrapolated using a
+linear combination of the rotated/shifted images.
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+Fig. 11. Difference in voxel intensity between the assumed motionless image
+and image after rigid-body movement (dashed line), after cubic interpolation
+with known transformation parameters (dotted line), and after MCICA
+registration (solid line).
+
+39
+
+Fig. 12. Difference in voxel intensity between the assumed motionless image
+and image after between-slice movement (dashed line) and after MCICA
+registration (solid line).
+
+H. MCICA Registration of Real fMRI Data Corrupted With
+Simulated Rigid-Body Motion
+For a real fMRI time-series, one time point in the optimal
+subseries consisting of ten time points with minimized motion
+effects was artificially moved by the same rigid-body motion
+as that in the simulation , , and , and then registered by
+MCICA. The original presumed “motionless” image, thus,
+could be used as the gold standard to evaluate registration
+accuracy. Fig. 11 compares the registration errors produced
+by MCICA and piecewise cubic interpolation with the known
+transformation parameters that reversed the previously applied
+rigid-body motion. For clarity, one of every 200 voxels is
+plotted. Note that across the whole image, the errors produced
+by MCICA were considerably smaller than that of cubic
+interpolation.
+I. MCICA Registration of Real fMRI Data Corrupted With
+Simulated Between-Slice Motion
+Fig. 12 demonstrates the registration results obtained
+by MCICA for between-slice movements. To produce between-slice head motion, the rigid-body motion parameters
+were multiplied by 0.6 for 1–8 slices, multiplied by 0.8 for
+9–16 slices, multiplied by 1 for 17–24 slices, and multiplied by
+1.2 for the remaining slices. Motion effects, thus, became more
+significant as the slice index got larger. The registration error,
+however, was not noticeably increased across the slices, with
+the net result similar to that for rigid-body motion correction in
+Fig. 11.
+J. Motion Correction of Real fMRI Time-Series
+
+Fig. 13. Motion estimation in prealignment and selection of reference
+volumes for a normal data and a stroke data. (a) Translation; (b) rotation;
+(c) mean discrepancy.
+
+Finally, MCICA was run on two actual fMRI time-series
+made up of 65 3-D images acquired every 3 s. One time-series
+was acquired from a normal subject whose head motion during
+the image acquisition was estimated to be relatively small. The
+other time-series was acquired from a stroke subject and was
+corrupted with significant task-correlated and task-uncorrelated motion. The six rigid-body motion parameters estimated
+from prealignment (principal axes transformation method)
+between the first time point and the subsequent time points
+
+for the two time-series are plotted in Fig. 13. Specifically, for
+a rigid-body transformation represented by a standard homo(see Appendix B), shifts along , and
+geneous matrix
+axis are estimated as
+,
+, and
+voxels,
+respectively, and rotations around , and axis are estimated
+,
+, and
+as
+radiances, respectively,
+where
+is the element at the
+row and
+column of
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+40
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+Fig. 15. Comparison of MI between the first time point and subsequent time
+points before and after MCICA motion correction for a stroke data.
+Fig. 14. Comparison of activated areas detected by simple correlation before
+and after MCICA motion correction for a normal data and a stroke data.
+
+the transformation matrix . The time point with the lowest
+overall discrepancy to all other time points in the time-series
+was then selected. The selected time point, together with nine
+time points which had the lowest discrepancies to this selected
+time point, formed the optimal reference ensemble and are
+marked by stars in Fig. 13. The resultant mean discrepancies
+between this selected time point and each time point in the
+time-series are also demonstrated. It is clear that the stroke
+data set contained much larger motion than the normal data set
+whose motion was typically smaller than 0.08 voxels.
+The correlation between the time course of each voxel in the
+brain and the task-rest behavioral paradigm was calculated for
+the two time-series before and after MCICA registration. The
+voxels with correlations higher than 0.5 were regarded as “activated” and are highlighted in Fig. 14. For the data set from the
+normal subject with minimal motion effects, similar “activated”
+voxels in the primary motor area (right-hand side of the brain)
+and the supplementary motor area were detected both before and
+after registration. In contrast, for the data corrupted with larger
+motion, the ‘activated’ voxels in the expected area could not be
+detected, and emerged after the data was registered by MCICA.
+In addition, although MI was not explicitly optimized, preprocessing with MCICA resulted in consistently increased MI
+between the first time point and all subsequent time points in the
+time-series (Fig. 15).
+MCICA was further run on 15 normal data sets and 15 stroke
+data sets, each time-series, made up of 65 3-D images acquired
+every 3 s. The average of the MI (AMI) between the first time
+point and all subsequent time points was then calculated for each
+time-series before and after motion correction and is plotted
+versus the data set index in Fig. 16. It can be seen that the AMI
+was consistently increased for all data sets after MCICA registration. For some stroke data sets that were corrupted with
+serious motion and, hence, had a relatively low AMI, preprocessing the data with MCICA significantly increased the AMI.
+
+Fig. 16. Comparison of AMI before and after MCICA motion correction for
+15 normal data sets and 15 stroke data sets. (a) Normal data sets; (b) stroke data
+sets.
+
+VII. DISCUSSION
+We have proposed an objective function for motion correction
+in fMRI time series which appears to have many desirable properties. Superficially, this criterion is similar to objective functions based on MI [15], [16], as both use higher order statistics
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+of images, rather than second-order statistics to define the objective function. However, a major difficulty in implementing
+MI contrast functions is the requirement for estimating probability distributions. The most straightforward way to estimate
+the probability distribution of image intensities is via histogram
+approximation [18], [19], which is discontinuous with respect to
+spatial transformation parameters due to the inherent rounding
+process in intensity binning. To overcome this discontinuity,
+Parzen windowing for continuous PDF estimation from the discrete samples [15] and PV interpolation which distributes the
+contribution of each sample to the joint histogram over all eight
+neighboring entries [20] have been proposed, both of which result in increased computational complexity. In contrast, the pro, is calculated directly from image
+posed criterion,
+intensities without the need to explicitly estimate the high-dimensional probability density functions. Clustering or binning
+process, which adds one level of indirectness to translate the
+accuracy of the image to the measure metric, is avoided in the
+.
+estimate of
+The main benefit of the proposed criterion over MI is that
+it effectively allows several representative volumes to simultaneously act as reference volumes. MI is difficult to specify for
+three or more volumes simultaneously, as the number of points
+required for accurate PDF estimations grows exponentially. The
+to incorporate, in a practical fashion, an enability of
+semble of reference volumes, is novel, and allows the changes
+in fMRI signals due to activation to be separated from changes
+due to motion.
+A simultaneous registration and activation detection method
+(SRA) was proposed to decouple motion effects from activation
+effects in fMRI time-series in [28]. Decrease in the number of
+false-positive and false-negative activations by accounting for
+the intensity changes due to the BOLD signal has been demonstrated. However, implementation of SRA requires prior knowledge of the time courses of the stimuli and appropriate additional constraints need to be devised when different stimulus
+or nonstimulus regressors are incorporated. In contrast, modeling of nonmotion related intensity variability in fMRI data is
+flexible in MCICA. No prior knowledge about the brain processes is assumed and few modifications on the MCICA algorithm are required for data sets with different underlying experimental paradigm.
+We demonstrated with simulations that the performance of
+MCICA was still robust even when the number of ICA components extracted was mis-specified or a significant number of the
+reference volumes themselves were corrupted with random motion. MCICA, therefore, is suitable for motion correction of a
+variety of real fMRI data sets where the number of underlying
+sources may not be easily determined and/or a suboptimal ensemble of volumes must be used as the reference volumes.
+One important difference between fMRI motion correction
+and general image registration is that motion amplitude in an
+fMRI time-series is usually relatively small, i.e., only a small
+fraction of a voxel. The geometric operation that aligns images,
+therefore, is required to be high-quality to allow for a reliable
+analysis on the registered data. That is to say, it is not enough
+that the geometric alignment be correctly specified; it is also
+crucial that it be correctly performed, because accurate geomet-
+
+41
+
+rical transformation does not guarantee accurate image intensity estimation. There is no absolute truth regarding the intensity values between grids given the samples on grids and, therefore, any general interpolation kernels, including the piecewise
+cubic Hermite interpolation kernel used in our experiment, need
+some underlying assumptions about the image to be interpolated which may not hold in real applications. Interpolating the
+images that do not satisfy the assumed conditions using a general nonadaptive interpolation model, even when the geometrical transformation is perfectly known, may result in an inaccurate estimation of intensity values between grids and possibly
+introduces serious artifacts in the interpolated images, such as
+aliasing, blocking and blurring. In the fMRI data, the marked
+difference in intensities of voxels near the brain edge represents an inherent discontinuity corresponding to high frequencies and affects the performance of any nonadaptive interpolation scheme assuming the limited bandwidth of the image to be
+interpolated [29].
+In MCICA, we performed a dense search for the basis images in the limited range of the possible transformation needed.
+Our results demonstrate that the LMS linear combination of
+the rotated/shifted images achieved lower mean-square error
+than cubic interpolation in approximating images generated by
+any combination of rotations and translations within a relatively
+large range. Nevertheless, in real registration applications, we
+do not have the “correct” image to calculate the LMS weights for
+the basis images. MCICA incorporates information from multiple reference volumes to design the data-adaptive linear operator , which maintains the maximum independence among
+the extracted ICA components and, hence, minimizes the spurious interpolation artifacts affecting the statistical properties of
+the registered ensemble. It was further demonstrated that the
+registered image achieved higher fidelity to the original image
+in terms of LMS error, further supporting our argument that
+MCICA minimizes the spurious artifacts introduced by interpolation to the registered image. Although interpolation error
+is present in each basis image, it can be compensated to some
+degree by an optimal linear operator, i.e., the motion-compensation vector estimated by MCICA. It is to be pointed out that the
+MAE for the conventional interpolation was a result of two interpolations, one when simulating motion and one when correcting
+motion. Nevertheless, this had little effect on the comparison of
+the registration performance because MCICA also operated on
+the artificially moved image that contained interpolation error
+and the registration result of MCICA was compared with the
+original motionless image.
+Data-adaptive filtering operation also helped MCICA achieve
+between-slice motion correction (Fig. 12), which could not be
+compensated by pure geometrical rigid-body transformation.
+Moreover, data-adaptive filter may cause less serious interpolation-artifacts on mutual-information-based measure metrics
+than data-consistent interpolation kernel. It has been demonstrated that interpolation can cause spurious fluctuations in MI
+estimates for multimodality registration when the voxel grids
+have coinciding periodicities and are nearly aligned [30], [31].
+This spurious fluctuation was not observed in the proposed objective function when it was plotted as a function of the displacement and data-consistent cubic interpolation was used to
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+42
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+generate the moved volume (Fig. 4). This may be attributed
+to two factors: 1) unimodality registration is less susceptible
+to interpolation-related artifacts than multimodality registration
+because the joint entropy increases so rapidly with the displacement that the interpolation-related artifact is too small to be noticed; 2) there is no inherent binning or clustering in estimating
+so that the confounding factor of histogram dispersion on the measure metric is avoided. How the proposed objective function works for more noisy data where the spurious
+fluctuation is supposed to become more pronounced [30] and
+how the data-adaptive filter helps alleviate this problem requires
+further investigation.
+Another potential advantage of MCICA in achieving nonrigid-body motion correction is that the proposed objective
+, is calculated as the approximate expecfunction,
+tation of a random variable, of which each voxel in the fMRI
+image is treated as an independent realization. We, therefore,
+have the flexibility in choosing suitable subsets of voxels that
+are likely to be helpful for motion estimation to obtain the
+)
+time course matrix (the inverse of the unmixing matrix
+that is common to all voxels. For an image containing grossly
+corrupted data, some severely affected voxels may be treated as
+missing data. The registered image can then be reconstructed
+as the linear summation of the underlying independent components (which can be estimated from other motion-free images)
+weighted by the estimated activation weights. This property
+will be explored in a separate report.
+We have shown how the intrinsic statistical properties of an
+ensemble of images can be used for motion correction. Since
+the ICA components can also be simultaneously extracted this
+is a first step toward combining motion correction and statistical analysis in a coherent fashion. We anticipate that this will
+ultimately result in more reliable isolation and reproducibility of
+task-related activity. In addition, those motion effects, for which
+rigorous estimation in real (i.e., nonphantom) data is difficult to
+be determined, e.g., spin-history effect, is expected to be better
+handled by this statistical approach, but this will require further
+rigorous comparisons beyond the scope of this report.
+Currently the proposed method requires a large repertoire of
+basis volumes. While we note these basis volumes could be efficiently calculated in a parallel fashion, there may be better ways
+to construct the basis volumes, especially for big motions, where
+on one hand a dense generation of representative rotated/shifted
+images may be computationally impractical; on the other hand,
+downsampled basis images can lead to poor registration results.
+In addition, compensation for more complex deformation/
+transformation, e.g., local deformations due to cardiac or respiratory pulsation, may require more sophisticated models that
+explicitly define the assumed deformation space. The proposed
+, then can be maximized with respect to the
+criterion,
+associated parameters to compensate for specific kinds of presumed motion effects. This is currently under exploration. Since
+the MCICA method corrects for motion by taking a linear combination of basis images, presumably it would be possible to
+choose grossly inappropriate images. Since we create basis images by translating and rotating around the least-squares motion
+estimate, which is observed to be fairly accurate for intrasubject
+fMRI time-series, this seems unlikely. However, we note that for
+
+multimodal or inter subject images that are more pronouncedly
+different, the principal axes transformation method may not be
+able to bring the preprocessed image into the sampling range
+of the rotated and/or shifted images. In this case, more sophisticated and accurate preprocessing method may be required.
+It is to be pointed out that motion effects within fMRI data
+cannot be removed by naively discarding the motion-related
+ICA component(s). Since ICA tries to produce components
+that are as spatially independent as possible, the resulted motion-related components tend to account only for the portion of
+motion that is spatially independent of the task-related components. Discarding the motion-related components is, therefore,
+not capable of reliably removing all motion effects, and still
+accurately assessing the task-related components. Empirically,
+we have observed that less than 50% of the total motion effects
+were compensated by simply discarding the motion-related
+component(s).
+MCICA appears to be a means to make ICA analysis of fMRI
+data more robust. If a data set does not contain much motion
+except for slight movements at a few time points, ICA algorithm may handle this by isolating a couple of motion-related
+ICA components whose spatial distributions and time courses
+reflect the underlying movement. However, larger and more frequent head motion may significantly degrade the ability of ICA
+to extract low-energy task-related signals. In such instances,
+the dominant extracted ICA components may be motion-related
+and, thus, MCICA may prove a significant benefit over ICA in
+these instances.
+VIII. CONCLUSION
+A novel MCICA-based 3-D image registration method for the
+alignment of fMRI time-series is described in this paper. The
+proposed method implicitly separated signal changes arising
+form stimuli or other sources from signal variability due to motion and, hence, motion correction was relatively invariant to
+activation level. Interpolation errors were minimized by constructing the registered image from linear combinations of basis
+images, resulting in higher registration accuracy (fidelity to the
+original) than piecewise cubic Hermite interpolation with perfect motion estimation. Moreover, between-slice motion was accurately corrected with the proposed method. We suggest that
+MCICA represents a step toward robust and accurate method
+for fMRI motion correction.
+APPENDIX
+A. Proof of the Dependence of Source Estimation for Data
+Modeled in (1) When it is Corrupted With Motion
+time points of
+For simplicity, assume that the first
+an fMRI time-series are corrupted with motion. Then, for the
+motion-affected data, the observed fMRI signal for the
+th time point is
+
+where
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+LIAO et al.: INFORMATION-THEORETIC CRITERION FOR INTRASUBJECT ALIGNMENT OF FMRI TIME SERIES
+
+(I.1)
+Here,
+represents the motion effect for the th time point that
+cannot be explained by a linear combination of the original in. It was noticed in the
+dependent components
+real fMRI data that the sharp contrast at the brain edge typically resulted in a movement effect significantly different from
+normal brain activations in their spatial patterns and, hence, motion effects could not be easily described as a linear combination of the original sources of brain activations. It is, therefor the first
+time
+fore, a plausible assumption that
+points that are corrupted with motion. We further assume that
+are independent of
+. This
+is because motion effects are essentially the difference between
+an image and its moved version and should be relatively independent of the original image. Empirically, the normalized MI
+and the original source
+could
+between the motion effect
+be as low as 0.05, which was comparable to that estimated from
+and
+simulated independent random variables. Moreover,
+(
+,
+) are modeled as mutually independent for
+,
+which is plausible when either the head motion or the brain
+signal is different for different time points corrupted with motion. In addition, it is assumed that there is at most one Gaussian
+, which is plaudistribution for the sources
+sible because the fMRI signals in our experiments are typically
+are
+super-Gaussian. Also, motion effects
+in general non-Gaussian. They have longer tails and are more
+sharply peaked than Gaussians. Based on this motion model,
+we will show that the recovered source estimation by a simple
+linear inverse (a nonsingular unmixing matrix) will in general
+have more dependent elements.
+, the recovered source
+For a full-rank unmixing matrix
+estimation is
+(I.2)
+is an
+matrix collecting the coefficients
+where
+(
+,
+) in (I.1), and
+is an
+column vector collecting the motion effects
+.
+for
+, (I.2) is equivalent to
+Considering that
+(I.3)
+is an
+matrix consisted of the first
+where
+columns of the unmixing matrix
+, and
+is an
+column vector comprising the
+nonzero motion effects
+for the first time points. The conclusion that
+the elements of the source estimation in (I.3) are in general
+dependent comes directly from the following theorem:
+Skitovich–Darmois Theorem (1953): Define the two random
+and
+as
+variables
+(I.4)
+are independent random variables. Then, if
+and
+where
+are independent, all variables
+for which
+are
+Gaussian. An alternative statement of Darmois’ theorem that
+is more helpful in explaining ICA concept is: for independent
+with at most one Gaussian
+random variables
+
+43
+
+and
+in (I.4) are independent if and only if
+distribution,
+for all
+.
+From Darmois’ theorem, in order to achieve independent
+source estimation in (I.3), at most one nonzero entry should
+. The unmixing
+exist in each column of the matrix
+, therefore, can only take the form of the inverse
+matrix
+up to permutation and scaling. In addition,
+of the matrix
+time points
+as shown in (I.3), the motion effects at the first
+additional independent random variables
+are equivalent to
+should
+added to the observations, hence, the submatrix
+also have at most one nonzero entry in each column. Since
+is invertible, there should be exactly one nonzero entry
+in each column and at most one nonzero entry in each row of
+. In mathematical representation, for the
+the submatrix
+th
+column of the unmixing matrix
+, there is
+one and only one nonzero entry at the th row, and
+for
+. This requires that the mixing matrix
+take the special form: for
+, the th column
+has one and only one nonzero entry at the th row. In
+of
+motion-corrupted time
+another words, for the data with
+points, an independent source estimation can be achieved only
+motion-corrupted time points, there is at
+if for each of the
+least one nonoverlapping element in the original source that
+solely contributes to that motion-corrupted time point. Since
+is not of such a special form, a
+typically the mixing matrix
+simple linear inverse is generally not able to produce exactly
+independent source estimation for the motion-corrupted data
+modeled in (I.1).
+Similar reasoning applies to the nonsquare case where
+ICA is performed on fewer number of observations
+in (I.1) than the number of
+true underlying sources . (I.3), thus, becomes
+(I.5)
+is an invertible
+unmixing matrix,
+is an
+where
+matrix comprising the first rows of the mixing matrix ,
+is an
+matrix consisted of the first columns
+and
+of the unmixing matrix
+. Note that both
+and
+are full-rank (rank and rank , respectively) due to the reand unmixing
+quirement of invertibility on the mixing matrix
+. In the nonsquare case, the independent source estimatrix
+mation is in general unobtainable even when there is no motion
+, unless the nonsquare mixing matrix
+takes
+effect
+submatrix
+the special form that it contains a full-rank
+and any other column in
+is simply a scaled version of some
+(condition 1, in which case an apcolumn in the submatrix
+propriate linear combination of several independent sources in
+can be extracted as an single source). Nevertheless, the point
+will impose
+here is that the presence of motion effects
+needs to take
+extra requirements on the form the matrix
+in order to achieve independent source estimation. That is, beof the unmixing masides condition 1, for the submatrix
+, which is the inverse of the submatrix
+, there should
+trix
+be exactly one nonzero entry in each column and at most one
+nonzero entry in each row (condition 2). The requirement on the
+for the achievability of indepennonsquare mixing matrix
+dent source estimation, thus, become more stringent for a mo, the derived
+tion-corrupted data, meaning that for a given
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+44
+
+IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 24, NO. 1, JANUARY 2005
+
+ICA component tends to be more dependent for the data corrupted with motion, and the MI among the nonlinear functions
+potentially increases.
+of the extracted ICA components
+For example, it is possible that independent source estimation
+is obtainable for the data free of motion, but no longer obtainsatisfies
+able after the data is corrupted with motion (when
+condition 1 but not condition 2). The opposite situation, however, never holds.
+
+[5] D. L. Collins, A. C. Evans, C. Holmes, and T. M. Peters, “Automatic
+3D segmentation of neuro-anatomical structures from MRI,” Inform.
+Process. Med. Imag., pp. 139–152, 1995.
+[6] F. Maes, D. Vandermeulen, and P. Suetens, “Comparative evaluation of
+multiresolution optimization strategies for multimodality image registration by maximization of mutual information,” Med. Image Anal., pp.
+373–386, 1999.
+[7] L. Freire and J. F. Mangin, “Motion correction algorithms may create
+spurious brain activations in the absence of subject motion,” NeuroImage, vol. 14, pp. 709–722, 2001.
+[8] L. C. Maas and P. F. Renshaw, “Post-registration spatial filtering to reduce noise in function MRI data sets,” Magn. Reson. Imag., vol. 17, no.
+9, pp. 1371–1382, 1999.
+[9] M. J. McKeown, S. Makeig, G. G. Brown, T. P. Jung, S. S. Kindermann,
+A. J. Bell, and T. J. Sejnowski, “Analysis of fMRI data by blind separation into independent spatial components,” Hum. Brain Map., vol. 6, pp.
+160–188, 1998.
+[10] J. F. Cardoso, “Blind signal separation: statistical principles,” Proc.
+IEEE, vol. 86, no. 10, pp. 2009–2025, Oct. 1998.
+[11] A. J. Bell and T. J. Sejnowski, “An information-maximization approach
+to blind separation and blind deconvolution,” Neural Computation, vol.
+7, no. 6, pp. 1004–1034, 1995.
+[12] A. Hyvarinen and E. Oja, “A fast fixed-point algorithms for independent
+component analysis,” Neural Computation, vol. 9, no. 7, pp. 1483–1492,
+1997.
+[13] P. Comon, “Independent component analysis,” in Proc. Int.. Signal Processing Workshop High-Order Statistics, 1991, pp. 111–120.
+[14] O. Friman, J. Carlsson, P. Lundberg, M. Borga, and H. Knutsson, “Detection of neural activity in functional MRI using canonical correlation
+analysis,” Magn. Reson. Med., vol. 45, no. 2, pp. 323–330, 2001.
+[15] P. A. Viola, “Alignment by maximization of mutual information,” Ph.D
+thesis, Massachusetts Inst. Technol., Cambridge, MA, 1994.
+[16] A. Collignon, F. Maes, D. Delaere, D. Vandermeulen, P. Suetens, and G.
+Marchal, “Automated multi-modality image registration based on information theory,” Inform. Process. Med. Imag., pp. 263–274, 1995.
+[17] G. Darmois, “Analysis generate des liaisons stochastiques,” Rec. Inst.
+Int. Statist., vol. 21, p. 208, 1953.
+[18] R. Shekhar and V. Zagrodsky, “Mutual information-based rigid and nonrigid registration of ultrasound volumes,” IEEE Trans. Med. Imag., vol.
+21, no. 1, pp. 9–22, Jan. 2002.
+[19] P. J. Slomaka, J. Mandel, D. Downey, and A. Fenster, “Evaluation of
+voxel-based registration of 3D power doppler ultrasound and 3D magnetic resonance angiographic images of carotid arteries,” Ultrasound
+Med. Biol., vol. 27, no. 7, pp. 945–955, 2001.
+[20] F. Maes, A. Collignon, D. Vandermeulen, G. Marchal, and P. Suetens,
+“Multimodality image registration by maximization of mutual information,” IEEE Trans. Med. Imag., vol. 16, no. 2, pp. 187–198, Apr. 1997.
+[21] J. L. Boes and C. R. Meyer, “Multi-variate mutual information for registration,” in Lecture Notes in Computer Science. Berlin, Germany:
+Springer-Verlag, 1999, vol. 1679, pp. 606–612.
+[22] B. S. Gottfried, Introduction to Optimization Theory. Englewood
+Cliffs, NJ: Prentice-Hall, 1973.
+[23] K. J. Arrow, L. Hurwicz, and H. Uzawa, Studies in Linear and Nonlinear
+Programming. Stanford, CA: Stanford Univ. Press, 1958.
+[24] M. J. McKeown, Deterministic and Stochastic Features of fMRI Data:
+Implications for Data Averaging Advances in Exploratory Analysis
+and Data Modeling in Functional Neuroimaging, F. T. Sommer and A.
+Wichert, Eds. Cambridge, MA: MIT Press, 2002.
+[25] N. M. Alpert, J. F. Bradshaw, D. Kennedy, and J. A. Correia, “The principal axes transformation—a method for image registration,” J. Nucl.
+Med., vol. 31, pp. 1717–1722, 1990.
+[26] K. E. Atkinson, An Introduction to Numerical Analysis. New York:
+Wiley, 1988.
+[27] R. L. Burden and J. D. Faires, Numerical Analysis. Pacific Grove, CA:
+Brooks/Cole, 1997.
+[28] J. Orchard, C. Greif, G. H. Golub, B. Bjornson, and M. S. Atkins, “Simultaneous registration and activation detection for fMRI,” IEEE Trans.
+Med. Imag. (Special Issue on Medical Image Registration), no. 11, pp.
+1427–1435, Nov. 2003.
+[29] N. Lam, “Spatial interpolation methods: a review,” Amer. Cartographer,
+vol. 10, no. 2, pp. 129–149, 1983.
+[30] J. P. W. Pluim, A. J. B. Maintz, and M. A. Viergever, “Interpolation
+artifacts in mutual information-based image registration,” Comput. Vis.
+Image Understanding, vol. 77, pp. 211–232, 2000.
+[31] J. Tsao, “Interpolation artifacts in multimodality image registration
+based on maximization of mutual information,” IEEE Trans. Med.
+Imag., vol. 22, no. 7, pp. 854–864, Jul 2003.
+
+B. Preprocessing of fMRI Data
+To determine the optimal ensemble of ten “relatively motionless” time points, the mean discrepancy between two volumes
+was calculated for each pair of time points in an fMRI time-series. The mean discrepancy between two volumes is defined
+as the average of the coordinate displacements between corresponding voxels in the two images across the whole brain
+
+(II.1)
+is the number of voxels in the brain area,
+is
+where
+is the
+the coordinate of a voxel in the first image, and
+coordinate of the corresponding voxel in the second image. The
+correspondence between two images is determined by the regular principal axes transformation method [25]. The principal
+axes of inertial (referred as principal axes of intensity in our application) are the orthogonal axes about which the moments of
+inertial of a rigid body are minimized. If two objects are identical up to translation and rotation, they can be exactly registered by bringing their center of mass and principal axes into
+coincidence. If two bodies are similarly shaped, they can be approximately aligned by this process. In particular, the standard
+homogeneous transformation matrix to align one image with
+the center of mass
+and principal axes of intensity
+(
+,
+2, 3) to another image with the center of mass and principal
+(
+, 2, 3) is calculated as
+axes of intensity
+
+(II.2)
+The time point with the lowest overall discrepancy to all
+other time points in the time-series was selected. The selected
+time point, together with nine time points which had the lowest
+discrepancies to this selected time point, formed the optimal
+ensemble.
+REFERENCES
+[1] J. V. Hajnal, R. Myers, A. Oatridge, J. E. Schwieso, I. R. Young, and G.
+M. Bydder, “Artifacts due to stimulus correlated motion in functional
+imaging of the brain,” Magn. Reson. Med., vol. 31, pp. 283–291, 1994.
+[2] K. J. Friston, P. Jezzard, and R. Turner, “Analysis of functional MRI
+time-series,” Hum. Brain Map., vol. 2, pp. 69–78, 1994.
+[3] S. Grootoonk, C. Hutton, J. Ashburner, A. M. Howseman, A. M.
+Josephs, O. Rees, G. K. J. Friston, and R. Turner, “Characterization
+and correction of interpolation effects in the realignment of fMRI time
+series,” NeuroImage, vol. 11, pp. 49–57, 2000.
+[4] R. P. Woods, S. T. Grafton, C. J. Holmes, S. R. Cherry, and J. C. Mazziotta, “Automate image registration: I. general methods and intrasubject,
+intramodality validation,” J. Comput. Assist. Tomogr., vol. 22, no. 1, pp.
+139–152, 1998.
+
+Authorized licensed use limited to: The University of British Columbia Library. Downloaded on April 07,2026 at 18:40:30 UTC from IEEE Xplore. Restrictions apply.
+
+

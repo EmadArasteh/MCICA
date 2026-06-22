@@ -1,0 +1,6 @@
+FSL=6.0.7.19
+HCP_Pipelines=Post-v5.0.0-2463d59
+OneStepResampling_sha256=5916767340958dead222101466a5207437ff08cddab3b3e318d5c9cf75590066
+GradientDistortionCoeffs=NONE
+wb_resample=FALSE
+interpolation=FSL_applywarp_spline

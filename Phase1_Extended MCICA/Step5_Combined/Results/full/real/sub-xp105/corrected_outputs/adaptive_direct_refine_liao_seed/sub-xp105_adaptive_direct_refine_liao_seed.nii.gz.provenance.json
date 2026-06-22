@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T08:57:10.519504+00:00",
+  "dataset": "real",
+  "subject": "sub-xp105",
+  "method": "adaptive_direct_refine_liao_seed",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs/sub-xp105/func/sub-xp105_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/real/sub-xp105/corrected_outputs/adaptive_direct_refine_liao_seed/sub-xp105_adaptive_direct_refine_liao_seed.nii.gz",
+  "git_commit": "unknown",
+  "pid": 443143,
+  "content_sha256": "1b70504b2cf1be9e313600e781137a9662fe872a6516779a2304e4c9107fa67e",
+  "profile": "full"
+}

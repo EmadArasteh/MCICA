@@ -1,0 +1,71 @@
+schema_version: 1
+gate: J
+analysis:
+  mode: no-gdc-sensitivity
+  hcp_parity: false
+  label: NO-GDC SENSITIVITY / NON-PARITY
+primary_analysis:
+  method: fixed-template volumetric dual regression
+  template_policy: locked identical templates for H0 and D0
+  template_variance_normalization: true
+  reference_fd: official HCP movement trace
+  fd_sensitivity: AFNI 3dvolreg deferred until a real-data smoke is authorized
+component_metrics:
+  lags: [-1, 0, 1]
+  gm_concentration_higher_is_better: true
+  wm_concentration_lower_is_better: true
+  csf_concentration_lower_is_better: true
+  edge_concentration_lower_is_better: true
+tissue_and_edge:
+  edge_erosion_iterations: 1
+  map_threshold_abs_z: 2.3
+motion:
+  power_fd_head_radius_mm: 50.0
+  jenkinson_fd_head_radius_mm: 80.0
+signal_preservation:
+  report:
+    - spatial_fwhm_mm
+    - edge_sharpness_normalized
+    - temporal_sd_median
+    - tsnr_median
+    - lag1_autocorrelation_median
+    - effective_temporal_dof
+    - network_amplitude
+    - gm_bold_variance
+    - failed_or_censored_frames
+stage1_technical_guardrails:
+  interpretation: warnings for Stage-1 technical validation, not confirmatory efficacy cutoffs
+  max_spatial_fwhm_increase_fraction: 0.10
+  max_edge_sharpness_loss_fraction: 0.10
+  max_temporal_sd_loss_fraction: 0.15
+  max_tsnr_loss_fraction: 0.10
+  max_effective_dof_loss_fraction: 0.10
+  max_gm_variance_loss_fraction: 0.15
+  max_failed_or_censored_fraction: 0.01
+technical_acceptance:
+  minimum_frames: 20
+  completion_rate_minimum: 0.90
+  require_finite_primary_metrics: true
+  require_identical_branch_geometry: true
+  require_resampling_audit_pass: true
+  fail_on_lr_flip: true
+  fail_on_invalid_transform: true
+missing_values:
+  serialized_value: NA
+  imputation: forbidden
+  primary_metric_missing: fail
+  optional_resource_metric_missing: retain NA with reason
+outputs:
+  - component_metrics.tsv
+  - subject_summary.tsv
+  - motion_metrics.tsv
+  - reproducibility_metrics.tsv
+  - runtime_metrics.tsv
+  - resource_metrics.tsv
+  - failures.tsv
+  - analysis_config.yaml
+  - output_validation.json
+  - technical_qc.json
+  - qc_report.md
+authorization:
+  real_data_metrics: NOT YET AUTHORIZED

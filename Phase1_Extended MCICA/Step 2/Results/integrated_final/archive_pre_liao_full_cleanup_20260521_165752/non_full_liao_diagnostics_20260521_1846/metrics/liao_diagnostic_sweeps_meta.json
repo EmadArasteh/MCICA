@@ -1,0 +1,35 @@
+{
+  "seed": 20260521,
+  "motion": [
+    0.44999998807907104,
+    -0.30000001192092896,
+    0.25,
+    1.2000000476837158,
+    -0.699999988079071,
+    0.5
+  ],
+  "controls": [
+    {
+      "setting": "corrupted",
+      "SSIM": 0.9602269530296326,
+      "MAE": 0.026369988918304443,
+      "MSE": 0.0011950902407988906
+    },
+    {
+      "setting": "oracle_inverse",
+      "SSIM": 0.9577625393867493,
+      "MAE": 0.007949655875563622,
+      "MSE": 0.0005033633788116276
+    }
+  ],
+  "csvs": [
+    "synthetic_controls.csv",
+    "pca_component_sweep.csv",
+    "voxel_budget_sweep.csv",
+    "optimization_step_sweep.csv",
+    "constraint_ablation.csv",
+    "basis_source_ablation.csv",
+    "transform_direction_ablation.csv",
+    "reference_contamination_ablation.csv"
+  ]
+}

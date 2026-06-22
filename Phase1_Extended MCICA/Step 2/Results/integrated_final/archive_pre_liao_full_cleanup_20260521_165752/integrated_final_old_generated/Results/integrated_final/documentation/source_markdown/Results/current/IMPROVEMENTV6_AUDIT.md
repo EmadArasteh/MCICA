@@ -1,0 +1,220 @@
+# ImprovementV6 Audit
+
+- Result root: `/scratch/earasteh/MCICA/Step 2/Results/current`
+- Subjects detected: 10 (sub-xp101, sub-xp102, sub-xp103, sub-xp104, sub-xp105, sub-xp106, sub-xp107, sub-xp108, sub-xp109, sub-xp110)
+- Corrected-output methods detected: corrupted, oracle_motion, baseline_mcica, amortized_current, amortized_expanded, flow_mcica, adaptive_static, adaptive_iterative, adaptive_direct_refine, adaptive_hybrid, fsl_mcflirt, fsl_mcflirt_refmean, fsl_mcflirt_refmean_sinc, adaptive_direct_refine_v2_ncc, adaptive_direct_refine_v2_mi, adaptive_direct_refine_v2_activation_aware
+
+## Thesis-style figures already on disk
+- `figures/expanded/adaptive_direct_v2_beta_maps.png` — in current PDF manifest
+- `figures/expanded/adaptive_direct_v2_tradeoff.png` — in current PDF manifest
+- `figures/expanded/adaptive_iterative_v2_ancestry.png` — in current PDF manifest
+- `figures/expanded/cc_traces/fig_cc_sub-xp101.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp102.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp103.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp104.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp105.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp106.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp107.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp108.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp109.png` — supplementary/on disk only
+- `figures/expanded/cc_traces/fig_cc_sub-xp110.png` — supplementary/on disk only
+- `figures/expanded/convergence_adaptive_direct_v6.png` — in current PDF manifest
+- `figures/expanded/convergence_adaptive_iterative_v6.png` — in current PDF manifest
+- `figures/expanded/convergence_baseline_mcica_v6.png` — in current PDF manifest
+- `figures/expanded/distance_binned_fc_v6.png` — in current PDF manifest
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp101.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp102.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp103.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp104.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp105.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp106.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp107.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp108.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp109.png` — supplementary/on disk only
+- `figures/expanded/distance_fc/fig_dist_fc_sub-xp110.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp101.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp102.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp103.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp104.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp105.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp106.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp107.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp108.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp109.png` — supplementary/on disk only
+- `figures/expanded/fc_distribution/fig_fc_sub-xp110.png` — supplementary/on disk only
+- `figures/expanded/fig13b_ssim_vs_rhoC_bootstrap.png` — in current PDF manifest
+- `figures/expanded/fig14b_washing_leakage_bootstrap.png` — in current PDF manifest
+- `figures/expanded/fig_cc_aggregate.png` — supplementary/on disk only
+- `figures/expanded/fig_dist_fc_aggregate.png` — supplementary/on disk only
+- `figures/expanded/fig_fc_all_methods_overlay.png` — in current PDF manifest
+- `figures/expanded/fig_fc_group_level.png` — in current PDF manifest
+- `figures/expanded/fig_fc_summary_bars.png` — supplementary/on disk only
+- `figures/expanded/fig_mae_aggregate_bar.png` — in current PDF manifest
+- `figures/expanded/fig_mean_displacement.png` — supplementary/on disk only
+- `figures/expanded/fig_mean_pairwise_mi.png` — supplementary/on disk only
+- `figures/expanded/fig_mi_over_time_aggregate.png` — supplementary/on disk only
+- `figures/expanded/fig_motion_stratified.png` — in current PDF manifest
+- `figures/expanded/fig_multicriteria_ranking.png` — in current PDF manifest
+- `figures/expanded/fig_pareto_rhoC_runtime.png` — in current PDF manifest
+- `figures/expanded/fig_pareto_ssim_runtime.png` — in current PDF manifest
+- `figures/expanded/fig_signed_residuals.png` — in current PDF manifest
+- `figures/expanded/fig_subject_qc_violins.png` — supplementary/on disk only
+- `figures/expanded/high_motion_stress_v6.png` — in current PDF manifest
+- `figures/expanded/mae_ratio_to_oracle_floor_v6.png` — in current PDF manifest
+- `figures/expanded/mae_traces/fig_mae_sub-xp101.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp102.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp103.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp104.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp105.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp106.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp107.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp108.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp109.png` — supplementary/on disk only
+- `figures/expanded/mae_traces/fig_mae_sub-xp110.png` — supplementary/on disk only
+- `figures/expanded/mae_vs_interpolation_floor_scatter_v6.png` — in current PDF manifest
+- `figures/expanded/mean_pairwise_mi_v6.png` — in current PDF manifest
+- `figures/expanded/mi_over_time_mean_sem.png` — in current PDF manifest
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp101.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp102.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp103.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp104.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp105.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp106.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp107.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp108.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp109.png` — supplementary/on disk only
+- `figures/expanded/mi_traces/fig_mi_over_time_sub-xp110.png` — supplementary/on disk only
+- `figures/expanded/motion_trace_sub-xp101_v6.png` — in current PDF manifest
+- `figures/expanded/objective_failure_flags_v6.png` — in current PDF manifest
+- `figures/expanded/reference_count_sweep_v6.png` — in current PDF manifest
+- `figures/expanded/subject_qc_violins_v6.png` — in current PDF manifest
+
+## Requested V6 criteria status
+- **MI over time**: exists on disk but is missing from current PDF body; expected `figures/expanded/fig_mi_over_time_aggregate.png`
+- **Mean pairwise MI**: exists on disk but is missing from current PDF body; expected `figures/expanded/fig_mean_pairwise_mi.png`
+- **Motion traces**: exists and appears in current report body; expected `figures/expanded/motion_trace_sub-xp101_v6.png`
+- **Interpolation-floor MAE**: exists and appears in current report body; expected `figures/expanded/fig_mae_aggregate_bar.png`
+- **Distance-dependent FC**: exists on disk but is missing from current PDF body; expected `figures/expanded/fig_dist_fc_aggregate.png`
+- **Subject QC**: exists on disk but is missing from current PDF body; expected `figures/expanded/fig_subject_qc_violins.png`
+- **Convergence/failure**: exists and appears in current report body; expected `figures/expanded/convergence_baseline_mcica_v6.png`
+- **Reference-count sweep**: exists and appears in current report body; expected `figures/expanded/reference_count_sweep_v6.png`
+- **FSL refmean variants**: exists on disk but is missing from current PDF body; expected `metrics/expanded/fsl_variant_summary_v6.csv`
+- **Direct Refine V2**: exists and appears in current report body; expected `figures/expanded/adaptive_direct_v2_tradeoff.png`
+- **High-motion stress**: exists and appears in current report body; expected `figures/expanded/high_motion_stress_v6.png`
+
+## Metrics available in CSV
+- `metrics/activation_metric_diagnostics.csv`
+- `metrics/activation_metric_sanity.log`
+- `metrics/activation_metric_sanity_summary.json`
+- `metrics/activation_preservation_summary.csv`
+- `metrics/adaptive_iterative_diagnostics_summary.csv`
+- `metrics/basis_interpretability_summary.csv`
+- `metrics/case_metrics.csv`
+- `metrics/expanded/adaptive_direct_v2_selection.csv`
+- `metrics/expanded/adaptive_direct_v2_sweep.csv`
+- `metrics/expanded/adaptive_iterative_v2_summary.csv`
+- `metrics/expanded/convergence_logs_summary_v6.csv`
+- `metrics/expanded/convergence_summary.csv`
+- `metrics/expanded/cross_correlation_sub-xp101.csv`
+- `metrics/expanded/cross_correlation_sub-xp102.csv`
+- `metrics/expanded/cross_correlation_sub-xp103.csv`
+- `metrics/expanded/cross_correlation_sub-xp104.csv`
+- `metrics/expanded/cross_correlation_sub-xp105.csv`
+- `metrics/expanded/cross_correlation_sub-xp106.csv`
+- `metrics/expanded/cross_correlation_sub-xp107.csv`
+- `metrics/expanded/cross_correlation_sub-xp108.csv`
+- `metrics/expanded/cross_correlation_sub-xp109.csv`
+- `metrics/expanded/cross_correlation_sub-xp110.csv`
+- `metrics/expanded/distance_binned_fc_v6.csv`
+- `metrics/expanded/distance_dependent_fc_all_subjects.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp101.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp102.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp103.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp104.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp105.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp106.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp107.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp108.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp109.csv`
+- `metrics/expanded/distance_dependent_fc_sub-xp110.csv`
+- `metrics/expanded/expanded_comparisons_log.txt`
+- `metrics/expanded/failure_flags_v6.csv`
+- `metrics/expanded/fc_distribution_sub-xp101.csv`
+- `metrics/expanded/fc_distribution_sub-xp102.csv`
+- `metrics/expanded/fc_distribution_sub-xp103.csv`
+- `metrics/expanded/fc_distribution_sub-xp104.csv`
+- `metrics/expanded/fc_distribution_sub-xp105.csv`
+- `metrics/expanded/fc_distribution_sub-xp106.csv`
+- `metrics/expanded/fc_distribution_sub-xp107.csv`
+- `metrics/expanded/fc_distribution_sub-xp108.csv`
+- `metrics/expanded/fc_distribution_sub-xp109.csv`
+- `metrics/expanded/fc_distribution_sub-xp110.csv`
+- `metrics/expanded/fc_summary.csv`
+- `metrics/expanded/fsl_commands_v6.txt`
+- `metrics/expanded/fsl_variant_summary_v6.csv`
+- `metrics/expanded/high_motion_stress_v6.csv`
+- `metrics/expanded/improvement_v6_summary.md`
+- `metrics/expanded/mae_interpolation_floor_v6.csv`
+- `metrics/expanded/mae_summary.csv`
+- `metrics/expanded/mae_vs_transformation.csv`
+- `metrics/expanded/mean_absolute_displacement.csv`
+- `metrics/expanded/mean_pairwise_mi.csv`
+- `metrics/expanded/mean_pairwise_mi_v6.csv`
+- `metrics/expanded/mi_over_time_by_subject_method.csv`
+- `metrics/expanded/mi_over_time_sub-xp101.csv`
+- `metrics/expanded/mi_over_time_sub-xp102.csv`
+- `metrics/expanded/mi_over_time_sub-xp103.csv`
+- `metrics/expanded/mi_over_time_sub-xp104.csv`
+- `metrics/expanded/mi_over_time_sub-xp105.csv`
+- `metrics/expanded/mi_over_time_sub-xp106.csv`
+- `metrics/expanded/mi_over_time_sub-xp107.csv`
+- `metrics/expanded/mi_over_time_sub-xp108.csv`
+- `metrics/expanded/mi_over_time_sub-xp109.csv`
+- `metrics/expanded/mi_over_time_sub-xp110.csv`
+- `metrics/expanded/motion_stratified_metrics.csv`
+- `metrics/expanded/motion_trace_residuals_v6.csv`
+- `metrics/expanded/multicriteria_ranking_table.csv`
+- `metrics/expanded/multicriteria_ranking_table.tex`
+- `metrics/expanded/reference_count_sweep_v6.csv`
+- `metrics/expanded/subject_qc_measures.csv`
+- `metrics/expanded/subject_qc_v6.csv`
+- `metrics/fsl_regression_leakage_summary.csv`
+- `metrics/global_summary.csv`
+- `metrics/implementation_audit.csv`
+- `metrics/oracle_ablation_summary.json`
+- `metrics/sub-xp101_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp101_variance_scatter_summary.csv`
+- `metrics/sub-xp102_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp102_variance_scatter_summary.csv`
+- `metrics/sub-xp103_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp103_variance_scatter_summary.csv`
+- `metrics/sub-xp104_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp104_variance_scatter_summary.csv`
+- `metrics/sub-xp105_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp105_variance_scatter_summary.csv`
+- `metrics/sub-xp106_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp106_variance_scatter_summary.csv`
+- `metrics/sub-xp107_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp107_variance_scatter_summary.csv`
+- `metrics/sub-xp108_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp108_variance_scatter_summary.csv`
+- `metrics/sub-xp109_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp109_variance_scatter_summary.csv`
+- `metrics/sub-xp110_fsl_regression_leakage_summary.csv`
+- `metrics/sub-xp110_variance_scatter_summary.csv`
+- `metrics/variance_scatter_summary.csv`
+
+## Metrics newly computed by ImprovementV6
+- `metrics/expanded/mi_over_time_by_subject_method.csv`
+- `metrics/expanded/mean_pairwise_mi_v6.csv`
+- `metrics/expanded/motion_trace_residuals_v6.csv`
+- `metrics/expanded/mae_interpolation_floor_v6.csv`
+- `metrics/expanded/distance_binned_fc_v6.csv`
+- `metrics/expanded/subject_qc_v6.csv`
+- `metrics/expanded/convergence_logs_summary_v6.csv`
+- `metrics/expanded/failure_flags_v6.csv`
+- `metrics/expanded/reference_count_sweep_v6.csv`
+- `metrics/expanded/fsl_variant_summary_v6.csv`
+- `metrics/expanded/adaptive_direct_v2_sweep.csv`
+- `metrics/expanded/adaptive_iterative_v2_summary.csv`
+- `metrics/expanded/high_motion_stress_v6.csv`

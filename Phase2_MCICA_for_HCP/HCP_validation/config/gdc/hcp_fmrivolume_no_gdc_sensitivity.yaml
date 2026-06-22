@@ -1,0 +1,17 @@
+configuration_id: hcp_fmrivolume_no_gdc_sensitivity
+analysis_class: sensitivity
+hcp_parity: false
+gdc_enabled: false
+scientific_label: NO-GDC SENSITIVITY / NON-PARITY
+pipeline_name: HCP fMRIVolume
+GradientDistortionCoeffs: NONE
+output_directory_component: hcp_fmrivolume_no_gdc_nonparity
+filename_prefix: hcp_fmrivolume_no_gdc_nonparity
+requires_explicit_gdc_mode: no-gdc-sensitivity
+allow_implicit_fallback: false
+availability_policy: explicit_opt_in_only
+warning: >-
+  This result was generated without scanner gradient-nonlinearity correction
+  because the proprietary Siemens SC72 coefficient file was not available. It
+  is a non-parity sensitivity analysis and must not be reported as
+  reproduction of the official HCP minimal preprocessing pipeline.

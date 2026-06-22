@@ -1,0 +1,21 @@
+{
+  "dataset_root": "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs",
+  "subject": "sub-xp106",
+  "task": "motorloc",
+  "seed": 13,
+  "n_train_cases": 20,
+  "n_eval_cases": 8,
+  "k_ref": 10,
+  "n_basis": 100,
+  "t_range": [
+    -2.5,
+    2.5
+  ],
+  "r_range_deg": [
+    -2.5,
+    2.5
+  ],
+  "objective_voxels": 2500,
+  "use_gpu_if_available": true,
+  "require_gpu": true
+}

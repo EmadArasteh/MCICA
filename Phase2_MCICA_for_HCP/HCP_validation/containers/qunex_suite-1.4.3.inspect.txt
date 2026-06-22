@@ -1,0 +1,6 @@
+org.label-schema.build-arch: amd64
+org.label-schema.build-date: Tuesday_20_January_2026_10:11:52_UTC
+org.label-schema.schema-version: 1.0
+org.label-schema.usage.apptainer.version: 1.3.4
+org.label-schema.usage.singularity.deffile.bootstrap: docker-archive
+org.label-schema.usage.singularity.deffile.from: qunex_suite-1.4.3.tar

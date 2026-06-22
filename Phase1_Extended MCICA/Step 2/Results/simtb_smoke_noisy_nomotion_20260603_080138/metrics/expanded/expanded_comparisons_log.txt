@@ -1,0 +1,14 @@
+1. MI over time	DONE	0.797s
+2. Mean pairwise MI	DONE	0.490s
+3. Mean absolute displacement	DONE	0.141s
+4. MAE vs interpolation floor	DONE	0.317s
+5. FC distribution	DONE	3.082s
+6. Distance-dependent FC	DONE	0.229s
+7. Convergence properties	SKIPPED	0.000s	Convergence logs not found — re-run with save_obj_log=True.
+8. Subject-level QC	ERROR	0.034s	ValueError: `dataset` input should have multiple elements.
+9. Cross-correlation with reference	DONE	0.177s
+10. Motion-stratified metrics	DONE	0.391s
+11. Signed residual maps	ERROR	0.023s	IndexError: index 1 is out of bounds for axis 0 with size 1
+12. Pareto scatter	DONE	0.465s
+13. Bootstrap CI scatter	DONE	0.153s
+14. Multi-criteria ranking	DONE	0.132s

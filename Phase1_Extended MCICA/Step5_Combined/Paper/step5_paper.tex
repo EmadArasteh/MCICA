@@ -1,0 +1,89 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{float}
+\title{Adaptive Refinement Beyond Baseline MCICA Capacity:\\Completed-Pair Real and Synthetic fMRI Results}
+\author{Step5 Combined Analysis}
+\date{2026-06-13}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare deployable MCICA variants on paired real motor-localizer fMRI and BrainWeb synthetic motor-localizer runs. The analysis is restricted to completed configured pairs, requiring method metrics for both the real and synthetic subjects. Five pairs are complete (indices 1, 2, 4, 5, 6); pair 3 is incomplete because \texttt{sub-bw03} lacks method-summary outputs. Across the completed pairs, adaptive direct refinement improves SSIM, PSNR, MAE, and functional-connectivity Wasserstein distance relative to baseline Liao PCA MCICA on both datasets. Activation preservation is metric dependent: adaptive improves cluster-level preservation and beta retention, while baseline has higher synthetic whole-map activation correlation.
+\end{abstract}
+
+\section{Introduction}
+Rigid motion correction in fMRI must preserve both image fidelity and downstream structure. Baseline MCICA approximates correction through a fixed Liao PCA/eigenbasis. Adaptive direct refinement instead starts from the Liao seed and optimizes continuous rigid parameters, potentially escaping basis-capacity limits while remaining deployable.
+
+\section{Methods}
+The full Step5 result directory was filtered to completed real/synthetic pairs using the configured subject order. A pair was retained only when both sides had non-empty \texttt{metrics/method\_summary.csv} files. The retained pairs were 1, 2, 4, 5, and 6; real-only completed subjects and incomplete synthetic subjects were excluded from paired claims.
+
+Compared methods were baseline MCICA with the Liao PCA/eigenbasis, the flow MCICA variant, adaptive direct refinement initialized by the Liao seed, and the non-deployable oracle inverse-motion comparator. Metrics include SSIM, PSNR, MAE, FC Wasserstein distance to the clean/truth distribution, and activation preservation summaries.
+
+\section{Results}
+Table~\ref{tab:main} summarizes image fidelity and FC preservation. On real data, adaptive reduces MAE from 52.003 $\pm$ 6.072 to 27.205 $\pm$ 7.153 and FC W1 from 0.104 $\pm$ 0.026 to 0.052 $\pm$ 0.052. On synthetic data, adaptive reduces MAE from 90.073 $\pm$ 0.045 to 60.686 $\pm$ 0.154 and FC W1 from 0.328 $\pm$ 0.001 to 0.278 $\pm$ 0.008. Adaptive improves SSIM in 5/5 real and 5/5 synthetic pairs, PSNR in 5/5 real and 5/5 synthetic pairs, and MAE in 5/5 real and 5/5 synthetic pairs; FC W1 improves in 4/5 real pairs and 5/5 synthetic pairs.
+
+\begin{table}[H]
+\caption{Completed-pair image fidelity and FC preservation. Lower is better for MAE and FC W1; higher is better for SSIM.}
+\label{tab:main}
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\hline
+Data & Method & SSIM & MAE & FC W1 \\
+\hline
+real & Baseline & 0.874 $\pm$ 0.020 & 52.003 $\pm$ 6.072 & 0.104 $\pm$ 0.026 \\
+real & Flow & 0.756 $\pm$ 0.017 & 79.228 $\pm$ 4.455 & 0.111 $\pm$ 0.051 \\
+real & Adaptive & 0.959 $\pm$ 0.017 & 27.205 $\pm$ 7.153 & 0.052 $\pm$ 0.052 \\
+real & Oracle & 0.967 $\pm$ 0.010 & 22.593 $\pm$ 2.196 & 0.019 $\pm$ 0.007 \\
+synthetic & Baseline & 0.796 $\pm$ 0.000 & 90.073 $\pm$ 0.045 & 0.328 $\pm$ 0.001 \\
+synthetic & Flow & 0.701 $\pm$ 0.001 & 116.149 $\pm$ 0.157 & 0.298 $\pm$ 0.006 \\
+synthetic & Adaptive & 0.900 $\pm$ 0.000 & 60.686 $\pm$ 0.154 & 0.278 $\pm$ 0.008 \\
+synthetic & Oracle & 0.913 $\pm$ 0.000 & 49.021 $\pm$ 0.022 & 0.260 $\pm$ 0.010 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../Figures/paired_method_comparison.png}
+\caption{Balanced completed-pair comparison of SSIM, PSNR, and MAE.}
+\end{figure}
+
+Activation metrics in Table~\ref{tab:activation} show the main nuance. On synthetic data, baseline has higher whole-map activation correlation (0.259 $\pm$ 0.033) than adaptive (0.149 $\pm$ 0.008), but adaptive improves cluster correlation (0.708 $\pm$ 0.053 to 0.884 $\pm$ 0.020) and beta attenuation (0.960 $\pm$ 0.005 to 0.997 $\pm$ 0.003).
+
+\begin{table}[H]
+\caption{Activation preservation. Real activation metrics use the Step5 generated task target over real data; synthetic metrics use the known injected target.}
+\label{tab:activation}
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\hline
+Data & Method & Whole corr. & Cluster corr. & Beta \\
+\hline
+real & Baseline & 0.361 $\pm$ 0.127 & 0.726 $\pm$ 0.173 & 0.972 $\pm$ 0.023 \\
+real & Adaptive & 0.423 $\pm$ 0.176 & 0.768 $\pm$ 0.240 & 0.979 $\pm$ 0.018 \\
+real & Oracle & 0.556 $\pm$ 0.125 & 0.895 $\pm$ 0.064 & 0.999 $\pm$ 0.002 \\
+synthetic & Baseline & 0.259 $\pm$ 0.033 & 0.708 $\pm$ 0.053 & 0.960 $\pm$ 0.005 \\
+synthetic & Adaptive & 0.149 $\pm$ 0.008 & 0.884 $\pm$ 0.020 & 0.997 $\pm$ 0.003 \\
+synthetic & Oracle & 0.147 $\pm$ 0.012 & 0.975 $\pm$ 0.008 & 1.000 $\pm$ 0.001 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\section{Discussion}
+The completed-pair results support adaptive direct refinement as the strongest deployable correction strategy for image fidelity and FC-distribution preservation. The flow variant does not recover the baseline/adaptive gap in this run. The activation findings caution against a single-score conclusion: spatially global activation correlation and local cluster preservation can rank methods differently, especially on synthetic data.
+
+No completed-pair \texttt{sweep\_metrics.csv} rows were found, so this paper does not make a basis/PCA sweep claim for the current run.
+
+\section{Limitations}
+The analysis is descriptive and based on five completed pairs. Pair 3 and later synthetic subjects should be rerun or repaired before claiming a full ten-pair result. Real activation metrics are generated Step5 validation targets rather than independently observed biological ground truth. Runtime values are not interpreted because adaptive refinement depends on the baseline seed and per-method timing fields may not equal end-to-end deployment time.
+
+\section{Conclusion}
+On the completed paired Step5 run, adaptive direct refinement improves over baseline Liao PCA MCICA for image fidelity and FC preservation on both real and synthetic fMRI. Activation preservation favors adaptive at the cluster and beta-retention level, but not for synthetic whole-map activation correlation.
+
+\end{document}

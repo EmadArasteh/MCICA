@@ -1,0 +1,95 @@
+schema_version: 1
+gate: I
+component: dynamic_method_b_trajectory
+method:
+  identifier: adaptive_dynamic_mcica_B_confidence_adaptive_no_gdc_nonparity
+  implementation: adaptive_dynamic_mcica_B_confidence_adaptive
+  description: >-
+    Phase 1 Step 7 Method B confidence-adaptive rigid trajectory, initialized
+    by the frozen Gate H physical principal-axes frame-to-run-specific-SBRef
+    estimator and exported through the Gate G affine-aware matrix adapter.
+  output_role: D0 per-frame motion trajectory
+analysis:
+  mode: no-gdc-sensitivity
+  hcp_parity: false
+  label: NO-GDC SENSITIVITY / NON-PARITY
+reference:
+  type: run_specific_sbref
+  reference_count: 1
+  cross_run_reference_used: false
+  fMRIReferenceReg_argument: linear
+  fMRIReferenceReg_effective_role: NOT_APPLICABLE
+initializer:
+  identifier: phase1_principal_axes_to_run_specific_sbref_physical_initializer
+  configuration: HCP_validation/config/initializer/phase1_principal_axes_to_sbref.yaml
+  configuration_sha256: df4982c74eb19b5acd02870242069d1c34facf2f2d2651107b4ea618c94737ab
+  required_artifact: initial_params.npy
+estimator_mask:
+  source: run_specific_sbref
+  construction: Gate H build_pair_mask(SBRef, SBRef)
+  fixed_across_frames: true
+  brain_mask_claim: false
+  primary_mask_percentile: 35.0
+  fallback_mask_percentile: 20.0
+  minimum_mask_voxels: 256
+production_settings:
+  direct_refine:
+    maxiter: 40
+    bound_translation: 5.0
+    bound_rotation: 5.0
+    reconstruction_order: 3
+    revert_on_worse: true
+    normalize_mse: false
+  local_quadratic:
+    maximum_voxels: 3000
+    random_seed: 42
+    finite_difference_steps: [0.05, 0.05, 0.05, 0.10, 0.10, 0.10]
+    interpolation_order: 1
+    ridge: 0.00001
+  temporal_smoother:
+    lambda_seed: 0.1
+    lambda_velocity: 0.05
+    lambda_acceleration: 0.02
+    huber_delta: 1.0
+    irls_iterations: 5
+    translation_bound_vox: 1.0
+    rotation_bound_deg: 2.0
+    ridge: 0.00001
+    use_temporal_terms: true
+  confidence_schedule:
+    rule: min-max normalized seed reference-loss badness
+    velocity_clip: [0.005, 0.15]
+    acceleration_clip: [0.002, 0.08]
+synthetic_validation_profile:
+  scientific_result: false
+  direct_refine_maxiter: 2
+  maximum_quadratic_voxels: 100
+  temporal_smoother_irls_iterations: 1
+  random_seed: 42
+transform:
+  output_parameter_order: [tx_vox, ty_vox, tz_vox, rx_deg, ry_deg, rz_deg]
+  euler_composition: Rz @ Ry @ Rx
+  rotation_center: (spatial_shape - 1) / 2
+  direction: source_frame_to_run_specific_sbref
+  gate_g_output:
+    voxel: active source-voxel to reference-voxel
+    world: active NIfTI RAS+ source-world to reference-world
+    flirt_equation: x_sbref_FSL = MAT_t × x_frame_FSL
+    flirt_coordinates: FSL scaled-mm, fixed-handedness
+resampling:
+  performed: false
+  corrected_image_generated: false
+  owner: Gate I matched one-step resampling
+failure_policy:
+  fail_on_missing_or_invalid_initializer: true
+  fail_on_nonfinite_input_or_output: true
+  fail_on_geometry_mismatch: true
+  fail_on_parameter_or_matrix_count_mismatch: true
+  fail_on_output_collision: true
+  safe_resume_requires_identical_contract: true
+  silent_setting_changes: false
+runtime:
+  full_series_loaded_time_first_float32: true
+  production_execution_location: authorized compute node
+  real_data_execution_authorized: false
+  real_data_smoke: NOT YET AUTHORIZED

@@ -1,0 +1,16 @@
+{
+  "step": "Step5_Combined",
+  "generated_at": "2026-06-12T16:12:11.345125+00:00",
+  "dataset": "synthetic",
+  "subject": "sub-bw02",
+  "method": "oracle_inverse_motion",
+  "config_path": "/scratch/earasteh/MCICA/Step5_Combined/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/BrainWeb/generated/brainweb_synthetic_motorloc_allsubs/sub-bw02/func/sub-bw02_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step5_Combined/Results/full/synthetic/sub-bw02/corrected_outputs/oracle_inverse_motion/sub-bw02_oracle_inverse_motion.nii.gz",
+  "git_commit": "unknown",
+  "pid": 2235893,
+  "content_sha256": "5dd4cfc22fe69535ae0dd5800515316660d2b8f631b148c4060078abe8acb209",
+  "profile": "full"
+}

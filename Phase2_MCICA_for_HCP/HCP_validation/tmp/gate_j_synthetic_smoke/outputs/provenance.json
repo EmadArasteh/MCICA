@@ -1,0 +1,63 @@
+{
+  "branch_estimated_fd_role": "diagnostic only; never the primary score",
+  "config_sha256": "431b25a6f794a69edd0b4b6df68089ff88811254506958bb478b69d0c5c0b87a",
+  "created_at": "2026-06-19T12:04:10.769768-07:00",
+  "gate": "J",
+  "guardrail_interpretation": "Stage-1 technical warnings, not confirmatory efficacy cutoffs",
+  "metrics_module_sha256": "3ca679729a1ec10b3f3786c2d4df098259e17f32b4aafa078ad5ef91ab851f2f",
+  "missing_value_policy": "no imputation; optional resources serialized NA",
+  "primary_analysis": "fixed-template volumetric dual regression",
+  "reference_fd": "frozen external reference trace",
+  "run": "synthetic_rest",
+  "schema_version": 1,
+  "subject_id": "synthetic",
+  "synthetic": true,
+  "technical_qc": {
+    "extra_resampling_detected": false,
+    "gdc_mismatch_detected": false,
+    "geometry": {
+      "affine_match": true,
+      "d0_affine_determinant": -7.999999999999998,
+      "d0_axis_codes": [
+        "L",
+        "A",
+        "S"
+      ],
+      "h0_affine_determinant": -7.999999999999998,
+      "h0_axis_codes": [
+        "L",
+        "A",
+        "S"
+      ],
+      "lr_flip_detected": false,
+      "shape_match": true,
+      "status": "PASS"
+    },
+    "guardrails": {
+      "checks": {
+        "edge_sharpness_loss": false,
+        "effective_dof_loss": false,
+        "excess_censored_frames": false,
+        "gm_variance_loss": false,
+        "spatial_fwhm_increase": false,
+        "temporal_sd_loss": false,
+        "tsnr_loss": false
+      },
+      "contamination_improved": true,
+      "likely_smoothing_or_signal_loss_false_win": false,
+      "status": "PASS",
+      "triggered": []
+    },
+    "lr_flip_detected": false,
+    "resampling": {
+      "d0_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_j_synthetic_smoke/inputs/D0_resampling_audit.json",
+      "errors": [],
+      "h0_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_j_synthetic_smoke/inputs/H0_resampling_audit.json",
+      "status": "PASS"
+    },
+    "status": "PASS",
+    "warnings": []
+  },
+  "workflow_sha256": "d087bd591b947ea8edf431691576284d1aed31aa9ace3485fc9d873cf7666ce1",
+  "workflow_version": "1.0.0"
+}

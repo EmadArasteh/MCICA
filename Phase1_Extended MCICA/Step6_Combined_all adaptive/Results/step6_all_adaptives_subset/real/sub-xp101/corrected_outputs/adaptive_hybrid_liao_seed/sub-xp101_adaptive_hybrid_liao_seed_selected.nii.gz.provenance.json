@@ -1,0 +1,25 @@
+{
+  "step": "Step6_Combined_all adaptive",
+  "generated_at": "2026-06-15T12:32:56.248357+00:00",
+  "dataset": "real",
+  "subject": "sub-xp101",
+  "method": "adaptive_hybrid_liao_seed",
+  "config_path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Codes/config/step5_config.yaml",
+  "input_paths": [
+    "/scratch/earasteh/MCICA/Data/clean_ds002336_motorloc_allsubs/sub-xp101/func/sub-xp101_task-motorloc_bold.nii.gz"
+  ],
+  "output_path": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Results/step6_all_adaptives_subset/real/sub-xp101/corrected_outputs/adaptive_hybrid_liao_seed/sub-xp101_adaptive_hybrid_liao_seed_selected.nii.gz",
+  "git_commit": "unknown",
+  "pid": 3471018,
+  "content_sha256": "11acb81275501fa4d0750f2d641326fb6708d238c878fc710b53ba2d7f640b90",
+  "selected_time_indices": [
+    0,
+    32,
+    65,
+    97,
+    130,
+    162
+  ],
+  "runner": "/scratch/earasteh/MCICA/Step6_Combined_all adaptive/Codes/pipeline/run_step6_all_adaptives_subset.py",
+  "note": "Adaptive-only subset run on CPU; copied Step5 methods are not recomputed."
+}

@@ -1,0 +1,64 @@
+=== FIX executable ===
+/opt/fsl/fsl/share/fsl/bin/fix
+FIXBIN=/opt/fsl/fsl/share/fsl/bin/fix
+FIX_REALPATH=/opt/fsl/fsl-6.0.7.19/share/fsl/bin/fix
+FIX_DIRECTORY=/opt/fsl/fsl-6.0.7.19/share/fsl/bin
+
+=== Candidate FIX locations ===
+/opt/fsl/fsl-6.0.7.19/bin/fix
+/opt/fsl/fsl-6.0.7.19/etc/conda/test-files/importlib_metadata/1/tests/fixtures.py
+/opt/fsl/fsl-6.0.7.19/etc/conda/test-files/mistune/1/tests/fixtures/fix-commonmark.txt
+/opt/fsl/fsl-6.0.7.19/include/absl/container/fixed_array.h
+/opt/fsl/fsl-6.0.7.19/include/arrow/extension/fixed_shape_tensor.h
+/opt/fsl/fsl-6.0.7.19/include/arrow/testing/fixed_width_test_util.h
+/opt/fsl/fsl-6.0.7.19/include/arrow/vendored/double-conversion/fixed-dtoa.h
+/opt/fsl/fsl-6.0.7.19/include/double-conversion/fixed-dtoa.h
+/opt/fsl/fsl-6.0.7.19/include/gstreamer-1.0/gst/gl/glprototypes/fixedfunction.h
+/opt/fsl/fsl-6.0.7.19/include/opentelemetry/sdk/metrics/exemplar/fixed_size_exemplar_reservoir.h
+/opt/fsl/fsl-6.0.7.19/lib/gcc/x86_64-conda-linux-gnu/14.3.0/install-tools/fixinc_list
+/opt/fsl/fsl-6.0.7.19/lib/gcc/x86_64-conda-linux-gnu/14.3.0/plugin/include/fixed-value.h
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/__pycache__/fixer_base.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/__pycache__/fixer_util.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixer_base.py
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixer_util.py
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_apply.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_asserts.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_basestring.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_buffer.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_dict.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_except.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_exec.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_execfile.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_exitfunc.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_filter.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_funcattrs.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_future.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_getcwdu.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_has_key.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_idioms.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_import.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_imports.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_imports2.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_input.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_intern.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_isinstance.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_itertools.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_itertools_imports.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_long.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_map.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_metaclass.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_methodattrs.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_ne.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_next.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_nonzero.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_numliterals.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_operator.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_paren.cpython-312.pyc
+/opt/fsl/fsl-6.0.7.19/lib/python3.12/lib2to3/fixes/__pycache__/fix_print.cpython-312.pyc
+
+=== Core executables ===
+flirt           /opt/fsl/fsl/share/fsl/bin/flirt
+recon-all       /opt/freesurfer/freesurfer/bin/recon-all
+wb_command      /opt/workbench/workbench/bin_linux64/wb_command
+fix             /opt/fsl/fsl/share/fsl/bin/fix
+python          /opt/env/qunex/bin/python

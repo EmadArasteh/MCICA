@@ -1,0 +1,46 @@
+schema_version: 1
+gate: H
+method:
+  identifier: phase1_principal_axes_to_run_specific_sbref_physical_initializer
+  description: >-
+    Physical principal-axes gross rigid initializer inherited from the Phase 1
+    Liao basis construction, estimated independently per original raw frame
+    against that run's own SBRef.
+  output_role: upstream_initial_params_for_adaptive_direct_refine
+  pca_weights_used_as_motion_parameters: false
+  liao_pca_reconstruction_used: false
+  corrected_image_output: false
+reference:
+  type: run_specific_sbref
+  cross_run_reference_used: false
+  reference_count: 1
+transform:
+  direction: source_frame_to_run_specific_sbref
+  coordinates: voxel
+  active: true
+  parameter_order: [tx_vox, ty_vox, tz_vox, rx_deg, ry_deg, rz_deg]
+  euler_composition: Rz @ Ry @ Rx
+  rotation_center: (spatial_shape - 1) / 2
+settings:
+  max_score_voxels: 6000
+  random_seed: 17
+  min_mask_voxels: 256
+  primary_mask_percentile: 35.0
+  fallback_mask_percentile: 20.0
+  max_abs_translation_vox: 5.0
+  max_abs_rotation_deg: 5.0
+failure_policy:
+  fail_on_nonfinite_input: true
+  fail_on_shape_or_affine_mismatch: true
+  fail_on_nonrigid_matrix: true
+  fail_on_bound_exceedance: true
+  identity_fallback: false
+  silent_clipping: false
+runtime:
+  real_data_execution_authorized: false
+  real_data_smoke: NOT YET AUTHORIZED
+analysis:
+  gdc_mode: no-gdc-sensitivity
+  hcp_parity: false
+  label: NO-GDC SENSITIVITY / NON-PARITY
+

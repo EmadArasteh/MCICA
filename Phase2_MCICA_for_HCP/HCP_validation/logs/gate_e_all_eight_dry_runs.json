@@ -1,0 +1,98 @@
+[
+  {
+    "subject_id": "151526",
+    "run": "rfMRI_REST1_LR",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_LR/151526_3T_rfMRI_REST1_LR_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_LR/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "151526",
+    "run": "rfMRI_REST1_RL",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST1_RL/151526_3T_rfMRI_REST1_RL_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST1_RL/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "151526",
+    "run": "rfMRI_REST2_LR",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_LR/151526_3T_rfMRI_REST2_LR_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_LR/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "151526",
+    "run": "rfMRI_REST2_RL",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/151526/unprocessed/3T/rfMRI_REST2_RL/151526_3T_rfMRI_REST2_RL_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-151526/rfMRI_REST2_RL/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "792564",
+    "run": "rfMRI_REST1_LR",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_LR/792564_3T_rfMRI_REST1_LR_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_LR/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "792564",
+    "run": "rfMRI_REST1_RL",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST1_RL/792564_3T_rfMRI_REST1_RL_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST1_RL/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "792564",
+    "run": "rfMRI_REST2_LR",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_LR/792564_3T_rfMRI_REST2_LR_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_LR/logs/qunex\n",
+    "processing_started": false
+  },
+  {
+    "subject_id": "792564",
+    "run": "rfMRI_REST2_RL",
+    "gdc_mode": "no-gdc-sensitivity",
+    "GradientDistortionCoeffs": "NONE",
+    "method_id": "historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity",
+    "output_root": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL",
+    "configuration_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/baseline/hcp_style_sbref_no_gdc_nonparity.yaml",
+    "container_payload": "#!/usr/bin/env bash\nset -eo pipefail\nbash /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/run_gate_e_flirt_container.sh --input /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL.nii.gz --sbref /scratch/earasteh/Datasets/HCP_YA_2025/subjects/792564/unprocessed/3T/rfMRI_REST2_RL/792564_3T_rfMRI_REST2_RL_SBRef.nii.gz --run-root /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL --expected-frames 1200 --expected-tr 0.72 --script-checksums /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/installed_official_scripts.sha256\n",
+    "host_command": "#!/usr/bin/env bash\nset -eo pipefail\nsource /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/config/environment.sh\nexport FSL_FIXDIR=/opt/fsl/fsl/bin\n/scratch/earasteh/Datasets/HCP_YA_2025/resources/software/phase2_env/bin/python /scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/bin/qunex_container --container=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif --bind=/scratch/earasteh:/scratch/earasteh,/scratch/earasteh/Datasets/HCP_YA_2025/resources/licenses/freesurfer/license.txt:/opt/freesurfer/freesurfer/license.txt:ro --script=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/container_payload.sh --logfolder=/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/outputs/historical_hcp_ya_flirt_to_sbref_no_gdc_nonparity/sub-792564/rfMRI_REST2_RL/logs/qunex\n",
+    "processing_started": false
+  }
+]

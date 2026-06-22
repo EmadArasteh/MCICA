@@ -1,0 +1,46 @@
+{
+  "extra_resampling_detected": false,
+  "gdc_mismatch_detected": false,
+  "geometry": {
+    "affine_match": true,
+    "d0_affine_determinant": -7.999999999999998,
+    "d0_axis_codes": [
+      "L",
+      "A",
+      "S"
+    ],
+    "h0_affine_determinant": -7.999999999999998,
+    "h0_axis_codes": [
+      "L",
+      "A",
+      "S"
+    ],
+    "lr_flip_detected": false,
+    "shape_match": true,
+    "status": "PASS"
+  },
+  "guardrails": {
+    "checks": {
+      "edge_sharpness_loss": false,
+      "effective_dof_loss": false,
+      "excess_censored_frames": false,
+      "gm_variance_loss": false,
+      "spatial_fwhm_increase": false,
+      "temporal_sd_loss": false,
+      "tsnr_loss": false
+    },
+    "contamination_improved": true,
+    "likely_smoothing_or_signal_loss_false_win": false,
+    "status": "PASS",
+    "triggered": []
+  },
+  "lr_flip_detected": false,
+  "resampling": {
+    "d0_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_j_synthetic_smoke/inputs/D0_resampling_audit.json",
+    "errors": [],
+    "h0_path": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/tmp/gate_j_synthetic_smoke/inputs/H0_resampling_audit.json",
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "warnings": []
+}

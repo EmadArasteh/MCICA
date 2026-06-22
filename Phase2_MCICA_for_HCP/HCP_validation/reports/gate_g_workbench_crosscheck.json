@@ -1,0 +1,54 @@
+{
+  "command_output": {
+    "flirt_to_world": "",
+    "world_to_flirt": ""
+  },
+  "commands": {
+    "flirt_to_world": [
+      "apptainer",
+      "exec",
+      "--cleanenv",
+      "--bind",
+      "/tmp/gate_g_workbench_c6jd710w:/tmp/gate_g_workbench_c6jd710w",
+      "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif",
+      "/opt/workbench/workbench/bin_linux64/wb_command",
+      "-convert-affine",
+      "-from-flirt",
+      "/tmp/gate_g_workbench_c6jd710w/workbench_flirt.txt",
+      "/tmp/gate_g_workbench_c6jd710w/source.nii.gz",
+      "/tmp/gate_g_workbench_c6jd710w/reference.nii.gz",
+      "-to-world",
+      "/tmp/gate_g_workbench_c6jd710w/workbench_world.txt"
+    ],
+    "world_to_flirt": [
+      "apptainer",
+      "exec",
+      "--cleanenv",
+      "--bind",
+      "/tmp/gate_g_workbench_c6jd710w:/tmp/gate_g_workbench_c6jd710w",
+      "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif",
+      "/opt/workbench/workbench/bin_linux64/wb_command",
+      "-convert-affine",
+      "-from-world",
+      "/tmp/gate_g_workbench_c6jd710w/world.txt",
+      "-to-flirt",
+      "/tmp/gate_g_workbench_c6jd710w/workbench_flirt.txt",
+      "/tmp/gate_g_workbench_c6jd710w/source.nii.gz",
+      "/tmp/gate_g_workbench_c6jd710w/reference.nii.gz"
+    ]
+  },
+  "frozen_qunex_sif": "/scratch/earasteh/MCICA/Phase2_MCICA_for_HCP/HCP_validation/containers/qunex_suite-1.4.3.sif",
+  "frozen_qunex_sif_sha256": "af05be53fd3d4e70c28a12b6fa6d8f5429a5b7ac2a34ac8e106d97dc497d1b34",
+  "processing_started": false,
+  "python_vs_workbench_flirt_max_abs_difference": 5.0461413820812595e-06,
+  "python_vs_workbench_world_max_abs_difference": 1.4867815173680299e-05,
+  "reference_affine_determinant": 7.999999999999998,
+  "resampling_performed": false,
+  "source_affine_determinant": -7.999999784240261,
+  "status": "PASS",
+  "tolerance": 2e-05,
+  "tolerance_rationale": "Covers float32 NIfTI affine serialization and Workbench's ten-decimal ASCII output; remains below 0.00002 mm.",
+  "validated_at": "2026-06-19T11:11:38.739960-07:00",
+  "workbench_roundtrip_to_input_world_max_abs_difference": 1.1920899999573464e-05,
+  "workbench_version": "Connectome Workbench\nType: Command Line Application\nVersion: 2.1.0\nQt Compiled Version: 5.7.0\nQt Runtime Version: 5.7.0\nCommit: 99bf66b28572005f6419330d3f58b6262637412d\nCommit Date: 2025-05-29 13:57:32 -0500\nCompiler: g++ (/usr/bin)\nCompiler Version: 4.8.4\nCompiled Debug: NO\nOperating System: Linux\nCompiled with OpenMP: YES"
+}

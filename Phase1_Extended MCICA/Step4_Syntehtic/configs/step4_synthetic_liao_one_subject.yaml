@@ -1,0 +1,17 @@
+subject: sub-bw01
+data_root: /scratch/earasteh/MCICA/Data/BrainWeb/generated/brainweb_synthetic_motorloc_allsubs
+paper_config: liao_full_375_pca100
+results_root_pattern: /scratch/earasteh/MCICA/Step4_Syntehtic/Results/liao_one_subject_synthetic_%Y%m%d_%H%M%S
+default_scope:
+  diagnostics: full Liao 375-image PCA/eigenbasis sweeps
+  benchmark_subjects: 1
+  benchmark_timepoints: 6
+runtime_reduction_policy:
+  preserve_first:
+    - Figure 10-style LMS/PCA diagnostics
+    - PCA component sweep
+    - Figure 11-style voxel-index error plot
+  log_reductions_to: RUN_LIMITATIONS.md
+labels:
+  baseline_mcica_legacy: Baseline MCICA (legacy Step2 raw basis)
+  baseline_mcica_liao_pca: Baseline MCICA (Liao PCA/eigenbasis)

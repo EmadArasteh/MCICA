@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{float}
+\title{MCICA Step 2 Liao-Faithful Baseline Repair}
+\author{Automated Step 2 repair branch}
+\date{20260521\_162556}
+\begin{document}
+\maketitle
+\section*{Abstract / overview}
+This timestamped branch adds \texttt{baseline\_mcica\_liao} beside the historical \texttt{baseline\_mcica}. The goal is to test whether the old baseline was underpowered as a reproduction of the dense PCA/eigenimage MCICA recipe, while preserving the oracle as a simulator-specific upper bound.
+\section{Audit conclusion}
+The audit found that the historical baseline discards the runner-provided basis matrix, builds a smaller raw transformed-copy basis internally, uses unit-L2/nonnegative projection rather than simplex, and applies optional global mean/std rescaling. It does not use PCA/eigenimages for final reconstruction. The audit is saved at \texttt{/scratch/earasteh/MCICA/Step 2/Results/integrated\_final/documentation/liao\_baseline\_code\_audit.md}.
+\section{Diagnostic tables}
+\subsection{Synthetic controls}
+\begin{tabular}{llll}
+\toprule
+setting & SSIM & MAE & MSE \\
+\midrule
+corrupted & 0.9602269530296326 & 0.026369988918304443 & 0.0011950902407988906 \\
+oracle\_inverse & 0.9577625393867493 & 0.007949655875563622 & 0.0005033633788116276 \\
+\bottomrule
+\end{tabular}
+\subsection{Oracle-LMS sanity}
+\begin{tabular}{llllll}
+\toprule
+method & SSIM & MAE & MSE & n\_pool & n\_pca\_components \\
+\midrule
+corrupted & 0.9735509753227234 & 0.015780700370669365 & 0.0004521968076005578 & 250 & 40 \\
+oracle\_inverse & 0.9686930179595947 & 0.004082562401890755 & 0.00017545971786603332 & 250 & 40 \\
+liao\_lms\_without\_oracle\_candidate & 0.9755080938339233 & 0.005013598594814539 & 0.0001411271223332733 & 250 & 40 \\
+liao\_lms\_with\_oracle\_candidate & 0.9754279851913452 & 0.004776921588927507 & 0.00014021503739058971 & 250 & 40 \\
+liao\_mcica & 0.9752663969993591 & 0.0051197474822402 & 0.00014325144002214074 & 250 & 40 \\
+\bottomrule
+\end{tabular}
+\subsection{PCA component sweep}
+\begin{tabular}{lllll}
+\toprule
+setting & SSIM & MAE & n\_pool & n\_pca\_components \\
+\midrule
+k8 & 0.9694889783859253 & 0.009743185713887215 & 54 & 8 \\
+k16 & 0.9674279093742371 & 0.009883648715913296 & 54 & 16 \\
+k32 & 0.9668879508972168 & 0.010039134882390499 & 54 & 32 \\
+k64 & 0.9644708037376404 & 0.011207886040210724 & 54 & 54 \\
+\bottomrule
+\end{tabular}
+\subsection{Constraint ablation}
+\begin{tabular}{llllll}
+\toprule
+setting & SSIM & MAE & p\_constraint & p\_l2\_norm & p\_sum \\
+\midrule
+unit\_l2 & 0.9666430950164795 & 0.012413164600729942 & unit\_l2 & 0.9999999403953552 & 0.3295411169528961 \\
+unit\_l2\_nonnegative & 0.9655731916427612 & 0.010489460080862045 & unit\_l2\_nonnegative & 1.0 & 3.353888750076294 \\
+simplex & 0.9698489904403687 & 0.010493478737771511 & simplex & 0.9877492785453796 & 1.0 \\
+softmax & 0.9648647904396057 & 0.01064295694231987 & softmax & 0.18257419764995575 & 1.000000238418579 \\
+\bottomrule
+\end{tabular}
+\subsection{Basis source / direction}
+\begin{tabular}{llll}
+\toprule
+setting & SSIM & MAE & basis\_source \\
+\midrule
+gross\_aligned\_target & 0.96816086769104 & 0.010860825888812542 & gross\_aligned\_target \\
+corrupted\_target & 0.9577444195747375 & 0.02602546662092209 & corrupted\_target \\
+reference\_mean & 0.9910163879394531 & 0.004435504321008921 & reference\_mean \\
+\bottomrule
+\end{tabular}
+
+\begin{tabular}{llll}
+\toprule
+setting & SSIM & MAE & basis\_transform\_direction \\
+\midrule
+correction & 0.9668030738830566 & 0.011294770054519176 & correction \\
+forward & 0.9231728911399841 & 0.04338176175951958 & forward \\
+inverse & 0.9237447381019592 & 0.043106552213430405 & inverse \\
+\bottomrule
+\end{tabular}
+\subsection{Smoke/full benchmark summary if available}
+\begin{tabular}{lllllllll}
+\toprule
+method & n & SSIM\_mean & PSNR\_mean & MSE\_mean & ParamL2\_mean & rhoC\_mean & AttenC\_mean & FNm\_mean \\
+\midrule
+adaptive\_direct\_refine & 2 & 0.8771 & 27.8080 & 9279.4712 & 0.6216 & NA & -2.4199 & NA \\
+baseline\_mcica & 2 & 0.7331 & 23.4810 & 24754.6172 & 2.3668 & NA & 2.3982 & NA \\
+baseline\_mcica\_liao & 2 & 0.8512 & 26.8478 & 11121.7539 & 0.6121 & NA & -3.8264 & NA \\
+corrupted & 2 & 0.7331 & 23.4810 & 24754.6172 & 2.3668 & NA & 2.3982 & NA \\
+oracle\_motion & 2 & 0.9649 & 33.2678 & 2468.8970 & 0.0000 & NA & 0.8291 & NA \\
+\bottomrule
+\end{tabular}
+\section{Does the Liao-faithful basis help only Baseline MCICA, or also extended methods?}
+\begin{tabular}{lllllll}
+\toprule
+method & method\_family & basis\_mode & SSIM & MAE & runtime\_sec & n\_basis \\
+\midrule
+corrupted & control & none & 0.9592546224594116 & 0.025307271629571915 & 0.0 &  \\
+oracle\_motion & control & stored\_inverse & 0.9414054751396179 & 0.010941831395030022 & 0.0 &  \\
+adaptive\_static\_legacy & adaptive\_static & legacy & 0.9634469151496887 & 0.012775189243257046 & 0.3931868076324463 & 7 \\
+adaptive\_static\_liao\_dense\_pca & adaptive\_static & liao\_dense\_pca & 0.950791597366333 & 0.014677121303975582 & 1.7161712646484375 & 16 \\
+flow\_legacy & flow & legacy & 0.9460340142250061 & 0.02115464210510254 & 8.373173713684082 & 16 \\
+flow\_liao\_dense\_pca & flow & liao\_dense\_pca & 0.9502754211425781 & 0.014547177590429783 & 2.4972031116485596 & 24 \\
+amortized\_current\_legacy & amortized\_current & legacy & 0.9569645524024963 & 0.015761448070406914 & 0.5112934112548828 & 16 \\
+amortized\_current\_liao\_dense\_pca & amortized\_current & liao\_dense\_pca & 0.950343132019043 & 0.014524462632834911 & 0.2898523807525635 & 24 \\
+drb\_legacy & dynamic\_recomputed\_basis & legacy & 0.9553265571594238 & 0.021777581423521042 & 0.2509431838989258 & 24 \\
+drb\_liao\_seed\_diagnostic & dynamic\_recomputed\_basis & liao\_dense\_pca\_seed\_diagnostic & 0.949910581111908 & 0.013417132198810577 & 0.07944250106811523 & 24 \\
+\bottomrule
+\end{tabular}
+\section{Figures}
+\begin{figure}[H]\centering\includegraphics[width=0.9\linewidth]{/scratch/earasteh/MCICA/Step 2/Results/integrated\_final/liao\_faithful\_baseline\_repair\_20260521\_162556/figures/oracle\_lms\_sanity.png}\caption{Oracle-LMS representability sanity check.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.9\linewidth]{/scratch/earasteh/MCICA/Step 2/Results/integrated\_final/liao\_faithful\_baseline\_repair\_20260521\_162556/figures/pca\_component\_sweep.png}\caption{PCA component sweep.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.9\linewidth]{/scratch/earasteh/MCICA/Step 2/Results/integrated\_final/liao\_faithful\_baseline\_repair\_20260521\_162556/figures/constraint\_ablation.png}\caption{Weight-constraint ablation.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.9\linewidth]{/scratch/earasteh/MCICA/Step 2/Results/integrated\_final/liao\_faithful\_baseline\_repair\_20260521\_162556/extended\_method\_basis\_ablation/figures/extended\_method\_basis\_ablation.png}\caption{Extended method Liao-basis smoke diagnostic.}\end{figure}
+\section{Interpretation}
+Oracle inverse motion remains a simulator-specific upper bound because it uses stored true inverse rigid parameters. A Liao-faithful baseline can reduce the gap if the historical row was underpowered, but any remaining gap should be interpreted as basis coverage, reference-objective, convergence, or interpolation limits rather than as a contradiction of Liao-style MCICA. Adaptive Direct Refine and Hybrid should remain the practical reference family unless the full low-motion rerun shows paired subject-level improvement by the Liao baseline without activation preservation loss.
+\end{document}

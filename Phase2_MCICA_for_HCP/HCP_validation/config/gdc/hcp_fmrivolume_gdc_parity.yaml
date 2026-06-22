@@ -1,0 +1,13 @@
+configuration_id: hcp_fmrivolume_gdc_parity
+analysis_class: primary
+hcp_parity: true
+gdc_enabled: true
+scientific_label: HCP-PARITY / GDC-ENABLED
+pipeline_name: HCP fMRIVolume
+GradientDistortionCoeffs: /scratch/earasteh/Datasets/HCP_YA_2025/resources/software/gradient_coefficients/coeff_SC72C_Skyra.grad
+output_directory_component: hcp_fmrivolume_gdc_parity
+filename_prefix: hcp_fmrivolume_gdc_parity
+requires_explicit_gdc_mode: parity
+allow_implicit_fallback: false
+availability_policy: fail_if_coefficient_unavailable_or_invalid
+description: Primary methodological-parity configuration. Gradient non-linearity correction is required.

@@ -1,0 +1,30 @@
+{
+  "n_bins": 64,
+  "mask": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/masks/sub-xp101_brain_mask.nii.gz",
+  "reference_series_index": 0,
+  "reference_source": "/scratch/earasteh/MCICA/Step3/Results/liao_integrated_one_subject_41404860_20260525_232906/activation_ground_truth/sub-xp101_true_4d.nii.gz",
+  "time_indices": [
+    0,
+    32,
+    64,
+    97,
+    129,
+    162
+  ],
+  "methods": [
+    "corrupted_input",
+    "oracle_inverse_motion",
+    "baseline_mcica_legacy",
+    "baseline_mcica_liao_pca",
+    "flow_mcica_legacy",
+    "flow_mcica_liao_pca",
+    "adaptive_static_legacy",
+    "adaptive_static_liao_pca",
+    "adaptive_direct_refine_legacy_seed",
+    "adaptive_direct_refine_liao_seed",
+    "adaptive_hybrid_legacy",
+    "adaptive_hybrid_liao_seed",
+    "fsl_mcflirt_default"
+  ],
+  "comparison_note": "All curves use saved corrected_outputs from the same Step3 benchmark, the same fixed clean/true reference frame, the same mask, and the same histogram MI estimator. Corrupted input is included as the comparator."
+}

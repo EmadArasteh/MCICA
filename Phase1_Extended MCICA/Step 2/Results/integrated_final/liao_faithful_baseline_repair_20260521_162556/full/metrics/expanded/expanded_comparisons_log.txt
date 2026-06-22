@@ -1,0 +1,15 @@
+1. MI over time	DONE	21.977s
+2. Mean pairwise MI	DONE	44.037s
+3. Mean absolute displacement	DONE	0.402s
+4. MAE vs interpolation floor	DONE	2.680s
+5. FC distribution pair budget	DONE	0.000s	Reduced voxel-pair sample from 30000 to 10000
+5. FC distribution	DONE	20.862s
+6. Distance-dependent FC	DONE	1.701s
+7. Convergence properties	SKIPPED	0.000s	Convergence logs not found — re-run with save_obj_log=True.
+8. Subject-level QC	ERROR	0.423s	ValueError: `dataset` input should have multiple elements.
+9. Cross-correlation with reference	DONE	1.657s
+10. Motion-stratified metrics	DONE	0.627s
+11. Signed residual maps	DONE	0.371s
+12. Pareto scatter	DONE	0.310s
+13. Bootstrap CI scatter	DONE	1.260s
+14. Multi-criteria ranking	DONE	0.150s
